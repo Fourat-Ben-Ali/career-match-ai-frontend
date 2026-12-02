@@ -1,0 +1,161 @@
+.page {
+  display: grid;
+  gap: 2rem;
+}
+
+.pageHeader {
+  max-width: 48rem;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  color: var(--cm-color-text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.description {
+  color: var(--cm-color-text-muted);
+  line-height: 1.65;
+  margin: 0.85rem 0 0;
+  max-width: 44rem;
+}
+
+.metrics {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metricCard,
+.panel {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1.2rem 3rem rgb(23 39 58 / 5%);
+}
+
+.metricCard {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.metricIcon,
+.actionIcon {
+  align-items: center;
+  background: var(--cm-color-brand-soft);
+  border-radius: 0.75rem;
+  color: var(--cm-color-brand-strong);
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+
+.metricLabel {
+  color: var(--cm-color-text-muted);
+  font-size: 0.9rem;
+  margin: 1rem 0 0.2rem;
+}
+
+.metricValue {
+  color: var(--cm-color-text);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.content {
+  align-items: start;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr);
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.5rem;
+}
+
+.panelHeading {
+  color: var(--cm-color-text);
+  font-size: 1.1rem;
+  margin: 0 0 1.25rem;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.action {
+  align-items: center;
+  background: var(--cm-color-surface-muted);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.75rem;
+  color: inherit;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: 0.85rem;
+  text-decoration: none;
+}
+
+.action:hover {
+  border-color: var(--cm-color-brand);
+  background: var(--cm-color-brand-soft);
+}
+
+.actionCopy {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.actionLabel {
+  color: var(--cm-color-text);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.actionDescription {
+  color: var(--cm-color-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.actionArrow {
+  color: var(--cm-color-brand-strong);
+}
+
+@media (max-width: 48rem) {
+  .metrics,
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .panel {
+    padding: 1.1rem;
+  }
+
+  .action {
+    gap: 0.6rem;
+    padding: 0.75rem;
+  }
+}

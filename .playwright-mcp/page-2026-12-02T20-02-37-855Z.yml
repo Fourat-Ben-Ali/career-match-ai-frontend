@@ -1,0 +1,161 @@
+- generic [ref=f31e1]:
+  - generic [ref=f31e3]:
+    - link "Skip to content" [ref=f31e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f31e5]:
+      - generic [ref=f31e6]:
+        - link "CareerMatch AI workspace" [ref=f31e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f31e8]: CM
+          - generic [ref=f31e9]:
+            - text: CareerMatch
+            - strong [ref=f31e10]: AI
+        - generic [ref=f31e11]:
+          - generic [ref=f31e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f31e13]:
+              - link "Overview" [ref=f31e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f31e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "Opportunities" [ref=f31e16] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f31e17] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f31e18] [cursor=pointer]
+    - main [ref=f31e20]:
+      - generic [ref=f31e21]:
+        - generic [ref=f31e22]:
+          - paragraph [ref=f31e23]: Your information
+          - heading "Candidate profile" [level=1] [ref=f31e24]
+          - paragraph [ref=f31e25]: Add the details you want to use across your career search. Your profile is saved only in this browser and is not sent to a server.
+        - paragraph [ref=f31e26]: Profile data stays in this browser on this device. Avoid using a shared device if you do not want others with browser access to see it.
+        - generic [ref=f31e27]:
+          - region "Personal details" [ref=f31e28]:
+            - generic [ref=f31e29]:
+              - heading "Personal details" [level=2] [ref=f31e30]
+              - paragraph [ref=f31e31]: How you would like to be identified in your profile.
+            - generic [ref=f31e32]:
+              - generic [ref=f31e33]:
+                - generic [ref=f31e34]: Full name *
+                - textbox "Full name *" [invalid] [ref=f31e35]
+                - text: Enter your full name.
+              - generic [ref=f31e36]:
+                - generic [ref=f31e37]: Email address *
+                - textbox "Email address *" [invalid] [ref=f31e38]
+                - text: Enter your email address.
+              - generic [ref=f31e39]:
+                - text: Phone number
+                - textbox "Phone number" [ref=f31e40]
+              - generic [ref=f31e41]:
+                - text: Location
+                - textbox "Location" [ref=f31e42]
+              - generic [ref=f31e43]:
+                - text: Professional headline
+                - textbox "Professional headline" [ref=f31e44]:
+                  - /placeholder: For example, Product designer
+              - generic [ref=f31e45]:
+                - text: Profile summary
+                - textbox "Profile summary" [ref=f31e46]
+          - region "Work experience" [ref=f31e47]:
+            - generic [ref=f31e48]:
+              - heading "Work experience" [level=2] [ref=f31e49]
+              - paragraph [ref=f31e50]: Add roles that are relevant to the opportunities you want.
+            - group "Experience 1" [ref=f31e89]:
+              - generic [ref=f31e91]:
+                - generic [ref=f31e92]:
+                  - generic [ref=f31e93]: Job title *
+                  - textbox "Job title *" [invalid] [ref=f31e94]
+                  - text: Enter your role or job title.
+                - generic [ref=f31e95]:
+                  - generic [ref=f31e96]: Company or organization *
+                  - textbox "Company or organization *" [invalid] [ref=f31e97]
+                  - text: Enter the employer or organization.
+                - generic [ref=f31e98]:
+                  - text: Location
+                  - textbox "Location" [ref=f31e99]
+                - generic [ref=f31e100]:
+                  - text: Start month
+                  - textbox "Start month" [ref=f31e101]
+                - generic [ref=f31e102]:
+                  - text: End month
+                  - textbox "End month" [ref=f31e103]
+                - generic [ref=f31e104]:
+                  - text: What you worked on
+                  - textbox "What you worked on" [ref=f31e105]
+              - button "Remove experience 1" [ref=f31e106] [cursor=pointer]:
+                - generic: 
+                - generic [ref=f31e107]: Remove experience
+            - button "Add experience" [ref=f31e51] [cursor=pointer]:
+              - generic: 
+          - region "Education" [ref=f31e53]:
+            - generic [ref=f31e54]:
+              - heading "Education" [level=2] [ref=f31e55]
+              - paragraph [ref=f31e56]: Add degrees, training, or other relevant study.
+            - group "Education 1" [ref=f31e109]:
+              - generic [ref=f31e111]:
+                - generic [ref=f31e112]:
+                  - generic [ref=f31e113]: School or institution *
+                  - textbox "School or institution *" [invalid] [ref=f31e114]
+                  - text: Enter the school or institution.
+                - generic [ref=f31e115]:
+                  - generic [ref=f31e116]: Qualification or degree *
+                  - textbox "Qualification or degree *" [invalid] [ref=f31e117]
+                  - text: Enter your qualification or degree.
+                - generic [ref=f31e118]:
+                  - text: Field of study
+                  - textbox "Field of study" [ref=f31e119]
+                - generic [ref=f31e120]:
+                  - text: Start month
+                  - textbox "Start month" [ref=f31e121]
+                - generic [ref=f31e122]:
+                  - text: End month
+                  - textbox "End month" [ref=f31e123]
+              - button "Remove education 1" [ref=f31e124] [cursor=pointer]:
+                - generic: 
+                - generic [ref=f31e125]: Remove education
+            - button "Add education" [ref=f31e57] [cursor=pointer]:
+              - generic: 
+          - region "Skills" [ref=f31e59]:
+            - generic [ref=f31e60]:
+              - heading "Skills" [level=2] [ref=f31e61]
+              - paragraph [ref=f31e62]: List your skills and, if useful, your level of experience.
+            - group "Skill 1" [ref=f31e127]:
+              - generic [ref=f31e129]:
+                - generic [ref=f31e130]:
+                  - generic [ref=f31e131]: Skill *
+                  - textbox "Skill *" [invalid] [ref=f31e132]
+                  - text: Enter a skill.
+                - generic [ref=f31e133]:
+                  - text: Level (optional)
+                  - textbox "Level (optional)" [ref=f31e134]:
+                    - /placeholder: For example, Advanced
+              - button "Remove skill 1" [ref=f31e135] [cursor=pointer]:
+                - generic: 
+                - generic [ref=f31e136]: Remove skill
+            - button "Add skill" [active] [ref=f31e63] [cursor=pointer]:
+              - generic: 
+          - region "Languages" [ref=f31e65]:
+            - generic [ref=f31e66]:
+              - heading "Languages" [level=2] [ref=f31e67]
+              - paragraph [ref=f31e68]: Add languages and your preferred proficiency description.
+            - button "Add language" [ref=f31e69] [cursor=pointer]:
+              - generic: 
+          - region "Certifications" [ref=f31e71]:
+            - generic [ref=f31e72]:
+              - heading "Certifications" [level=2] [ref=f31e73]
+              - paragraph [ref=f31e74]: Include professional certifications or completed training.
+            - button "Add certification" [ref=f31e75] [cursor=pointer]:
+              - generic: 
+          - region "Projects" [ref=f31e77]:
+            - generic [ref=f31e78]:
+              - heading "Projects" [level=2] [ref=f31e79]
+              - paragraph [ref=f31e80]: Show selected personal, academic, or professional projects.
+            - button "Add project" [ref=f31e81] [cursor=pointer]:
+              - generic: 
+          - button "Save profile" [ref=f31e84] [cursor=pointer]:
+            - generic: 
+  - generic [ref=f31e87]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

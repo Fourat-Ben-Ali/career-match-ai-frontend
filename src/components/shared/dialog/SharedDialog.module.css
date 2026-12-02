@@ -1,0 +1,15 @@
+.dialog {
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: var(--cm-shadow-card);
+  overflow: hidden;
+}
+
+.dialog :global(.p-dialog-header) {
+  color: var(--cm-color-text);
+  font-weight: 650;
+}
+
+.dialog :global(.p-dialog-content) {
+  color: var(--cm-color-text-muted);
+}

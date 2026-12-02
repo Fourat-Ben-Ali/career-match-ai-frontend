@@ -1,0 +1,99 @@
+- generic [active] [ref=f34e1]:
+  - generic [ref=f34e3]:
+    - link "Skip to content" [ref=f34e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f34e5]:
+      - generic [ref=f34e6]:
+        - link "CareerMatch AI workspace" [ref=f34e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f34e8]: CM
+          - generic [ref=f34e9]:
+            - text: CareerMatch
+            - strong [ref=f34e10]: AI
+        - generic [ref=f34e11]:
+          - generic [ref=f34e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f34e13]:
+              - link "Overview" [ref=f34e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f34e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "Opportunities" [ref=f34e16] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f34e17] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f34e18] [cursor=pointer]
+    - main [ref=f34e20]:
+      - generic [ref=f34e21]:
+        - generic [ref=f34e22]:
+          - paragraph [ref=f34e23]: Your information
+          - heading "Candidate profile" [level=1] [ref=f34e24]
+          - paragraph [ref=f34e25]: Add the details you want to use across your career search. Your profile is saved only in this browser and is not sent to a server.
+        - paragraph [ref=f34e26]: Profile data stays in this browser on this device. Avoid using a shared device if you do not want others with browser access to see it.
+        - generic [ref=f34e27]:
+          - region "Personal details" [ref=f34e28]:
+            - generic [ref=f34e29]:
+              - heading "Personal details" [level=2] [ref=f34e30]
+              - paragraph [ref=f34e31]: How you would like to be identified in your profile.
+            - generic [ref=f34e32]:
+              - generic [ref=f34e33]:
+                - generic [ref=f34e34]: Full name *
+                - textbox "Full name *" [ref=f34e35]
+              - generic [ref=f34e36]:
+                - generic [ref=f34e37]: Email address *
+                - textbox "Email address *" [ref=f34e38]
+              - generic [ref=f34e39]:
+                - text: Phone number
+                - textbox "Phone number" [ref=f34e40]
+              - generic [ref=f34e41]:
+                - text: Location
+                - textbox "Location" [ref=f34e42]
+              - generic [ref=f34e43]:
+                - text: Professional headline
+                - textbox "Professional headline" [ref=f34e44]:
+                  - /placeholder: For example, Product designer
+              - generic [ref=f34e45]:
+                - text: Profile summary
+                - textbox "Profile summary" [ref=f34e46]
+          - region "Work experience" [ref=f34e47]:
+            - generic [ref=f34e48]:
+              - heading "Work experience" [level=2] [ref=f34e49]
+              - paragraph [ref=f34e50]: Add roles that are relevant to the opportunities you want.
+            - button "Add experience" [ref=f34e51] [cursor=pointer]:
+              - generic: 
+          - region "Education" [ref=f34e53]:
+            - generic [ref=f34e54]:
+              - heading "Education" [level=2] [ref=f34e55]
+              - paragraph [ref=f34e56]: Add degrees, training, or other relevant study.
+            - button "Add education" [ref=f34e57] [cursor=pointer]:
+              - generic: 
+          - region "Skills" [ref=f34e59]:
+            - generic [ref=f34e60]:
+              - heading "Skills" [level=2] [ref=f34e61]
+              - paragraph [ref=f34e62]: List your skills and, if useful, your level of experience.
+            - button "Add skill" [ref=f34e63] [cursor=pointer]:
+              - generic: 
+          - region "Languages" [ref=f34e65]:
+            - generic [ref=f34e66]:
+              - heading "Languages" [level=2] [ref=f34e67]
+              - paragraph [ref=f34e68]: Add languages and your preferred proficiency description.
+            - button "Add language" [ref=f34e69] [cursor=pointer]:
+              - generic: 
+          - region "Certifications" [ref=f34e71]:
+            - generic [ref=f34e72]:
+              - heading "Certifications" [level=2] [ref=f34e73]
+              - paragraph [ref=f34e74]: Include professional certifications or completed training.
+            - button "Add certification" [ref=f34e75] [cursor=pointer]:
+              - generic: 
+          - region "Projects" [ref=f34e77]:
+            - generic [ref=f34e78]:
+              - heading "Projects" [level=2] [ref=f34e79]
+              - paragraph [ref=f34e80]: Show selected personal, academic, or professional projects.
+            - button "Add project" [ref=f34e81] [cursor=pointer]:
+              - generic: 
+          - button "Save profile" [ref=f34e84] [cursor=pointer]:
+            - generic: 
+  - generic [ref=f34e87]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

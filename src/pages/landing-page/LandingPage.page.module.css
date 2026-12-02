@@ -1,0 +1,4 @@
+.page {
+  display: grid;
+  gap: clamp(5rem, 11vw, 9rem);
+}

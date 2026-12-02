@@ -1,0 +1,77 @@
+import type { ReactElement } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import {
+  ProtectedLayout,
+  PublicLayout,
+  RoutePlaceholder,
+} from "components/shared";
+import {
+  CandidateProfilePage,
+  CvManagementPage,
+  DashboardPage,
+  ForgotPasswordPage,
+  JobDiscoveryPage,
+  JobOpportunitiesPage,
+  JobPreferencesPage,
+  LandingPage,
+  LoginPage,
+  RegistrationPage,
+  ResetPasswordPage,
+} from "pages";
+
+export const AppRouter = (): ReactElement => (
+  <BrowserRouter
+    future={{
+      v7_relativeSplatPath: true,
+      v7_startTransition: true,
+    }}
+  >
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route
+          element={<LandingPage />}
+          index
+        />
+        <Route element={<RegistrationPage />} path="register" />
+        <Route element={<LoginPage />} path="login" />
+        <Route element={<ForgotPasswordPage />} path="forgot-password" />
+        <Route element={<ResetPasswordPage />} path="reset-password" />
+      </Route>
+      <Route element={<ProtectedLayout />} path="/app">
+        <Route element={<DashboardPage />} index />
+        <Route element={<CandidateProfilePage />} path="profile" />
+        <Route element={<CvManagementPage />} path="cv" />
+        <Route element={<JobPreferencesPage />} path="preferences" />
+        <Route element={<JobDiscoveryPage />} path="discovery" />
+        <Route element={<JobOpportunitiesPage />} path="opportunities" />
+        <Route
+          element={
+            <RoutePlaceholder
+              featureName="Application tracker"
+              featureNumber={16}
+            />
+          }
+          path="applications"
+        />
+        <Route
+          element={
+            <RoutePlaceholder
+              featureName="Candidate workspace"
+              featureNumber={6}
+            />
+          }
+          path="*"
+        />
+      </Route>
+      <Route
+        element={
+          <RoutePlaceholder
+            featureName="Page not found"
+            featureNumber={0}
+          />
+        }
+        path="*"
+      />
+    </Routes>
+  </BrowserRouter>
+);

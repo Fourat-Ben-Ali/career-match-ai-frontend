@@ -1,0 +1,47 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e3]:
+    - link "Skip to content" [ref=f27e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f27e5]:
+      - generic [ref=f27e6]:
+        - link "CareerMatch AI home" [ref=f27e7] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=f27e8]: CM
+          - generic [ref=f27e9]:
+            - text: CareerMatch
+            - strong [ref=f27e10]: AI
+        - button "Open navigation menu" [ref=f27e12] [cursor=pointer]:
+          - generic: 
+    - main [ref=f27e13]:
+      - region "Sign in to your account" [ref=f27e14]:
+        - paragraph [ref=f27e15]: Welcome back
+        - heading "Sign in to your account" [level=1] [ref=f27e16]
+        - paragraph [ref=f27e17]: This is a frontend demo. Any valid email and non-empty password will continue; your credentials are not sent, saved, or verified.
+        - generic [ref=f27e19]:
+          - generic [ref=f27e20]:
+            - generic [ref=f27e21]: Email address *
+            - textbox "Email address *" [ref=f27e22]
+          - generic [ref=f27e23]:
+            - generic [ref=f27e24]:
+              - generic [ref=f27e25]: Password *
+              - textbox "Password *" [ref=f27e26]
+            - button "Show password" [ref=f27e27] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f27e28]: 
+          - generic [ref=f27e29]:
+            - generic [ref=f27e30]:
+              - checkbox "Remember me" [ref=f27e32] [cursor=pointer]
+              - generic [ref=f27e34]: Remember me
+            - link "Forgot password?" [ref=f27e35] [cursor=pointer]:
+              - /url: /forgot-password
+          - button "Sign in" [ref=f27e36] [cursor=pointer]
+          - paragraph [ref=f27e38]:
+            - text: New to CareerMatch AI?
+            - link "Create an account" [ref=f27e39] [cursor=pointer]:
+              - /url: /register
+    - contentinfo [ref=f27e40]:
+      - generic [ref=f27e41]: CareerMatch AI
+      - generic [ref=f27e42]: Find a role that fits your next chapter.
+  - generic [ref=f27e44]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

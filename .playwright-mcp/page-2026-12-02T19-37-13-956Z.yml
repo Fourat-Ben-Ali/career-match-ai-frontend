@@ -1,0 +1,27 @@
+- generic [active] [ref=f18e1]:
+  - generic [ref=f18e45]:
+    - link "Skip to content" [ref=f18e46] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f18e47]:
+      - generic [ref=f18e48]:
+        - link "CareerMatch AI workspace" [ref=f18e49] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f18e50]: CM
+          - generic [ref=f18e51]:
+            - text: CareerMatch
+            - strong [ref=f18e52]: AI
+        - generic [ref=f18e53]:
+          - button "Open navigation menu" [ref=f18e55] [cursor=pointer]:
+            - generic: 
+          - button "Sign out" [ref=f18e56] [cursor=pointer]
+    - main [ref=f18e58]:
+      - generic [ref=f18e59]:
+        - paragraph [ref=f18e60]: Feature 06
+        - status [ref=f18e61]:
+          - generic [ref=f18e62]:
+            - heading "Dashboard is coming soon" [level=2] [ref=f18e63]
+            - paragraph [ref=f18e64]: Dashboard is planned and will be added in its feature phase.
+  - generic [ref=f18e44]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

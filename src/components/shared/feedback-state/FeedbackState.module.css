@@ -1,0 +1,51 @@
+.feedback {
+  align-items: flex-start;
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  display: flex;
+  gap: 1rem;
+  margin-inline: auto;
+  max-width: 46rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  color: var(--cm-color-text);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.message {
+  color: var(--cm-color-text-muted);
+  line-height: 1.6;
+  margin: 0.4rem 0 0;
+}
+
+.action {
+  margin-top: 1rem;
+}
+
+.error {
+  border-color: #efc7c5;
+}
+
+.error .icon {
+  background: #fff0ef;
+  color: var(--cm-color-danger);
+}
+
+.success .icon {
+  background: #e8f6f1;
+  color: var(--cm-color-success);
+}
+
+.loading .icon {
+  background: #edf2ff;
+  color: var(--cm-color-brand);
+}

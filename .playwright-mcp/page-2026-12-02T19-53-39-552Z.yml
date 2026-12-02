@@ -1,0 +1,70 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e45]:
+    - link "Skip to content" [ref=f27e46] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f27e47]:
+      - generic [ref=f27e48]:
+        - link "CareerMatch AI workspace" [ref=f27e49] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f27e50]: CM
+          - generic [ref=f27e51]:
+            - text: CareerMatch
+            - strong [ref=f27e52]: AI
+        - generic [ref=f27e53]:
+          - button "Open navigation menu" [ref=f27e55] [cursor=pointer]:
+            - generic: 
+          - button "Sign out" [ref=f27e56] [cursor=pointer]
+    - main [ref=f27e58]:
+      - generic [ref=f27e59]:
+        - generic [ref=f27e60]:
+          - paragraph [ref=f27e61]: Overview
+          - heading "Welcome to your workspace" [level=1] [ref=f27e62]
+          - paragraph [ref=f27e63]: A starting point for your career search. This demo has no connected profile, CV, job, or application data.
+        - region "Career search metrics" [ref=f27e64]:
+          - article [ref=f27e65]:
+            - generic [ref=f27e67]: 
+            - paragraph [ref=f27e68]: CVs uploaded
+            - paragraph [ref=f27e69]: "0"
+          - article [ref=f27e70]:
+            - generic [ref=f27e72]: 
+            - paragraph [ref=f27e73]: Saved opportunities
+            - paragraph [ref=f27e74]: "0"
+          - article [ref=f27e75]:
+            - generic [ref=f27e77]: 
+            - paragraph [ref=f27e78]: Applications tracked
+            - paragraph [ref=f27e79]: "0"
+        - generic [ref=f27e80]:
+          - region "Recent activity" [ref=f27e81]:
+            - heading "Recent activity" [level=2] [ref=f27e82]
+            - status [ref=f27e83]:
+              - generic [ref=f27e84]:
+                - heading "No recent activity" [level=2] [ref=f27e85]
+                - paragraph [ref=f27e86]: Your activity will appear here when profile, CV, and job-search features are connected.
+          - region "Quick actions" [ref=f27e87]:
+            - heading "Quick actions" [level=2] [ref=f27e88]
+            - generic [ref=f27e89]:
+              - link "Build your profile Add the experience and skills you want to highlight." [ref=f27e90] [cursor=pointer]:
+                - /url: /app/profile
+                - generic [ref=f27e92]: 
+                - generic [ref=f27e93]:
+                  - generic [ref=f27e94]: Build your profile
+                  - generic [ref=f27e95]: Add the experience and skills you want to highlight.
+                - generic [ref=f27e97]: 
+              - link "Upload a CV CV management is planned for a later feature." [ref=f27e98] [cursor=pointer]:
+                - /url: /app/cv
+                - generic [ref=f27e100]: 
+                - generic [ref=f27e101]:
+                  - generic [ref=f27e102]: Upload a CV
+                  - generic [ref=f27e103]: CV management is planned for a later feature.
+                - generic [ref=f27e105]: 
+              - link "Browse opportunities Job discovery is planned for a later feature." [ref=f27e106] [cursor=pointer]:
+                - /url: /app/opportunities
+                - generic [ref=f27e108]: 
+                - generic [ref=f27e109]:
+                  - generic [ref=f27e110]: Browse opportunities
+                  - generic [ref=f27e111]: Job discovery is planned for a later feature.
+                - generic [ref=f27e113]: 
+  - generic [ref=f27e44]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

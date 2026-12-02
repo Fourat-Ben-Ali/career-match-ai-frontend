@@ -1,0 +1,103 @@
+.layout {
+  min-height: 100vh;
+}
+
+.skipLink {
+  background: var(--cm-color-text);
+  border-radius: 0 0 0.5rem 0.5rem;
+  color: #fff;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  position: absolute;
+  top: -4rem;
+  z-index: 50;
+}
+
+.skipLink:focus {
+  top: 0;
+}
+
+.header {
+  background: var(--cm-color-surface);
+  border-bottom: 1px solid var(--cm-color-border);
+}
+
+.headerContent {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 82rem;
+  min-height: 4.5rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.brand {
+  align-items: center;
+  color: var(--cm-color-text);
+  display: inline-flex;
+  font-size: 1.05rem;
+  font-weight: 700;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+.brand strong {
+  color: var(--cm-color-brand);
+}
+
+.brandMark {
+  align-items: center;
+  background: var(--cm-color-brand);
+  border-radius: 0.7rem;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.8rem;
+  height: 2.25rem;
+  justify-content: center;
+  letter-spacing: 0.02em;
+  width: 2.25rem;
+}
+
+.headerActions {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.signOutButton {
+  flex: 0 0 auto;
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 82rem;
+  padding: clamp(2.5rem, 7vw, 5rem) 1.5rem;
+}
+
+@media (max-width: 47.99rem) {
+  .headerContent {
+    min-height: 4rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .headerActions {
+    gap: 0.25rem;
+  }
+
+  .main {
+    padding: 3rem 1rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .headerContent {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .signOutButton:global(.p-button) {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}

@@ -1,0 +1,59 @@
+.navigation {
+  position: relative;
+}
+
+.menu {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.link {
+  border-radius: 0.5rem;
+  color: var(--cm-color-text-muted);
+  font-size: 0.925rem;
+  font-weight: 550;
+  padding: 0.6rem 0.8rem;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.link:hover,
+.active {
+  background: var(--cm-color-brand-soft);
+  color: var(--cm-color-brand-strong);
+}
+
+.toggle {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  .toggle {
+    display: inline-flex;
+  }
+
+  .menu {
+    background: var(--cm-color-surface);
+    border: 1px solid var(--cm-color-border);
+    border-radius: 0.75rem;
+    box-shadow: var(--cm-shadow-card);
+    display: none;
+    min-width: 13rem;
+    padding: 0.5rem;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.65rem);
+    z-index: 20;
+  }
+
+  .menuOpen {
+    display: grid;
+  }
+
+  .link {
+    padding: 0.75rem;
+  }
+}

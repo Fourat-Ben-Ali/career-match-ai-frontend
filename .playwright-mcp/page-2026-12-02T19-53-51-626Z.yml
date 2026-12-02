@@ -1,0 +1,27 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e45]:
+    - link "Skip to content" [ref=f27e46] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f27e47]:
+      - generic [ref=f27e48]:
+        - link "CareerMatch AI workspace" [ref=f27e49] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f27e50]: CM
+          - generic [ref=f27e51]:
+            - text: CareerMatch
+            - strong [ref=f27e52]: AI
+        - generic [ref=f27e53]:
+          - button "Open navigation menu" [ref=f27e55] [cursor=pointer]:
+            - generic: 
+          - button "Sign out" [ref=f27e56] [cursor=pointer]
+    - main [ref=f27e58]:
+      - generic [ref=f27e114]:
+        - paragraph [ref=f27e115]: Feature 07
+        - status [ref=f27e116]:
+          - generic [ref=f27e117]:
+            - heading "Candidate profile is coming soon" [level=2] [ref=f27e118]
+            - paragraph [ref=f27e119]: Candidate profile is planned and will be added in its feature phase.
+  - generic [ref=f27e44]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

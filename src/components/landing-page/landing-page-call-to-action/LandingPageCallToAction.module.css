@@ -1,0 +1,55 @@
+.callToAction {
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 90% 0, rgb(255 255 255 / 16%), transparent 42%),
+    var(--cm-color-brand);
+  border-radius: 1.35rem;
+  color: #fff;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+
+.eyebrow {
+  color: #c4e7e2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.callToAction h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  letter-spacing: -0.05em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.description {
+  color: #e4f3f1;
+  line-height: 1.6;
+  margin: 0.8rem 0 0;
+  max-width: 35rem;
+}
+
+.callToAction > :global(.p-button) {
+  border-color: #fff;
+  color: var(--cm-color-brand-strong);
+  flex: 0 0 auto;
+  min-height: 3.15rem;
+  padding-inline: 1.2rem;
+}
+
+.callToAction > :global(.p-button:hover) {
+  background: #e7f4f1;
+}
+
+@media (max-width: 42rem) {
+  .callToAction {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}

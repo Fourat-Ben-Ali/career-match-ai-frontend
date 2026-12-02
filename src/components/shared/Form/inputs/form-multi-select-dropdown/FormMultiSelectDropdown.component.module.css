@@ -1,0 +1,13 @@
+.root {
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  min-height: 3rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}

@@ -1,0 +1,44 @@
+- generic [ref=f25e1]:
+  - generic [ref=f25e3]:
+    - link "Skip to content" [ref=f25e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f25e5]:
+      - generic [ref=f25e6]:
+        - link "CareerMatch AI home" [ref=f25e7] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=f25e8]: CM
+          - generic [ref=f25e9]:
+            - text: CareerMatch
+            - strong [ref=f25e10]: AI
+        - button "Open navigation menu" [ref=f25e12] [cursor=pointer]:
+          - generic: 
+    - main [ref=f25e13]:
+      - region "Choose a new password" [ref=f25e45]:
+        - paragraph [ref=f25e46]: Account access
+        - heading "Choose a new password" [level=1] [ref=f25e47]
+        - paragraph [ref=f25e48]: This demo does not verify a reset link or change a saved password. Use this form to preview password validation.
+        - generic [ref=f25e50]:
+          - generic [ref=f25e51]:
+            - generic [ref=f25e52]:
+              - generic [ref=f25e53]: New password *
+              - textbox "New password *" [ref=f25e54]: LongPassword123
+            - button "Show password" [ref=f25e55] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f25e56]: 
+          - generic [ref=f25e57]:
+            - generic [ref=f25e58]:
+              - generic [ref=f25e59]: Confirm new password *
+              - textbox "Confirm new password *" [invalid] [ref=f25e60]: DifferentPassword123
+              - generic [ref=f25e69]: Passwords must match.
+            - button "Show confirmation password" [ref=f25e61] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f25e62]: 
+          - button "Reset password" [active] [ref=f25e63] [cursor=pointer]
+          - paragraph [ref=f25e65]:
+            - link "Return to sign in" [ref=f25e66] [cursor=pointer]:
+              - /url: /login
+    - contentinfo [ref=f25e27]:
+      - generic [ref=f25e28]: CareerMatch AI
+      - generic [ref=f25e29]: Find a role that fits your next chapter.
+  - generic [ref=f25e31]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

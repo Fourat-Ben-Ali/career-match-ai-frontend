@@ -1,0 +1,24 @@
+.table {
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.table :global(.p-datatable-header),
+.table :global(.p-datatable-footer) {
+  background: var(--cm-color-surface);
+  border-color: var(--cm-color-border);
+}
+
+.table :global(.p-datatable-thead > tr > th) {
+  background: var(--cm-color-surface-muted);
+  border-color: var(--cm-color-border);
+  color: var(--cm-color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.table :global(.p-datatable-tbody > tr > td) {
+  border-color: var(--cm-color-border);
+}

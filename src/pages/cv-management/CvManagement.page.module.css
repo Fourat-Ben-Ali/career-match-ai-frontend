@@ -1,0 +1,32 @@
+.page {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pageHeader {
+  max-width: 48rem;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  color: var(--cm-color-text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.description {
+  color: var(--cm-color-text-muted);
+  line-height: 1.65;
+  margin: 0.85rem 0 0;
+  max-width: 44rem;
+}

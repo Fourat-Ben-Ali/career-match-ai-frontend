@@ -1,0 +1,54 @@
+# CareerMatch AI Frontend Backlog
+
+This backlog tracks the frontend-first implementation. Each feature is handled
+individually; implementation does not begin until its plan is approved, and a
+feature is not completed until the user approves its validated result.
+
+Implementation statuses: TODO, PLANNING, APPROVED FOR DEVELOPMENT, IN PROGRESS,
+TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
+
+| ID | Feature | Description | Dependencies | Implementation status | Technical validation | User approval | Remaining issues |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | Application Foundation | Routing, public/protected layouts, shared design system and controls, feedback states, responsive navigation. | None | COMPLETED | Passed: lint, build, browser | Approved | Mock authentication gating was added in Feature 04; later feature routes remain placeholders. |
+| 02 | Landing Page | Platform presentation, workflow, features, calls to action, and auth navigation. | 01 | COMPLETED | Passed: lint, build, browser | Approved | Login is available as a client-only mock in Feature 04. |
+| 03 | Registration | Validated registration form with password visibility and login navigation. | 01 | COMPLETED | Passed: lint, build, browser | Approved | Client-only validation; no account data is sent or saved. |
+| 04 | Login | Validated login, remember me, mock authentication, recovery link, dashboard redirect. | 01 | COMPLETED | Passed: lint, build, browser | Approved | Client-only mock; no real credential verification or server authorization. |
+| 05 | Password Recovery | Forgot/reset password pages with validation and confirmation states. | 01, 04 | COMPLETED | Passed: lint, build, browser | Approved | Client-only simulation; no email, token verification, or password changes are sent or saved. |
+| 06 | Dashboard & Application Layout | Responsive authenticated navigation, dashboard metrics, recent activity, and quick actions. | 01, 04 | COMPLETED | Passed: lint, build, browser (route gate, dashboard, quick actions, sign-out, responsive layouts) | Approved | Metrics and activity remain empty until their corresponding dashboard data sources are connected. |
+| 07 | Candidate Profile | Editable candidate information, experience, education, skills, languages, certifications, and projects. | 06 | COMPLETED | Passed: lint, build, browser (validation, repeatable sections, local save/reload, responsive layouts) | Approved | Profile data is saved only in this browser; no backend sync. |
+| 08 | CV Management | PDF upload, validation, progress, preview, mock extraction, correction, and CV management. | 06, 07 | COMPLETED | Passed: lint, build, browser (PDF validation, preview, correction, removal, and 320px responsive layout) | Approved | PDF remains in memory only; no upload, persistence, or real extraction. |
+| 09 | Job Preferences | Candidate job titles, locations, contract, experience, work mode, salary, relocation, and discovery settings. | 06 | COMPLETED | Passed: lint, build, browser (save/reload, Discovery handoff, stacked fields, and 320px responsive layout) | Approved | Preferences remain local to this browser; no backend sync or alerts. |
+| 10 | Job Discovery & Sources | Source configuration, mock discovery, progress, availability, synchronization, and async states. | 06, 09 | COMPLETED | Passed: lint, build, browser (source validation, mock discovery/synchronization, cancellation, and 320px responsive layout) | Approved | All source availability is unknown; discovery and synchronization are simulations with no external requests or real results. |
+| 11 | Matching Job Opportunities | Searchable, filterable, sortable, paginated opportunity list with bookmarks and responsive presentation. | 06, 09, 10 | AWAITING USER APPROVAL | Passed: lint, build, browser (search, filters, sorting, bookmarks, pagination, preference-fit estimates, and responsive widths from 320px to 1440px) | Pending final review | Uses labeled demo listings only; bookmarks are browser-local, and no job source or application link is connected. |
+| 12 | Job Details & Matching Analysis | Job details, matching analysis, mock explanation, source link, and apply action. | 11 | TODO | Not started | Pending | Not started. |
+| 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | TODO | Not started | Pending | Not started. |
+| 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | TODO | Not started | Pending | Not started. |
+| 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | TODO | Not started | Pending | Not started. |
+| 16 | Application Tracker | Application list, filters, statuses, CV versions, history, notes, and status updates. | 15 | TODO | Not started | Pending | Not started. |
+| 17 | Notifications | Mock job, discovery, CV, and application notifications with read state and preferences. | 06, 10, 14, 15 | TODO | Not started | Pending | Not started. |
+| 18 | Account & Settings | Account details, password, language, notification/discovery/privacy preferences, and deletion interface. | 06 | TODO | Not started | Pending | Not started. |
+
+## Current inventory
+
+- The Vite/React 19 application entry point, PrimeReact provider/theme setup,
+  React Router route tree, public/protected layout shells, and global design
+  tokens are in place.
+- Shared React Hook Form-oriented controls exist under
+  `src/components/shared/Form`, including text, checkbox, dropdown, calendar,
+  file upload, and other inputs. Shared buttons, dialogs, tables, and feedback
+  states are also available.
+- The landing page is implemented at `/`, registration is available at
+  `/register`, `/login` provides client-only mock authentication, password
+  recovery/reset are available at `/forgot-password` and `/reset-password`,
+  the dashboard is implemented, `/app/profile` provides the candidate profile
+  editor with browser-local persistence, `/app/cv` provides in-memory PDF
+  preview and mock corrections, `/app/preferences` stores job preferences in
+  browser local storage, `/app/discovery` provides source setup and explicitly
+  simulated discovery/synchronization, and `/app/opportunities` presents
+  searchable sample listings with local bookmarks and preference-fit estimates.
+- Yup and its React Hook Form resolver support registration, login, and
+  password recovery validation. Redux Toolkit and React Redux hold the mock
+  authentication state. No API service layer or test runner is declared in
+  `package.json`.
+- `docs/architecture-guidelines.md` and `.github/copilot-instructions.md`
+  define the applicable architecture and validation conventions.

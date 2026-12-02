@@ -1,0 +1,383 @@
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 76rem;
+  min-width: 0;
+}
+
+.pageHeader {
+  max-width: 48rem;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.pageHeader h1 {
+  color: var(--cm-color-text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.description,
+.resultsHeader p {
+  color: var(--cm-color-text-muted);
+  line-height: 1.6;
+  margin: 0.55rem 0 0;
+}
+
+.disclosure,
+.preferencePrompt,
+.filterPanel,
+.opportunityCard {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1.2rem 3rem rgb(23 39 58 / 5%);
+}
+
+.disclosure {
+  align-items: start;
+  background: var(--cm-color-brand-soft);
+  display: flex;
+  gap: 0.8rem;
+  line-height: 1.55;
+  padding: 1rem 1.1rem;
+}
+
+.disclosure i {
+  color: var(--cm-color-brand-strong);
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.disclosure p {
+  margin: 0;
+}
+
+.preferencePrompt {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+}
+
+.preferencePrompt p {
+  color: var(--cm-color-text-muted);
+  margin: 0;
+}
+
+.preferencePrompt a {
+  color: var(--cm-color-brand-strong);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.filterPanel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.filterField {
+  align-content: start;
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filterField > :global(label) {
+  color: var(--cm-color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filterField :global(.p-inputtext),
+.filterField :global(.p-dropdown) {
+  border-color: var(--cm-color-border-strong);
+  border-radius: 0.65rem;
+  min-height: 2.8rem;
+  width: 100%;
+}
+
+.searchField {
+  grid-column: span 2;
+}
+
+.filterActions {
+  align-items: center;
+  border-top: 1px solid var(--cm-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+}
+
+.results {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.resultsHeader {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+}
+
+.resultsHeader h2 {
+  color: var(--cm-color-text);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.resultsHeader p {
+  font-size: 0.88rem;
+  margin-top: 0.25rem;
+}
+
+.sampleCount,
+.demoBadge {
+  background: var(--cm-color-surface-muted);
+  border-radius: 999px;
+  color: var(--cm-color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+  padding: 0.35rem 0.65rem;
+}
+
+.opportunityGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.opportunityCard {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.cardHeader {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.titleGroup {
+  min-width: 0;
+}
+
+.demoBadge {
+  display: inline-flex;
+  margin-bottom: 0.55rem;
+}
+
+.titleGroup h3 {
+  color: var(--cm-color-text);
+  font-size: 1.12rem;
+  line-height: 1.3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.titleGroup p {
+  color: var(--cm-color-text-muted);
+  margin: 0.25rem 0 0;
+}
+
+.bookmarkButton {
+  color: var(--cm-color-brand-strong);
+  flex: 0 0 auto;
+}
+
+.bookmarkButton:global(.p-button[aria-pressed="true"]) {
+  background: var(--cm-color-brand-soft);
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+}
+
+.metadata span {
+  align-items: center;
+  color: var(--cm-color-text-muted);
+  display: inline-flex;
+  font-size: 0.82rem;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.metadata i {
+  color: var(--cm-color-brand-strong);
+  flex: 0 0 auto;
+}
+
+.summary {
+  color: var(--cm-color-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill {
+  background: var(--cm-color-surface-muted);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 999px;
+  color: var(--cm-color-text);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+}
+
+.cardFooter {
+  align-items: end;
+  border-top: 1px solid var(--cm-color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+}
+
+.salaryLabel,
+.experience,
+.matchLabel {
+  color: var(--cm-color-text-muted);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.salary {
+  color: var(--cm-color-text);
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin: 0.2rem 0;
+}
+
+.match {
+  display: grid;
+  gap: 0.45rem;
+  min-width: min(100%, 10rem);
+}
+
+.matchLabel {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+}
+
+.matchLabel strong {
+  color: var(--cm-color-brand-strong);
+}
+
+.matchTrack {
+  background: var(--cm-color-surface-muted);
+  border-radius: 999px;
+  display: block;
+  height: 0.45rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.matchFill {
+  background: var(--cm-color-brand);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+}
+
+.matchUnavailable {
+  color: var(--cm-color-text-muted);
+  font-size: 0.78rem;
+  max-width: 12rem;
+  text-align: right;
+}
+
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.pagination span {
+  color: var(--cm-color-text-muted);
+  font-size: 0.88rem;
+  min-width: 6rem;
+  text-align: center;
+}
+
+@media (max-width: 60rem) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opportunityGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 38rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .searchField {
+    grid-column: auto;
+  }
+
+  .filterActions {
+    justify-content: flex-start;
+  }
+
+  .cardFooter {
+    align-items: start;
+  }
+
+  .match {
+    width: 100%;
+  }
+
+  .matchUnavailable {
+    max-width: none;
+    text-align: left;
+  }
+
+  .pagination {
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,280 @@
+.panel {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.header {
+  max-width: 52rem;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.header h1,
+.sectionHeader h2 {
+  color: var(--cm-color-text);
+  margin: 0;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.intro,
+.sectionDescription {
+  color: var(--cm-color-text-muted);
+  line-height: 1.65;
+  margin: 0.75rem 0 0;
+}
+
+.disclosure {
+  align-items: flex-start;
+  background: var(--cm-color-brand-soft);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.9rem;
+  color: var(--cm-color-text);
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+}
+
+.disclosure > i {
+  color: var(--cm-color-brand);
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.disclosure p {
+  line-height: 1.55;
+  margin: 0;
+}
+
+.section {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(15 23 42 / 4%);
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.sectionHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.sectionHeader h2 {
+  font-size: 1.25rem;
+}
+
+.sourceOption:focus-within {
+  outline: 3px solid var(--cm-color-brand);
+  outline-offset: 3px;
+}
+
+.preferenceGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.preferenceItem {
+  min-width: 0;
+}
+
+.preferenceItem dt {
+  color: var(--cm-color-text-muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.preferenceItem dd {
+  color: var(--cm-color-text);
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sourceList {
+  border: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.visuallyHidden {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.sourceOption {
+  align-items: center;
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.8rem;
+  cursor: pointer;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 0.9rem;
+}
+
+.sourceOption input {
+  accent-color: var(--cm-color-brand);
+  height: 1.1rem;
+  margin: 0;
+  width: 1.1rem;
+}
+
+.sourceCopy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.sourceName {
+  color: var(--cm-color-text);
+  font-weight: 650;
+}
+
+.sourceDescription,
+.availability {
+  color: var(--cm-color-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.sourceStatus {
+  align-items: center;
+  color: var(--cm-color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  gap: 0.35rem;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.statusDot {
+  background: var(--cm-color-text-muted);
+  border-radius: 50%;
+  height: 0.5rem;
+  width: 0.5rem;
+}
+
+.availability {
+  flex-basis: 100%;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.progressPanel {
+  background: var(--cm-color-surface-muted);
+  border-radius: 0.85rem;
+  padding: 1rem;
+}
+
+.progressHeader {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.progressHeader h3 {
+  color: var(--cm-color-text);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.progressHeader span {
+  color: var(--cm-color-brand);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.progressPanel p {
+  color: var(--cm-color-text-muted);
+  margin: 0.5rem 0 0.75rem;
+}
+
+.progressTrack {
+  background: var(--cm-color-border);
+  border-radius: 999px;
+  height: 0.55rem;
+  overflow: hidden;
+}
+
+.progressFill {
+  background: var(--cm-color-brand);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  transition: width 180ms ease;
+}
+
+@media (max-width: 42rem) {
+  .sectionHeader {
+    flex-direction: column;
+  }
+
+  .preferenceGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sourceOption {
+    align-items: start;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .sourceStatus {
+    grid-column: 2;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .availability {
+    flex-basis: auto;
+    margin-left: 0.25rem;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions > * {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    transition: none;
+  }
+}

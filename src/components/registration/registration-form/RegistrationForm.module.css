@@ -1,0 +1,142 @@
+.formContainer {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: 0 1.2rem 3rem rgb(23 39 58 / 6%);
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.nameFields {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form :global(.field) {
+  min-width: 0;
+}
+
+.form :global(.field > label) {
+  color: var(--cm-color-text);
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.form :global(.field .p-inputtext) {
+  border-color: var(--cm-color-border-strong);
+  border-radius: 0.65rem;
+  min-height: 2.9rem;
+  width: 100%;
+}
+
+.form :global(.field .p-inputtext:focus) {
+  border-color: var(--cm-color-brand);
+  box-shadow: 0 0 0 3px rgb(22 127 114 / 12%);
+}
+
+.form :global(.p-error) {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+.passwordField {
+  min-width: 0;
+  position: relative;
+}
+
+.passwordField :global(.p-inputtext) {
+  padding-right: 3rem;
+}
+
+.passwordToggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--cm-color-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 2.25rem;
+  justify-content: center;
+  position: absolute;
+  right: 0.45rem;
+  top: 1.85rem;
+  width: 2.25rem;
+}
+
+.passwordToggle:hover {
+  background: var(--cm-color-surface-muted);
+  color: var(--cm-color-text);
+}
+
+.passwordToggle:focus-visible {
+  outline: 3px solid #6ab8ad;
+  outline-offset: 1px;
+}
+
+.terms :global(.p-checkbox) {
+  flex: 0 0 auto;
+}
+
+.terms {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.terms > label {
+  color: var(--cm-color-text-muted);
+  flex: 1;
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.terms :global(.p-error) {
+  flex-basis: 100%;
+  margin-left: 2rem;
+}
+
+.submitButton {
+  justify-content: center;
+  min-height: 3rem;
+  width: 100%;
+}
+
+.loginPrompt {
+  color: var(--cm-color-text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  text-align: center;
+}
+
+.loginPrompt a,
+.feedbackLink {
+  color: var(--cm-color-brand-strong);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.loginPrompt a:hover,
+.feedbackLink:hover {
+  color: var(--cm-color-brand);
+}
+
+@media (max-width: 38rem) {
+  .nameFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

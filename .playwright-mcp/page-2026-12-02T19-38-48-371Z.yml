@@ -1,0 +1,36 @@
+- generic [active] [ref=f21e1]:
+  - generic [ref=f21e3]:
+    - link "Skip to content" [ref=f21e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f21e5]:
+      - generic [ref=f21e6]:
+        - link "CareerMatch AI workspace" [ref=f21e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f21e8]: CM
+          - generic [ref=f21e9]:
+            - text: CareerMatch
+            - strong [ref=f21e10]: AI
+        - generic [ref=f21e11]:
+          - generic [ref=f21e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f21e13]:
+              - link "Overview" [ref=f21e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f21e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "Opportunities" [ref=f21e16] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f21e17] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f21e18] [cursor=pointer]
+    - main [ref=f21e20]:
+      - generic [ref=f21e21]:
+        - paragraph [ref=f21e22]: Feature 06
+        - status [ref=f21e23]:
+          - generic [ref=f21e24]:
+            - heading "Dashboard is coming soon" [level=2] [ref=f21e25]
+            - paragraph [ref=f21e26]: Dashboard is planned and will be added in its feature phase.
+  - generic [ref=f21e28]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

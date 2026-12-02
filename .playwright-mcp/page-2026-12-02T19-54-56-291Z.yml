@@ -1,0 +1,52 @@
+- generic [active] [ref=f28e1]:
+  - generic [ref=f28e74]:
+    - link "Skip to content" [ref=f28e75] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f28e76]:
+      - generic [ref=f28e77]:
+        - link "CareerMatch AI home" [ref=f28e78] [cursor=pointer]:
+          - /url: /
+          - generic [aria-hidden] [ref=f28e79]: CM
+          - generic [ref=f28e80]:
+            - text: CareerMatch
+            - strong [ref=f28e81]: AI
+        - generic [ref=f28e82]:
+          - text: 
+          - navigation "Main navigation" [ref=f28e83]:
+            - link "Sign in" [ref=f28e84] [cursor=pointer]:
+              - /url: /login
+            - link "Create account" [ref=f28e85] [cursor=pointer]:
+              - /url: /register
+    - main [ref=f28e86]:
+      - region "Sign in to your account" [ref=f28e87]:
+        - paragraph [ref=f28e88]: Welcome back
+        - heading "Sign in to your account" [level=1] [ref=f28e89]
+        - paragraph [ref=f28e90]: This is a frontend demo. Any valid email and non-empty password will continue; your credentials are not sent, saved, or verified.
+        - generic [ref=f28e92]:
+          - generic [ref=f28e93]:
+            - generic [ref=f28e94]: Email address *
+            - textbox "Email address *" [ref=f28e95]
+          - generic [ref=f28e96]:
+            - generic [ref=f28e97]:
+              - generic [ref=f28e98]: Password *
+              - textbox "Password *" [ref=f28e99]
+            - button "Show password" [ref=f28e100] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f28e101]: 
+          - generic [ref=f28e102]:
+            - generic [ref=f28e103]:
+              - checkbox "Remember me" [ref=f28e105] [cursor=pointer]
+              - generic [ref=f28e107]: Remember me
+            - link "Forgot password?" [ref=f28e108] [cursor=pointer]:
+              - /url: /forgot-password
+          - button "Sign in" [ref=f28e109] [cursor=pointer]
+          - paragraph [ref=f28e111]:
+            - text: New to CareerMatch AI?
+            - link "Create an account" [ref=f28e112] [cursor=pointer]:
+              - /url: /register
+    - contentinfo [ref=f28e113]:
+      - generic [ref=f28e114]: CareerMatch AI
+      - generic [ref=f28e115]: Find a role that fits your next chapter.
+  - generic [ref=f28e73]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé
