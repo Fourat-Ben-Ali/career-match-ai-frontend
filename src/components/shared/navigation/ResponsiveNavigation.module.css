@@ -30,7 +30,7 @@
   display: none;
 }
 
-@media (max-width: 63.99rem) {
+@media (max-width: 79.99rem) {
   .toggle {
     display: inline-flex;
   }

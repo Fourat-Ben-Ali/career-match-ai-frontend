@@ -1,0 +1,479 @@
+.builder {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.safetyNotice,
+.setupCard,
+.reviewCard,
+.comparisonCard,
+.previewCard {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: var(--cm-shadow-card);
+}
+
+.safetyNotice {
+  align-items: flex-start;
+  background: var(--cm-color-brand-soft);
+  border-color: transparent;
+  color: var(--cm-color-brand-strong);
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+}
+
+.safetyNotice i {
+  margin-top: 0.15rem;
+}
+
+.safetyNotice p,
+.sectionHeading p,
+.roleContext p,
+.setupFooter p,
+.templateDisclosure,
+.previewTop p,
+.previewFooter p,
+.comparisonCard > p {
+  color: var(--cm-color-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.safetyNotice p {
+  color: inherit;
+}
+
+.profilePrompt {
+  max-width: 48rem;
+}
+
+.profileLink {
+  color: var(--cm-color-brand-strong);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.setupCard,
+.reviewCard,
+.comparisonCard,
+.previewCard {
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.sectionHeading,
+.previewTop {
+  align-items: flex-start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand-strong);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  margin: 0 0 0.45rem;
+  text-transform: uppercase;
+}
+
+.sectionHeading h2,
+.comparisonCard h2,
+.previewTop h2 {
+  color: var(--cm-color-text);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+.sectionHeading > div > p:last-child {
+  margin-top: 0.5rem;
+  max-width: 44rem;
+}
+
+.stepIcon {
+  align-items: center;
+  background: var(--cm-color-brand-soft);
+  border-radius: 0.85rem;
+  color: var(--cm-color-brand-strong);
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+
+.setupGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+}
+
+.setupGrid > * {
+  min-width: 0;
+}
+
+.setupGrid :global(.p-dropdown) {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.setupGrid :global(.p-dropdown-label) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roleContext {
+  background: var(--cm-color-surface-muted);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+}
+
+.roleContext > div {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.roleContext strong {
+  color: var(--cm-color-text);
+}
+
+.roleContext span {
+  color: var(--cm-color-text-muted);
+  font-size: 0.9rem;
+}
+
+.templateDisclosure {
+  font-size: 0.86rem;
+  margin-top: 0.75rem;
+}
+
+.setupFooter,
+.approvalFooter,
+.previewFooter {
+  align-items: center;
+  border-top: 1px solid var(--cm-color-border);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+}
+
+.setupFooter p,
+.previewFooter p {
+  font-size: 0.88rem;
+  max-width: 38rem;
+}
+
+.actionMessage,
+.errorMessage {
+  border-radius: 0.65rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+}
+
+.actionMessage {
+  background: var(--cm-color-brand-soft);
+  color: var(--cm-color-brand-strong);
+}
+
+.errorMessage {
+  background: #fff0ee;
+  color: var(--cm-color-danger);
+}
+
+.reviewGrid {
+  align-items: start;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 0.8fr);
+}
+
+.reviewCard {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+}
+
+.formSection {
+  border-top: 1px solid var(--cm-color-border);
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1.15rem;
+}
+
+.formSection h3,
+.changeItem h3 {
+  color: var(--cm-color-text);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.fieldHint {
+  color: var(--cm-color-text-muted);
+  font-size: 0.88rem;
+  margin: -0.5rem 0 0;
+}
+
+.approvalFooter {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.approvedBadge,
+.previewBadge {
+  align-items: center;
+  background: var(--cm-color-brand-soft);
+  border-radius: 99rem;
+  color: var(--cm-color-brand-strong);
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+}
+
+.comparisonCard {
+  min-width: 0;
+}
+
+.comparisonCard h2 {
+  margin-bottom: 0.55rem;
+}
+
+.noChanges {
+  background: var(--cm-color-surface-muted);
+  border-radius: 0.65rem;
+  margin: 1rem 0 0;
+  padding: 0.85rem;
+}
+
+.changeList {
+  display: grid;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.changeItem {
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem;
+}
+
+.changeValues {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.65rem;
+}
+
+.changeValues > div {
+  min-width: 0;
+}
+
+.changeValues span {
+  color: var(--cm-color-text-muted);
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.changeValues p {
+  color: var(--cm-color-text);
+  font-size: 0.85rem;
+  max-height: 8rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.comparisonNote {
+  border-left: 3px solid var(--cm-color-brand);
+  font-size: 0.85rem;
+  margin-top: 1rem !important;
+  padding-left: 0.75rem;
+}
+
+.previewCard {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.previewTop p {
+  margin-top: 0.5rem;
+}
+
+.previewBadge {
+  background: var(--cm-color-surface-muted);
+  color: var(--cm-color-text-muted);
+  flex: 0 0 auto;
+}
+
+.resumePreview {
+  background: #fff;
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.8rem rgb(28 43 63 / 8%);
+  color: #233144;
+  display: grid;
+  gap: 1.1rem;
+  margin: 0 auto;
+  max-width: 55rem;
+  min-height: 32rem;
+  overflow-wrap: anywhere;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  width: 100%;
+}
+
+.previewModern {
+  border-top: 0.35rem solid var(--cm-color-brand);
+}
+
+.previewClassic {
+  border-top: 0.35rem solid #344256;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.previewTechnical {
+  border-left: 0.35rem solid var(--cm-color-brand);
+}
+
+.previewPersonal {
+  border-top: 0.35rem solid var(--cm-color-border);
+}
+
+.resumeHeader {
+  border-bottom: 1px solid #dfe5ec;
+  padding-bottom: 1rem;
+  text-align: center;
+}
+
+.resumeHeader h3 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.resumeHeader > p:not(.contactLine) {
+  color: var(--cm-color-brand-strong);
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 0.35rem 0;
+}
+
+.contactLine {
+  color: #5b6878;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0;
+}
+
+.resumePreview section {
+  min-width: 0;
+}
+
+.resumePreview h4 {
+  border-bottom: 1px solid #dfe5ec;
+  color: #26364a;
+  font-size: 0.9rem;
+  letter-spacing: 0.07em;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.previewParagraph {
+  line-height: 1.65;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skillList li {
+  background: #edf3fa;
+  border-radius: 99rem;
+  color: #304864;
+  font-size: 0.84rem;
+  padding: 0.3rem 0.65rem;
+}
+
+.previewList {
+  display: grid;
+  gap: 0.45rem;
+  line-height: 1.55;
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.previewFooter {
+  border-top: 1px solid var(--cm-color-border);
+  margin-top: 0;
+}
+
+@media (max-width: 58rem) {
+  .reviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .setupGrid,
+  .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .setupFooter,
+  .previewFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .setupFooter :global(.p-button),
+  .previewFooter :global(.p-button) {
+    width: 100%;
+  }
+
+  .sectionHeading,
+  .previewTop {
+    align-items: flex-start;
+  }
+
+  .changeValues {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -11,3 +11,4 @@ export { default as LaTeXTemplatesPage } from "./latex-templates/LaTeXTemplates.
 export { default as LoginPage } from "./login/Login.page";
 export { default as RegistrationPage } from "./registration/Registration.page";
 export { default as ResetPasswordPage } from "./reset-password/ResetPassword.page";
+export { default as ResumeBuilderPage } from "./resume-builder/ResumeBuilder.page";

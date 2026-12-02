@@ -35,7 +35,13 @@ const quickActions = [
     path: "/app/cv",
   },
   {
-    description: "Matching opportunities are planned for a later feature.",
+    description: "Create and review a role-focused resume draft.",
+    icon: "pi-file-edit",
+    label: "Build a tailored resume",
+    path: "/app/resume-builder",
+  },
+  {
+    description: "Browse sample roles and compare your preferences.",
     icon: "pi-search",
     label: "Browse opportunities",
     path: "/app/opportunities",
@@ -48,8 +54,8 @@ export const DashboardPage = (): ReactElement => (
       <p className={styles.eyebrow}>Overview</p>
       <h1>Welcome to your workspace</h1>
       <p className={styles.description}>
-        A starting point for your career search. This demo has no connected
-        profile, CV, job, or application data.
+        A starting point for your career search. Profile details stay in this
+        browser, CV previews are temporary, and nothing is sent to a service.
       </p>
     </header>
 
@@ -74,7 +80,7 @@ export const DashboardPage = (): ReactElement => (
           Recent activity
         </h2>
         <FeedbackState
-          message="Your activity will appear here when profile, CV, and job-search features are connected."
+          message="This demo does not record activity yet. Profile details stay in this browser and opportunities are sample listings."
           status="empty"
           title="No recent activity"
         />

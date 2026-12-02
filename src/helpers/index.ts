@@ -33,3 +33,12 @@ export {
   loadLaTeXTemplateLibrary,
   saveLaTeXTemplateLibrary,
 } from "./latex-templates/latexTemplate.storage";
+export {
+  createResumeBuilderDraft,
+  createResumeTexSource,
+  getResumeBuilderChanges,
+  getResumeDownloadName,
+  getResumePreviewLines,
+  hasResumeSourceContent,
+} from "./resume-builder/resumeBuilder.helpers";
+export { resumeBuilderSchema } from "./resume-builder/resumeBuilderSchema";

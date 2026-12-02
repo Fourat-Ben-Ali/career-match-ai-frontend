@@ -19,6 +19,7 @@ import {
   LoginPage,
   RegistrationPage,
   ResetPasswordPage,
+  ResumeBuilderPage,
 } from "pages";
 
 export const AppRouter = (): ReactElement => (
@@ -47,6 +48,7 @@ export const AppRouter = (): ReactElement => (
         <Route element={<LaTeXTemplatesPage />} path="templates" />
         <Route element={<JobDiscoveryPage />} path="discovery" />
         <Route element={<JobOpportunitiesPage />} path="opportunities" />
+        <Route element={<ResumeBuilderPage />} path="resume-builder" />
         <Route
           element={<JobOpportunityDetailsPage />}
           path="opportunities/:opportunityId"

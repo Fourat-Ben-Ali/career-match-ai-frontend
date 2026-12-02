@@ -7,6 +7,14 @@ feature is not completed until the user approves its validated result.
 Implementation statuses: TODO, PLANNING, APPROVED FOR DEVELOPMENT, IN PROGRESS,
 TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 
+## Current priority
+
+- **High priority:** Feature 13, LaTeX Template Management, is technically
+  validated and awaits final user approval; it is a prerequisite for Feature 14.
+- **Completed next:** Feature 14, AI Resume Builder, is technically validated
+  and approved; work began at the user's direction while Feature 13's final
+  approval remained pending.
+
 | ID | Feature | Description | Dependencies | Implementation status | Technical validation | User approval | Remaining issues |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01 | Application Foundation | Routing, public/protected layouts, shared design system and controls, feedback states, responsive navigation. | None | COMPLETED | Passed: lint, build, browser | Approved | Mock authentication gating was added in Feature 04; later feature routes remain placeholders. |
@@ -22,7 +30,7 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 | 11 | Matching Job Opportunities | Searchable, filterable, sortable, paginated opportunity list with bookmarks and responsive presentation. | 06, 09, 10 | COMPLETED | Passed: lint, build, browser (search, filters, sorting, bookmarks, pagination, preference-fit estimates, and responsive widths from 320px to 1440px) | Approved | Uses labeled demo listings only; bookmarks are browser-local, and no job source or application link is connected. |
 | 12 | Job Details & Matching Analysis | Job details, transparent preference-fit breakdown, sample source disclosure, and demo apply action. | 11 | AWAITING USER APPROVAL | Passed: lint, build, browser (listing-to-detail route, fit breakdown, apply notice, missing-ID state, no console errors, and 320px layout) | Pending final review | Role details are illustrative; sample listings have no external source links, and applying is simulated without submitting an application. |
 | 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | AWAITING USER APPROVAL | Passed: lint, build, browser (built-in templates, invalid/valid upload feedback, safe source preview, default persistence after reload, removal confirmation/default fallback, 320px/400px/1440px layouts without horizontal overflow, and no console errors) | Pending final review | Templates and the selected default are browser-local; previews show source only, and LaTeX is not compiled or exported. |
-| 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | TODO | Not started | Pending | Not started. |
+| 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | COMPLETED | Passed: lint, build, browser (profile readiness, draft generation, edits/comparison, validation, approval, .tex sample download and escaping, 320px–1440px responsive layout, mobile navigation, and no console errors) | Approved | Generation is deterministic demo logic, not AI; only sample roles are available; drafts are not saved; CV PDFs are not parsed; uploaded LaTeX source is not merged or compiled; download is .tex, not PDF. |
 | 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | TODO | Not started | Pending | Not started. |
 | 16 | Application Tracker | Application list, filters, statuses, CV versions, history, notes, and status updates. | 15 | TODO | Not started | Pending | Not started. |
 | 17 | Notifications | Mock job, discovery, CV, and application notifications with read state and preferences. | 06, 10, 14, 15 | TODO | Not started | Pending | Not started. |
@@ -49,7 +57,9 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
   `/app/opportunities/:opportunityId` provides role details, a transparent
   preference-fit breakdown, and an explicitly simulated apply action;
   `/app/templates` provides built-in LaTeX starters, browser-local personal
-  uploads, default selection, and safe source-only previews.
+  uploads, default selection, and safe source-only previews; `/app/resume-builder`
+  creates a reviewable, session-only sample resume from the saved profile and
+  offers a generated `.tex` download after approval.
 - Yup and its React Hook Form resolver support registration, login, and
   password recovery validation. Redux Toolkit and React Redux hold the mock
   authentication state. No API service layer or test runner is declared in

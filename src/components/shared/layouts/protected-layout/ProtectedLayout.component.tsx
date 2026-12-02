@@ -16,6 +16,7 @@ const navigationItems = [
   { label: "Profile", to: "/app/profile" },
   { label: "CV", to: "/app/cv" },
   { label: "Templates", to: "/app/templates" },
+  { label: "Resume Builder", to: "/app/resume-builder" },
   { label: "Preferences", to: "/app/preferences" },
   { label: "Discovery", to: "/app/discovery" },
   { label: "Opportunities", to: "/app/opportunities" },

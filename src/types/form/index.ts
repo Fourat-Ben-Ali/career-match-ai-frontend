@@ -15,3 +15,4 @@ export type {
 export type { LoginFormFields } from "./login/LoginFormFields.type";
 export type { RegistrationFormFields } from "./registration/RegistrationFormFields.type";
 export type { ResetPasswordFormFields } from "./reset-password/ResetPasswordFormFields.type";
+export type { ResumeBuilderFormFields } from "./resume-builder/ResumeBuilderFormFields.type";
