@@ -1,0 +1,116 @@
+- generic [active] [ref=f43e1]:
+  - generic [ref=f43e3]:
+    - link "Skip to content" [ref=f43e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f43e5]:
+      - generic [ref=f43e6]:
+        - link "CareerMatch AI workspace" [ref=f43e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f43e8]: CM
+          - generic [ref=f43e9]:
+            - text: CareerMatch
+            - strong [ref=f43e10]: AI
+        - generic [ref=f43e11]:
+          - generic [ref=f43e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f43e13]:
+              - link "Overview" [ref=f43e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f43e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "CV" [ref=f43e16] [cursor=pointer]:
+                - /url: /app/cv
+              - link "Preferences" [ref=f43e17] [cursor=pointer]:
+                - /url: /app/preferences
+              - link "Discovery" [ref=f43e18] [cursor=pointer]:
+                - /url: /app/discovery
+              - link "Opportunities" [ref=f43e19] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f43e20] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f43e21] [cursor=pointer]
+    - main [ref=f43e23]:
+      - generic [ref=f43e25]:
+        - navigation "Breadcrumb" [ref=f43e26]:
+          - link "Opportunities" [ref=f43e27] [cursor=pointer]:
+            - /url: /app/opportunities
+          - generic [aria-hidden] [ref=f43e28]: 
+          - generic [ref=f43e29]: Frontend Developer
+        - generic [ref=f43e30]:
+          - generic [ref=f43e31]:
+            - generic [ref=f43e32]:
+              - generic [aria-hidden] [ref=f43e33]: JD
+              - generic [ref=f43e34]:
+                - paragraph [ref=f43e35]: Sample opportunity
+                - heading "Frontend Developer" [level=1] [ref=f43e36]
+                - paragraph [ref=f43e37]: Juniper Digital
+            - generic [ref=f43e38]:
+              - generic [ref=f43e39]: Estimated annual salary
+              - strong [ref=f43e40]: 95 000 $US – 135 000 $US / year
+          - generic "Opportunity details" [ref=f43e41]:
+            - generic [ref=f43e42]:
+              - generic [aria-hidden] [ref=f43e43]: 
+              - text: Remote · North America
+            - generic [ref=f43e44]:
+              - generic [aria-hidden] [ref=f43e45]: 
+              - text: Remote
+            - generic [ref=f43e46]:
+              - generic [aria-hidden] [ref=f43e47]: 
+              - text: Full-time
+            - generic [ref=f43e48]:
+              - generic [aria-hidden] [ref=f43e49]: 
+              - text: Mid-level
+            - generic [ref=f43e50]:
+              - generic [aria-hidden] [ref=f43e51]: 
+              - text: Posted 1 décembre 2026
+          - generic [ref=f43e52]:
+            - button "Apply" [ref=f43e53] [cursor=pointer]:
+              - generic: 
+            - link "Back to all opportunities" [ref=f43e55] [cursor=pointer]:
+              - /url: /app/opportunities
+              - text: Back to all opportunities
+              - generic [aria-hidden] [ref=f43e56]: 
+        - generic [ref=f43e57]:
+          - generic [ref=f43e58]:
+            - region "About this role" [ref=f43e59]:
+              - heading "About this role" [level=2] [ref=f43e60]
+              - paragraph [ref=f43e61]: Help a small product team make everyday workflows faster and more inclusive. You will work closely with design and product partners to turn customer needs into polished web experiences.
+              - heading "What you will do" [level=3] [ref=f43e62]
+              - list [ref=f43e63]:
+                - listitem [ref=f43e64]: Build and maintain responsive product features.
+                - listitem [ref=f43e65]: Partner with design and engineering on quality and accessibility.
+              - heading "What you will bring" [level=3] [ref=f43e66]
+              - list [ref=f43e67]:
+                - listitem [ref=f43e68]: Experience building production interfaces with React and TypeScript.
+                - listitem [ref=f43e69]: A practical understanding of accessible, responsive UI patterns.
+            - region "Skills and related roles" [ref=f43e70]:
+              - heading "Skills and related roles" [level=2] [ref=f43e71]
+              - list "Skills" [ref=f43e72]:
+                - listitem [ref=f43e73]: React
+                - listitem [ref=f43e74]: TypeScript
+                - listitem [ref=f43e75]: Accessibility
+              - heading "Related titles" [level=3] [ref=f43e76]
+              - list [ref=f43e77]:
+                - listitem [ref=f43e78]: Frontend Developer
+                - listitem [ref=f43e79]: Frontend Engineer
+                - listitem [ref=f43e80]: React Developer
+            - region "Listing source" [ref=f43e81]:
+              - heading "Listing source" [level=2] [ref=f43e82]
+              - paragraph [ref=f43e83]: CareerMatch sample data
+              - paragraph [ref=f43e84]: No external source link is connected to this sample listing.
+          - complementary "Preference-fit analysis" [ref=f43e85]:
+            - generic [ref=f43e86]:
+              - generic [ref=f43e88]: 
+              - paragraph [ref=f43e89]: Your match overview
+              - heading "Preference-fit analysis" [level=2] [ref=f43e90]
+              - paragraph [ref=f43e91]: A transparent estimate based on your saved criteria, not an AI assessment or hiring recommendation.
+            - generic [ref=f43e93]:
+              - paragraph [ref=f43e94]: Save at least one role, location, work mode, contract, experience, or salary preference to see a fit estimate.
+              - link "Set job preferences" [ref=f43e95] [cursor=pointer]:
+                - /url: /app/preferences
+                - text: Set job preferences
+                - generic [aria-hidden] [ref=f43e96]: 
+  - generic [ref=f43e98]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

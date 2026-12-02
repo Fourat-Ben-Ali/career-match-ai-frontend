@@ -64,3 +64,10 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 20rem) {
+  html,
+  body {
+    min-width: 0;
+  }
+}

@@ -109,7 +109,7 @@
   letter-spacing: -0.05em;
   line-height: 1.1;
   margin: 0.35rem 0 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .company {
@@ -181,10 +181,8 @@
   min-height: 2.8rem;
 }
 
-.applyButton:global(.p-button:hover) {
-  background: #e7f4f1;
-  border-color: #e7f4f1;
-  color: var(--cm-color-brand-strong);
+.applyButton:global(.p-button:not(:disabled):hover) {
+  color: white;
 }
 
 .heroBackLink {
@@ -249,7 +247,6 @@
 .list,
 .relatedTitles,
 .sourceUnavailable,
-.salary,
 .analysisDisclosure,
 .weightNote,
 .explanation {
@@ -341,10 +338,15 @@
   background: rgb(255 255 255 / 11%);
   border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 0.7rem;
+  box-sizing: border-box;
   color: white;
   line-height: 1.5;
   margin: 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 0.75rem 0.9rem;
+  width: 100%;
 }
 
 .analysisCard {
@@ -543,6 +545,10 @@
 }
 
 @media (max-width: 36rem) {
+  .hero h1 {
+    font-size: clamp(1.65rem, 8vw, 2rem);
+  }
+
   .heroTop {
     align-items: stretch;
     flex-direction: column;

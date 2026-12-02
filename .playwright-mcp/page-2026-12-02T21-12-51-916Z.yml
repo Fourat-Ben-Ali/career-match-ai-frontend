@@ -1,0 +1,323 @@
+- generic [active] [ref=f41e1]:
+  - generic [ref=f41e3]:
+    - link "Skip to content" [ref=f41e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f41e5]:
+      - generic [ref=f41e6]:
+        - link "CareerMatch AI workspace" [ref=f41e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f41e8]: CM
+          - generic [ref=f41e9]:
+            - text: CareerMatch
+            - strong [ref=f41e10]: AI
+        - generic [ref=f41e11]:
+          - button "Open navigation menu" [ref=f41e13] [cursor=pointer]:
+            - generic: 
+          - button "Sign out" [ref=f41e14] [cursor=pointer]
+    - main [ref=f41e16]:
+      - generic [ref=f41e18]:
+        - generic [ref=f41e19]:
+          - paragraph [ref=f41e20]: Career opportunities
+          - heading "Matching job opportunities" [level=1] [ref=f41e21]
+          - paragraph [ref=f41e22]: Explore sample roles, refine the list, and save opportunities to this browser. Preference-fit estimates compare only the criteria you saved; they are not AI assessments.
+        - complementary "Sample data information" [ref=f41e23]:
+          - generic [aria-hidden] [ref=f41e24]: 
+          - paragraph [ref=f41e25]:
+            - strong [ref=f41e26]: Demo listings only.
+            - text: These illustrative opportunities are not live job postings and were not retrieved from external sources. Bookmarks are stored only in this browser.
+        - complementary [ref=f41e27]:
+          - paragraph [ref=f41e28]: Add preferences to see an illustrative fit estimate for each sample role.
+          - link "Set job preferences" [ref=f41e29] [cursor=pointer]:
+            - /url: /app/preferences
+        - region "Search and filter opportunities" [ref=f41e30]:
+          - generic [ref=f41e31]:
+            - generic [ref=f41e32]:
+              - generic [ref=f41e33]: Search roles
+              - searchbox "Search roles" [ref=f41e34]
+            - generic [ref=f41e35]:
+              - generic [ref=f41e36]: Location
+              - generic [ref=f41e37] [cursor=pointer]:
+                - generic:
+                  - textbox "Location": Any location
+                - generic:
+                  - combobox:
+                    - option "Any location" [selected]
+                - generic [ref=f41e38]: Any location
+                - button [ref=f41e39]
+            - generic [ref=f41e42]:
+              - generic [ref=f41e43]: Work mode
+              - generic [ref=f41e44] [cursor=pointer]:
+                - generic:
+                  - textbox "Work mode": Any work mode
+                - generic:
+                  - combobox:
+                    - option "Any work mode" [selected]
+                - generic [ref=f41e45]: Any work mode
+                - button [ref=f41e46]
+            - generic [ref=f41e49]:
+              - generic [ref=f41e50]: Contract
+              - generic [ref=f41e51] [cursor=pointer]:
+                - generic:
+                  - textbox "Contract": Any contract
+                - generic:
+                  - combobox:
+                    - option "Any contract" [selected]
+                - generic [ref=f41e52]: Any contract
+                - button [ref=f41e53]
+            - generic [ref=f41e56]:
+              - generic [ref=f41e57]: Experience
+              - generic [ref=f41e58] [cursor=pointer]:
+                - generic:
+                  - textbox "Experience": Any experience
+                - generic:
+                  - combobox:
+                    - option "Any experience" [selected]
+                - generic [ref=f41e59]: Any experience
+                - button [ref=f41e60]
+            - generic [ref=f41e63]:
+              - generic [ref=f41e64]: Sort by
+              - generic [ref=f41e65] [cursor=pointer]:
+                - generic:
+                  - textbox "Sort by": Best preference fit
+                - generic:
+                  - combobox:
+                    - option "Best preference fit" [selected]
+                - generic [ref=f41e66]: Best preference fit
+                - button [ref=f41e67]
+          - generic [ref=f41e70]:
+            - button "Saved (0)" [ref=f41e71] [cursor=pointer]:
+              - generic: 
+            - button "Clear filters" [ref=f41e73] [cursor=pointer]
+        - region "Sample opportunities" [ref=f41e75]:
+          - generic [ref=f41e76]:
+            - generic [ref=f41e77]:
+              - heading "Sample opportunities" [level=2] [ref=f41e78]
+              - paragraph [ref=f41e79]: Showing 1–6 of 8
+            - generic [ref=f41e80]: 8 results
+          - generic [ref=f41e81]:
+            - article [ref=f41e82]:
+              - generic [ref=f41e83]:
+                - generic [ref=f41e84]:
+                  - generic [ref=f41e85]: Sample role
+                  - heading "Frontend Developer" [level=3] [ref=f41e86]
+                  - paragraph [ref=f41e87]: Juniper Digital
+                - button "Bookmark Frontend Developer" [ref=f41e88] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e89]:
+                - generic [ref=f41e90]:
+                  - generic [aria-hidden] [ref=f41e91]: 
+                  - text: Remote · North America
+                - generic [ref=f41e92]:
+                  - generic [aria-hidden] [ref=f41e93]: 
+                  - text: Remote
+                - generic [ref=f41e94]:
+                  - generic [aria-hidden] [ref=f41e95]: 
+                  - text: Full-time
+                - generic [ref=f41e96]:
+                  - generic [aria-hidden] [ref=f41e97]: 
+                  - text: Posted 1 déc.
+              - paragraph [ref=f41e98]: Build accessible, responsive product experiences with a small design and engineering team.
+              - generic "Role skills" [ref=f41e99]:
+                - generic [ref=f41e100]: React
+                - generic [ref=f41e101]: TypeScript
+                - generic [ref=f41e102]: Accessibility
+              - generic [ref=f41e103]:
+                - generic [ref=f41e104]:
+                  - paragraph [ref=f41e105]: Estimated annual salary
+                  - paragraph [ref=f41e106]: 95 000 $US – 135 000 $US / year
+                  - paragraph [ref=f41e107]: Mid-level
+                - generic [ref=f41e108]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e110] [cursor=pointer]:
+                - /url: /app/opportunities/demo-frontend-developer
+                - text: View details
+                - generic [aria-hidden] [ref=f41e111]: 
+            - article [ref=f41e112]:
+              - generic [ref=f41e113]:
+                - generic [ref=f41e114]:
+                  - generic [ref=f41e115]: Sample role
+                  - heading "Product Designer" [level=3] [ref=f41e116]
+                  - paragraph [ref=f41e117]: Fieldnote Studio
+                - button "Bookmark Product Designer" [ref=f41e118] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e119]:
+                - generic [ref=f41e120]:
+                  - generic [aria-hidden] [ref=f41e121]: 
+                  - text: Toronto, Canada
+                - generic [ref=f41e122]:
+                  - generic [aria-hidden] [ref=f41e123]: 
+                  - text: Hybrid
+                - generic [ref=f41e124]:
+                  - generic [aria-hidden] [ref=f41e125]: 
+                  - text: Full-time
+                - generic [ref=f41e126]:
+                  - generic [aria-hidden] [ref=f41e127]: 
+                  - text: Posted 30 nov.
+              - paragraph [ref=f41e128]: Shape research-informed workflows and collaborate with product teams from discovery through delivery.
+              - generic "Role skills" [ref=f41e129]:
+                - generic [ref=f41e130]: Figma
+                - generic [ref=f41e131]: Prototyping
+                - generic [ref=f41e132]: User research
+              - generic [ref=f41e133]:
+                - generic [ref=f41e134]:
+                  - paragraph [ref=f41e135]: Estimated annual salary
+                  - paragraph [ref=f41e136]: 85 000 $CA – 110 000 $CA / year
+                  - paragraph [ref=f41e137]: Mid-level
+                - generic [ref=f41e138]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e140] [cursor=pointer]:
+                - /url: /app/opportunities/demo-product-designer
+                - text: View details
+                - generic [aria-hidden] [ref=f41e141]: 
+            - article [ref=f41e142]:
+              - generic [ref=f41e143]:
+                - generic [ref=f41e144]:
+                  - generic [ref=f41e145]: Sample role
+                  - heading "Data Analyst" [level=3] [ref=f41e146]
+                  - paragraph [ref=f41e147]: Meridian Research
+                - button "Bookmark Data Analyst" [ref=f41e148] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e149]:
+                - generic [ref=f41e150]:
+                  - generic [aria-hidden] [ref=f41e151]: 
+                  - text: Chicago, United States
+                - generic [ref=f41e152]:
+                  - generic [aria-hidden] [ref=f41e153]: 
+                  - text: Hybrid
+                - generic [ref=f41e154]:
+                  - generic [aria-hidden] [ref=f41e155]: 
+                  - text: Full-time
+                - generic [ref=f41e156]:
+                  - generic [aria-hidden] [ref=f41e157]: 
+                  - text: Posted 29 nov.
+              - paragraph [ref=f41e158]: Turn product and customer data into clear reporting that helps teams make better decisions.
+              - generic "Role skills" [ref=f41e159]:
+                - generic [ref=f41e160]: SQL
+                - generic [ref=f41e161]: Python
+                - generic [ref=f41e162]: Data visualization
+              - generic [ref=f41e163]:
+                - generic [ref=f41e164]:
+                  - paragraph [ref=f41e165]: Estimated annual salary
+                  - paragraph [ref=f41e166]: 70 000 $US – 92 000 $US / year
+                  - paragraph [ref=f41e167]: Entry level
+                - generic [ref=f41e168]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e170] [cursor=pointer]:
+                - /url: /app/opportunities/demo-data-analyst
+                - text: View details
+                - generic [aria-hidden] [ref=f41e171]: 
+            - article [ref=f41e172]:
+              - generic [ref=f41e173]:
+                - generic [ref=f41e174]:
+                  - generic [ref=f41e175]: Sample role
+                  - heading "Backend Engineer" [level=3] [ref=f41e176]
+                  - paragraph [ref=f41e177]: Stonebridge Cloud
+                - button "Bookmark Backend Engineer" [ref=f41e178] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e179]:
+                - generic [ref=f41e180]:
+                  - generic [aria-hidden] [ref=f41e181]: 
+                  - text: Vancouver, Canada
+                - generic [ref=f41e182]:
+                  - generic [aria-hidden] [ref=f41e183]: 
+                  - text: Remote
+                - generic [ref=f41e184]:
+                  - generic [aria-hidden] [ref=f41e185]: 
+                  - text: Contract
+                - generic [ref=f41e186]:
+                  - generic [aria-hidden] [ref=f41e187]: 
+                  - text: Posted 28 nov.
+              - paragraph [ref=f41e188]: Design reliable APIs and services for a growing cloud platform with a focus on observability.
+              - generic "Role skills" [ref=f41e189]:
+                - generic [ref=f41e190]: Node.js
+                - generic [ref=f41e191]: PostgreSQL
+                - generic [ref=f41e192]: Cloud services
+              - generic [ref=f41e193]:
+                - generic [ref=f41e194]:
+                  - paragraph [ref=f41e195]: Estimated annual salary
+                  - paragraph [ref=f41e196]: 120 000 $CA – 155 000 $CA / year
+                  - paragraph [ref=f41e197]: Senior
+                - generic [ref=f41e198]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e200] [cursor=pointer]:
+                - /url: /app/opportunities/demo-backend-engineer
+                - text: View details
+                - generic [aria-hidden] [ref=f41e201]: 
+            - article [ref=f41e202]:
+              - generic [ref=f41e203]:
+                - generic [ref=f41e204]:
+                  - generic [ref=f41e205]: Sample role
+                  - heading "UX Designer" [level=3] [ref=f41e206]
+                  - paragraph [ref=f41e207]: Brightpath Health
+                - button "Bookmark UX Designer" [ref=f41e208] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e209]:
+                - generic [ref=f41e210]:
+                  - generic [aria-hidden] [ref=f41e211]: 
+                  - text: London, United Kingdom
+                - generic [ref=f41e212]:
+                  - generic [aria-hidden] [ref=f41e213]: 
+                  - text: On-site
+                - generic [ref=f41e214]:
+                  - generic [aria-hidden] [ref=f41e215]: 
+                  - text: Full-time
+                - generic [ref=f41e216]:
+                  - generic [aria-hidden] [ref=f41e217]: 
+                  - text: Posted 27 nov.
+              - paragraph [ref=f41e218]: Make complex health services easier to understand through thoughtful research and interaction design.
+              - generic "Role skills" [ref=f41e219]:
+                - generic [ref=f41e220]: Figma
+                - generic [ref=f41e221]: Interaction design
+                - generic [ref=f41e222]: Research
+              - generic [ref=f41e223]:
+                - generic [ref=f41e224]:
+                  - paragraph [ref=f41e225]: Estimated annual salary
+                  - paragraph [ref=f41e226]: 55 000 £GB – 72 000 £GB / year
+                  - paragraph [ref=f41e227]: Mid-level
+                - generic [ref=f41e228]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e230] [cursor=pointer]:
+                - /url: /app/opportunities/demo-ux-designer
+                - text: View details
+                - generic [aria-hidden] [ref=f41e231]: 
+            - article [ref=f41e232]:
+              - generic [ref=f41e233]:
+                - generic [ref=f41e234]:
+                  - generic [ref=f41e235]: Sample role
+                  - heading "Software Engineer" [level=3] [ref=f41e236]
+                  - paragraph [ref=f41e237]: Atlas Analytics
+                - button "Bookmark Software Engineer" [ref=f41e238] [cursor=pointer]:
+                  - generic: 
+              - generic [ref=f41e239]:
+                - generic [ref=f41e240]:
+                  - generic [aria-hidden] [ref=f41e241]: 
+                  - text: Remote · North America
+                - generic [ref=f41e242]:
+                  - generic [aria-hidden] [ref=f41e243]: 
+                  - text: Remote
+                - generic [ref=f41e244]:
+                  - generic [aria-hidden] [ref=f41e245]: 
+                  - text: Full-time
+                - generic [ref=f41e246]:
+                  - generic [aria-hidden] [ref=f41e247]: 
+                  - text: Posted 26 nov.
+              - paragraph [ref=f41e248]: Deliver end-to-end improvements to a data product used by distributed customer teams.
+              - generic "Role skills" [ref=f41e249]:
+                - generic [ref=f41e250]: TypeScript
+                - generic [ref=f41e251]: React
+                - generic [ref=f41e252]: APIs
+              - generic [ref=f41e253]:
+                - generic [ref=f41e254]:
+                  - paragraph [ref=f41e255]: Estimated annual salary
+                  - paragraph [ref=f41e256]: 125 000 $US – 165 000 $US / year
+                  - paragraph [ref=f41e257]: Senior
+                - generic [ref=f41e258]: Add preferences for a fit estimate
+              - link "View details" [ref=f41e260] [cursor=pointer]:
+                - /url: /app/opportunities/demo-software-engineer
+                - text: View details
+                - generic [aria-hidden] [ref=f41e261]: 
+          - navigation "Opportunity result pages" [ref=f41e262]:
+            - button "Previous" [disabled]:
+              - generic: 
+            - generic [ref=f41e263]: Page 1 of 2
+            - button "Next" [ref=f41e264] [cursor=pointer]:
+              - generic: 
+  - generic [ref=f41e267]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé
