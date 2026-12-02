@@ -1,0 +1,151 @@
+- generic [active] [ref=f37e1]:
+  - generic [ref=f37e3]:
+    - link "Skip to content" [ref=f37e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f37e5]:
+      - generic [ref=f37e6]:
+        - link "CareerMatch AI workspace" [ref=f37e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f37e8]: CM
+          - generic [ref=f37e9]:
+            - text: CareerMatch
+            - strong [ref=f37e10]: AI
+        - generic [ref=f37e11]:
+          - generic [ref=f37e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f37e13]:
+              - link "Overview" [ref=f37e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f37e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "CV" [ref=f37e16] [cursor=pointer]:
+                - /url: /app/cv
+              - link "Preferences" [ref=f37e17] [cursor=pointer]:
+                - /url: /app/preferences
+              - link "Discovery" [ref=f37e18] [cursor=pointer]:
+                - /url: /app/discovery
+              - link "Opportunities" [ref=f37e19] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f37e20] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f37e21] [cursor=pointer]
+    - main [ref=f37e23]:
+      - generic [ref=f37e25]:
+        - navigation "Breadcrumb" [ref=f37e26]:
+          - link "Opportunities" [ref=f37e27] [cursor=pointer]:
+            - /url: /app/opportunities
+          - generic [aria-hidden] [ref=f37e28]: 
+          - generic [ref=f37e29]: Frontend Developer
+        - generic [ref=f37e30]:
+          - paragraph [ref=f37e31]: Sample opportunity
+          - heading "Frontend Developer" [level=1] [ref=f37e32]
+          - paragraph [ref=f37e33]: Juniper Digital
+          - generic "Opportunity details" [ref=f37e34]:
+            - generic [ref=f37e35]:
+              - generic [aria-hidden] [ref=f37e36]: 
+              - text: Remote · North America
+            - generic [ref=f37e37]:
+              - generic [aria-hidden] [ref=f37e38]: 
+              - text: Remote
+            - generic [ref=f37e39]:
+              - generic [aria-hidden] [ref=f37e40]: 
+              - text: Full-time
+            - generic [ref=f37e41]:
+              - generic [aria-hidden] [ref=f37e42]: 
+              - text: Mid-level
+            - generic [ref=f37e43]:
+              - generic [aria-hidden] [ref=f37e44]: 
+              - text: Posted 1 décembre 2026
+        - generic [ref=f37e45]:
+          - generic [ref=f37e46]:
+            - region "About this role" [ref=f37e47]:
+              - heading "About this role" [level=2] [ref=f37e48]
+              - paragraph [ref=f37e49]: Help a small product team make everyday workflows faster and more inclusive. You will work closely with design and product partners to turn customer needs into polished web experiences.
+              - heading "What you will do" [level=3] [ref=f37e50]
+              - list [ref=f37e51]:
+                - listitem [ref=f37e52]: Build and maintain responsive product features.
+                - listitem [ref=f37e53]: Partner with design and engineering on quality and accessibility.
+              - heading "What you will bring" [level=3] [ref=f37e54]
+              - list [ref=f37e55]:
+                - listitem [ref=f37e56]: Experience building production interfaces with React and TypeScript.
+                - listitem [ref=f37e57]: A practical understanding of accessible, responsive UI patterns.
+            - region "Skills and related roles" [ref=f37e58]:
+              - heading "Skills and related roles" [level=2] [ref=f37e59]
+              - generic "Skills" [ref=f37e60]:
+                - generic [ref=f37e61]: React
+                - generic [ref=f37e62]: TypeScript
+                - generic [ref=f37e63]: Accessibility
+              - heading "Related titles" [level=3] [ref=f37e64]
+              - list [ref=f37e65]:
+                - listitem [ref=f37e66]: Frontend Developer
+                - listitem [ref=f37e67]: Frontend Engineer
+                - listitem [ref=f37e68]: React Developer
+            - region "Source and application" [ref=f37e69]:
+              - heading "Source and application" [level=2] [ref=f37e70]
+              - paragraph [ref=f37e71]: CareerMatch sample data
+              - paragraph [ref=f37e72]: No external source link is connected to this sample listing.
+              - paragraph [ref=f37e73]:
+                - text: "Estimated annual salary:"
+                - strong [ref=f37e74]: 95 000 $US – 135 000 $US / year
+              - button "Apply" [ref=f37e75] [cursor=pointer]
+          - complementary "Preference-fit analysis" [ref=f37e77]:
+            - paragraph [ref=f37e78]: Based on saved preferences
+            - heading "Preference-fit analysis" [level=2] [ref=f37e79]
+            - paragraph [ref=f37e80]: This transparent rule-based estimate compares the criteria you saved. It is not an AI assessment or a hiring recommendation.
+            - generic [ref=f37e81]:
+              - generic [ref=f37e82]: 100%
+              - generic [ref=f37e83]: preference fit
+            - paragraph [ref=f37e84]: Criteria weights are normalized across the preferences you have configured.
+            - list [ref=f37e85]:
+              - listitem [ref=f37e86]:
+                - generic [ref=f37e87]:
+                  - heading "Role title" [level=3] [ref=f37e88]
+                  - generic [ref=f37e89]: 30% weight
+                - paragraph [ref=f37e90]: "At least one saved role title matches this role: Frontend Developer."
+                - generic [ref=f37e91]:
+                  - generic [aria-hidden] [ref=f37e92]: 
+                  - text: Aligned
+              - listitem [ref=f37e93]:
+                - generic [ref=f37e94]:
+                  - heading "Location" [level=3] [ref=f37e95]
+                  - generic [ref=f37e96]: 20% weight
+                - paragraph [ref=f37e97]: Your saved locations are North America; this listing is in Remote · North America.
+                - generic [ref=f37e98]:
+                  - generic [aria-hidden] [ref=f37e99]: 
+                  - text: Aligned
+              - listitem [ref=f37e100]:
+                - generic [ref=f37e101]:
+                  - heading "Work mode" [level=3] [ref=f37e102]
+                  - generic [ref=f37e103]: 15% weight
+                - paragraph [ref=f37e104]: Your saved work modes are Remote; this listing is Remote.
+                - generic [ref=f37e105]:
+                  - generic [aria-hidden] [ref=f37e106]: 
+                  - text: Aligned
+              - listitem [ref=f37e107]:
+                - generic [ref=f37e108]:
+                  - heading "Contract type" [level=3] [ref=f37e109]
+                  - generic [ref=f37e110]: 15% weight
+                - paragraph [ref=f37e111]: Your saved contract types are Full-time; this listing is Full-time.
+                - generic [ref=f37e112]:
+                  - generic [aria-hidden] [ref=f37e113]: 
+                  - text: Aligned
+              - listitem [ref=f37e114]:
+                - generic [ref=f37e115]:
+                  - heading "Experience level" [level=3] [ref=f37e116]
+                  - generic [ref=f37e117]: 10% weight
+                - paragraph [ref=f37e118]: Your saved experience level is Mid-level; this listing is Mid-level.
+                - generic [ref=f37e119]:
+                  - generic [aria-hidden] [ref=f37e120]: 
+                  - text: Aligned
+              - listitem [ref=f37e121]:
+                - generic [ref=f37e122]:
+                  - heading "Salary range" [level=3] [ref=f37e123]
+                  - generic [ref=f37e124]: 10% weight
+                - paragraph [ref=f37e125]: Your saved range is 90 000 $US to 140 000 $US; this listing shows 95 000 $US to 135 000 $US.
+                - generic [ref=f37e126]:
+                  - generic [aria-hidden] [ref=f37e127]: 
+                  - text: Aligned
+  - generic [ref=f37e129]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

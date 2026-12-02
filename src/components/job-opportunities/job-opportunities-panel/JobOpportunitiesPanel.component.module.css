@@ -325,6 +325,28 @@
   text-align: right;
 }
 
+.detailsLink {
+  align-items: center;
+  color: var(--cm-color-brand-strong);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 650;
+  gap: 0.45rem;
+  justify-self: start;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.detailsLink:hover {
+  text-decoration: underline;
+}
+
+.detailsLink:focus-visible {
+  border-radius: 0.2rem;
+  outline: 3px solid var(--cm-color-brand);
+  outline-offset: 3px;
+}
+
 .pagination {
   align-items: center;
   display: flex;

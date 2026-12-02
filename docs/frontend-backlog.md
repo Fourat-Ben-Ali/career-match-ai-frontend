@@ -19,8 +19,8 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 | 08 | CV Management | PDF upload, validation, progress, preview, mock extraction, correction, and CV management. | 06, 07 | COMPLETED | Passed: lint, build, browser (PDF validation, preview, correction, removal, and 320px responsive layout) | Approved | PDF remains in memory only; no upload, persistence, or real extraction. |
 | 09 | Job Preferences | Candidate job titles, locations, contract, experience, work mode, salary, relocation, and discovery settings. | 06 | COMPLETED | Passed: lint, build, browser (save/reload, Discovery handoff, stacked fields, and 320px responsive layout) | Approved | Preferences remain local to this browser; no backend sync or alerts. |
 | 10 | Job Discovery & Sources | Source configuration, mock discovery, progress, availability, synchronization, and async states. | 06, 09 | COMPLETED | Passed: lint, build, browser (source validation, mock discovery/synchronization, cancellation, and 320px responsive layout) | Approved | All source availability is unknown; discovery and synchronization are simulations with no external requests or real results. |
-| 11 | Matching Job Opportunities | Searchable, filterable, sortable, paginated opportunity list with bookmarks and responsive presentation. | 06, 09, 10 | AWAITING USER APPROVAL | Passed: lint, build, browser (search, filters, sorting, bookmarks, pagination, preference-fit estimates, and responsive widths from 320px to 1440px) | Pending final review | Uses labeled demo listings only; bookmarks are browser-local, and no job source or application link is connected. |
-| 12 | Job Details & Matching Analysis | Job details, matching analysis, mock explanation, source link, and apply action. | 11 | TODO | Not started | Pending | Not started. |
+| 11 | Matching Job Opportunities | Searchable, filterable, sortable, paginated opportunity list with bookmarks and responsive presentation. | 06, 09, 10 | COMPLETED | Passed: lint, build, browser (search, filters, sorting, bookmarks, pagination, preference-fit estimates, and responsive widths from 320px to 1440px) | Approved | Uses labeled demo listings only; bookmarks are browser-local, and no job source or application link is connected. |
+| 12 | Job Details & Matching Analysis | Job details, transparent preference-fit breakdown, sample source disclosure, and demo apply action. | 11 | AWAITING USER APPROVAL | Passed: lint, build, browser (listing-to-detail route, fit breakdown, apply notice, missing-ID state, no console errors, and 320px layout) | Pending final review | Role details are illustrative; sample listings have no external source links, and applying is simulated without submitting an application. |
 | 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | TODO | Not started | Pending | Not started. |
 | 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | TODO | Not started | Pending | Not started. |
 | 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | TODO | Not started | Pending | Not started. |
@@ -45,7 +45,9 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
   preview and mock corrections, `/app/preferences` stores job preferences in
   browser local storage, `/app/discovery` provides source setup and explicitly
   simulated discovery/synchronization, and `/app/opportunities` presents
-  searchable sample listings with local bookmarks and preference-fit estimates.
+  searchable sample listings with local bookmarks and preference-fit estimates;
+  `/app/opportunities/:opportunityId` provides role details, a transparent
+  preference-fit breakdown, and an explicitly simulated apply action.
 - Yup and its React Hook Form resolver support registration, login, and
   password recovery validation. Redux Toolkit and React Redux hold the mock
   authentication state. No API service layer or test runner is declared in

@@ -497,6 +497,13 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                         )}
                       </div>
                     </div>
+                    <Link
+                      className={styles.detailsLink}
+                      to={`/app/opportunities/${encodeURIComponent(opportunity.id)}`}
+                    >
+                      View details
+                      <i aria-hidden="true" className="pi pi-arrow-right" />
+                    </Link>
                   </article>
                 );
               })}

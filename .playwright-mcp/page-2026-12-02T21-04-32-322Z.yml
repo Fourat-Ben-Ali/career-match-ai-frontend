@@ -1,0 +1,104 @@
+- generic [active] [ref=f36e1]:
+  - generic [ref=f36e3]:
+    - link "Skip to content" [ref=f36e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f36e5]:
+      - generic [ref=f36e6]:
+        - link "CareerMatch AI workspace" [ref=f36e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f36e8]: CM
+          - generic [ref=f36e9]:
+            - text: CareerMatch
+            - strong [ref=f36e10]: AI
+        - generic [ref=f36e11]:
+          - generic [ref=f36e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f36e13]:
+              - link "Overview" [ref=f36e14] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f36e15] [cursor=pointer]:
+                - /url: /app/profile
+              - link "CV" [ref=f36e16] [cursor=pointer]:
+                - /url: /app/cv
+              - link "Preferences" [ref=f36e17] [cursor=pointer]:
+                - /url: /app/preferences
+              - link "Discovery" [ref=f36e18] [cursor=pointer]:
+                - /url: /app/discovery
+              - link "Opportunities" [ref=f36e19] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f36e20] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f36e21] [cursor=pointer]
+    - main [ref=f36e23]:
+      - generic [ref=f36e276]:
+        - navigation "Breadcrumb" [ref=f36e277]:
+          - link "Opportunities" [ref=f36e278] [cursor=pointer]:
+            - /url: /app/opportunities
+          - generic [aria-hidden] [ref=f36e279]: 
+          - generic [ref=f36e280]: Frontend Developer
+        - generic [ref=f36e281]:
+          - paragraph [ref=f36e282]: Sample opportunity
+          - heading "Frontend Developer" [level=1] [ref=f36e283]
+          - paragraph [ref=f36e284]: Juniper Digital
+          - generic "Opportunity details" [ref=f36e285]:
+            - generic [ref=f36e286]:
+              - generic [aria-hidden] [ref=f36e287]: 
+              - text: Remote · North America
+            - generic [ref=f36e288]:
+              - generic [aria-hidden] [ref=f36e289]: 
+              - text: Remote
+            - generic [ref=f36e290]:
+              - generic [aria-hidden] [ref=f36e291]: 
+              - text: Full-time
+            - generic [ref=f36e292]:
+              - generic [aria-hidden] [ref=f36e293]: 
+              - text: Mid-level
+            - generic [ref=f36e294]:
+              - generic [aria-hidden] [ref=f36e295]: 
+              - text: Posted 1 décembre 2026
+        - generic [ref=f36e296]:
+          - generic [ref=f36e297]:
+            - region "About this role" [ref=f36e298]:
+              - heading "About this role" [level=2] [ref=f36e299]
+              - paragraph [ref=f36e300]: Help a small product team make everyday workflows faster and more inclusive. You will work closely with design and product partners to turn customer needs into polished web experiences.
+              - heading "What you will do" [level=3] [ref=f36e301]
+              - list [ref=f36e302]:
+                - listitem [ref=f36e303]: Build and maintain responsive product features.
+                - listitem [ref=f36e304]: Partner with design and engineering on quality and accessibility.
+              - heading "What you will bring" [level=3] [ref=f36e305]
+              - list [ref=f36e306]:
+                - listitem [ref=f36e307]: Experience building production interfaces with React and TypeScript.
+                - listitem [ref=f36e308]: A practical understanding of accessible, responsive UI patterns.
+            - region "Skills and related roles" [ref=f36e309]:
+              - heading "Skills and related roles" [level=2] [ref=f36e310]
+              - generic "Skills" [ref=f36e311]:
+                - generic [ref=f36e312]: React
+                - generic [ref=f36e313]: TypeScript
+                - generic [ref=f36e314]: Accessibility
+              - heading "Related titles" [level=3] [ref=f36e315]
+              - list [ref=f36e316]:
+                - listitem [ref=f36e317]: Frontend Developer
+                - listitem [ref=f36e318]: Frontend Engineer
+                - listitem [ref=f36e319]: React Developer
+            - region "Source and application" [ref=f36e320]:
+              - heading "Source and application" [level=2] [ref=f36e321]
+              - paragraph [ref=f36e322]: CareerMatch sample data
+              - paragraph [ref=f36e323]: No external source link is connected to this sample listing.
+              - paragraph [ref=f36e324]:
+                - text: "Estimated annual salary:"
+                - strong [ref=f36e325]: 95 000 $US – 135 000 $US / year
+              - button "Apply" [ref=f36e326] [cursor=pointer]
+          - complementary "Preference-fit analysis" [ref=f36e328]:
+            - paragraph [ref=f36e329]: Based on saved preferences
+            - heading "Preference-fit analysis" [level=2] [ref=f36e330]
+            - paragraph [ref=f36e331]: This transparent rule-based estimate compares the criteria you saved. It is not an AI assessment or a hiring recommendation.
+            - generic [ref=f36e332]:
+              - paragraph [ref=f36e333]: Save at least one role, location, work mode, contract, experience, or salary preference to see a fit estimate.
+              - link "Set job preferences" [ref=f36e334] [cursor=pointer]:
+                - /url: /app/preferences
+                - text: Set job preferences
+                - generic [aria-hidden] [ref=f36e335]: 
+  - generic [ref=f36e274]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

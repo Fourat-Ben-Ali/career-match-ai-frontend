@@ -11,6 +11,7 @@ import {
   DashboardPage,
   ForgotPasswordPage,
   JobDiscoveryPage,
+  JobOpportunityDetailsPage,
   JobOpportunitiesPage,
   JobPreferencesPage,
   LandingPage,
@@ -44,6 +45,10 @@ export const AppRouter = (): ReactElement => (
         <Route element={<JobPreferencesPage />} path="preferences" />
         <Route element={<JobDiscoveryPage />} path="discovery" />
         <Route element={<JobOpportunitiesPage />} path="opportunities" />
+        <Route
+          element={<JobOpportunityDetailsPage />}
+          path="opportunities/:opportunityId"
+        />
         <Route
           element={
             <RoutePlaceholder

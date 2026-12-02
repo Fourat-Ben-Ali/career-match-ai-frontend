@@ -12,6 +12,7 @@ export {
 } from "./form-field/FormField.helpers";
 export {
   filterAndSortJobOpportunities,
+  getJobOpportunityMatchAnalysis,
   getJobOpportunityMatchScore,
 } from "./job-opportunities/jobOpportunity.helpers";
 export {

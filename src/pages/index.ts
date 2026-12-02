@@ -3,6 +3,7 @@ export { default as CvManagementPage } from "./cv-management/CvManagement.page";
 export { default as DashboardPage } from "./dashboard/Dashboard.page";
 export { default as ForgotPasswordPage } from "./forgot-password/ForgotPassword.page";
 export { default as JobDiscoveryPage } from "./job-discovery/JobDiscovery.page";
+export { default as JobOpportunityDetailsPage } from "./job-opportunities/JobOpportunityDetails.page";
 export { default as JobOpportunitiesPage } from "./job-opportunities/JobOpportunities.page";
 export { default as JobPreferencesPage } from "./job-preferences/JobPreferences.page";
 export { default as LandingPage } from "./landing-page/LandingPage.page";

@@ -1,0 +1,27 @@
+- generic [active] [ref=f38e1]:
+  - generic [ref=f38e3]:
+    - link "Skip to content" [ref=f38e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f38e5]:
+      - generic [ref=f38e6]:
+        - link "CareerMatch AI workspace" [ref=f38e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f38e8]: CM
+          - generic [ref=f38e9]:
+            - text: CareerMatch
+            - strong [ref=f38e10]: AI
+        - generic [ref=f38e11]:
+          - button "Open navigation menu" [ref=f38e13] [cursor=pointer]:
+            - generic: 
+          - button "Sign out" [ref=f38e14] [cursor=pointer]
+    - main [ref=f38e16]:
+      - status [ref=f38e18]:
+        - generic [ref=f38e19]:
+          - heading "Opportunity not found" [level=2] [ref=f38e20]
+          - paragraph [ref=f38e21]: This opportunity may have been removed or the address may be incorrect.
+          - link "Back to opportunities" [ref=f38e23] [cursor=pointer]:
+            - /url: /app/opportunities
+  - generic [ref=f38e25]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé
