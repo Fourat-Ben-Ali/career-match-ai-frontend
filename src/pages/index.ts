@@ -7,6 +7,7 @@ export { default as JobOpportunityDetailsPage } from "./job-opportunities/JobOpp
 export { default as JobOpportunitiesPage } from "./job-opportunities/JobOpportunities.page";
 export { default as JobPreferencesPage } from "./job-preferences/JobPreferences.page";
 export { default as LandingPage } from "./landing-page/LandingPage.page";
+export { default as LaTeXTemplatesPage } from "./latex-templates/LaTeXTemplates.page";
 export { default as LoginPage } from "./login/Login.page";
 export { default as RegistrationPage } from "./registration/Registration.page";
 export { default as ResetPasswordPage } from "./reset-password/ResetPassword.page";

@@ -19,3 +19,17 @@ export {
   loadJobOpportunityBookmarks,
   saveJobOpportunityBookmarks,
 } from "./job-opportunities/jobOpportunityBookmarks.storage";
+export {
+  formatTemplateFileSize,
+  getLaTeXTemplateName,
+  MAX_CUSTOM_LATEX_TEMPLATES,
+  MAX_LATEX_TEMPLATE_SIZE_BYTES,
+  validateLaTeXTemplateFile,
+  validateLaTeXTemplateSource,
+} from "./latex-templates/latexTemplate.helpers";
+export { builtInLaTeXTemplates } from "./latex-templates/latexTemplateData";
+export {
+  createDefaultLaTeXTemplateLibrary,
+  loadLaTeXTemplateLibrary,
+  saveLaTeXTemplateLibrary,
+} from "./latex-templates/latexTemplate.storage";

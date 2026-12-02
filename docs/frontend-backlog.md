@@ -21,7 +21,7 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 | 10 | Job Discovery & Sources | Source configuration, mock discovery, progress, availability, synchronization, and async states. | 06, 09 | COMPLETED | Passed: lint, build, browser (source validation, mock discovery/synchronization, cancellation, and 320px responsive layout) | Approved | All source availability is unknown; discovery and synchronization are simulations with no external requests or real results. |
 | 11 | Matching Job Opportunities | Searchable, filterable, sortable, paginated opportunity list with bookmarks and responsive presentation. | 06, 09, 10 | COMPLETED | Passed: lint, build, browser (search, filters, sorting, bookmarks, pagination, preference-fit estimates, and responsive widths from 320px to 1440px) | Approved | Uses labeled demo listings only; bookmarks are browser-local, and no job source or application link is connected. |
 | 12 | Job Details & Matching Analysis | Job details, transparent preference-fit breakdown, sample source disclosure, and demo apply action. | 11 | AWAITING USER APPROVAL | Passed: lint, build, browser (listing-to-detail route, fit breakdown, apply notice, missing-ID state, no console errors, and 320px layout) | Pending final review | Role details are illustrative; sample listings have no external source links, and applying is simulated without submitting an application. |
-| 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | TODO | Not started | Pending | Not started. |
+| 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | AWAITING USER APPROVAL | Passed: lint, build, browser (built-in templates, invalid/valid upload feedback, safe source preview, default persistence after reload, removal confirmation/default fallback, 320px/400px/1440px layouts without horizontal overflow, and no console errors) | Pending final review | Templates and the selected default are browser-local; previews show source only, and LaTeX is not compiled or exported. |
 | 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | TODO | Not started | Pending | Not started. |
 | 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | TODO | Not started | Pending | Not started. |
 | 16 | Application Tracker | Application list, filters, statuses, CV versions, history, notes, and status updates. | 15 | TODO | Not started | Pending | Not started. |
@@ -47,10 +47,23 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
   simulated discovery/synchronization, and `/app/opportunities` presents
   searchable sample listings with local bookmarks and preference-fit estimates;
   `/app/opportunities/:opportunityId` provides role details, a transparent
-  preference-fit breakdown, and an explicitly simulated apply action.
+  preference-fit breakdown, and an explicitly simulated apply action;
+  `/app/templates` provides built-in LaTeX starters, browser-local personal
+  uploads, default selection, and safe source-only previews.
 - Yup and its React Hook Form resolver support registration, login, and
   password recovery validation. Redux Toolkit and React Redux hold the mock
   authentication state. No API service layer or test runner is declared in
   `package.json`.
 - `docs/architecture-guidelines.md` and `.github/copilot-instructions.md`
   define the applicable architecture and validation conventions.
+
+## LaTeX template file overview
+
+The `/app/templates` library includes three built-in `.tex` starters and
+supports up to ten personal template uploads, each no larger than 256 KB.
+Uploads are checked for a `.tex` extension, non-empty content, and basic
+standalone document markers (`\documentclass`, `\begin{document}`, and
+`\end{document}`); this is not full LaTeX validation. Personal source and the
+selected default are saved in this browser's local storage. Preview displays
+the source as text only and does not compile or execute LaTeX or generate a
+PDF.

@@ -1,0 +1,112 @@
+- generic [active] [ref=f45e1]:
+  - generic [ref=f45e3]:
+    - link "Skip to content" [ref=f45e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f45e5]:
+      - generic [ref=f45e6]:
+        - link "CareerMatch AI workspace" [ref=f45e7] [cursor=pointer]:
+          - /url: /app
+          - generic [aria-hidden] [ref=f45e8]: CM
+          - generic [ref=f45e9]:
+            - text: CareerMatch
+            - strong [ref=f45e10]: AI
+        - generic [ref=f45e11]:
+          - generic [ref=f45e12]:
+            - text: 
+            - navigation "Workspace navigation" [ref=f45e120]:
+              - link "Overview" [ref=f45e121] [cursor=pointer]:
+                - /url: /app
+              - link "Profile" [ref=f45e122] [cursor=pointer]:
+                - /url: /app/profile
+              - link "CV" [ref=f45e123] [cursor=pointer]:
+                - /url: /app/cv
+              - link "Templates" [ref=f45e124] [cursor=pointer]:
+                - /url: /app/templates
+              - link "Preferences" [ref=f45e125] [cursor=pointer]:
+                - /url: /app/preferences
+              - link "Discovery" [ref=f45e126] [cursor=pointer]:
+                - /url: /app/discovery
+              - link "Opportunities" [ref=f45e127] [cursor=pointer]:
+                - /url: /app/opportunities
+              - link "Applications" [ref=f45e128] [cursor=pointer]:
+                - /url: /app/applications
+          - button "Sign out" [ref=f45e14] [cursor=pointer]
+    - main [ref=f45e16]:
+      - generic [ref=f45e17]:
+        - generic [ref=f45e18]:
+          - paragraph [ref=f45e19]: Resume design
+          - heading "LaTeX templates" [level=1] [ref=f45e20]
+          - paragraph [ref=f45e21]: Choose a starter template, upload your own source, and set a default for future resume work. Personal templates stay in this browser.
+        - generic [ref=f45e22]:
+          - complementary [ref=f45e23]:
+            - generic [aria-hidden] [ref=f45e24]: 
+            - paragraph [ref=f45e25]: Personal templates are stored only in this browser. Source files are shown as text and are never compiled or executed here.
+          - region "Add a personal template" [ref=f45e26]:
+            - generic [ref=f45e27]:
+              - paragraph [ref=f45e28]: Make it yours
+              - heading "Add a personal template" [level=2] [ref=f45e29]
+              - paragraph [ref=f45e30]: Upload a standalone .tex source file up to 256 KB. A basic document structure is checked before it is saved.
+            - generic [ref=f45e31] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f45e32]: 
+              - generic [ref=f45e33]: Choose .tex file
+              - button "Choose .tex file" [ref=f45e34]
+          - alert [ref=f45e129]: Add a \documentclass declaration to make this a standalone template.
+          - region "Template library" [ref=f45e35]:
+            - generic [ref=f45e36]:
+              - generic [ref=f45e37]:
+                - paragraph [ref=f45e38]: Your collection
+                - heading "Template library" [level=2] [ref=f45e39]
+              - generic [ref=f45e40]: 3 templates
+            - generic [ref=f45e41]:
+              - article [ref=f45e42]:
+                - generic [ref=f45e43]:
+                  - generic [ref=f45e45]: 
+                  - generic [ref=f45e46]:
+                    - generic [aria-hidden] [ref=f45e116]: 
+                    - text: Default
+                - heading "Modern Minimal" [level=3] [ref=f45e47]
+                - paragraph [ref=f45e48]: A spacious, modern starter for a clear one-page CV.
+                - paragraph [ref=f45e49]: 22 source lines
+                - generic [ref=f45e50]:
+                  - button "Previewing" [pressed] [ref=f45e117] [cursor=pointer]:
+                    - generic: 
+                  - button "Current default" [disabled]:
+                    - generic: 
+              - article [ref=f45e55]:
+                - generic [ref=f45e56]:
+                  - generic [ref=f45e58]: 
+                  - generic [ref=f45e59]: Included
+                - heading "Professional Classic" [level=3] [ref=f45e60]
+                - paragraph [ref=f45e61]: A traditional section-led layout with straightforward chronology.
+                - paragraph [ref=f45e62]: 22 source lines
+                - generic [ref=f45e63]:
+                  - button "Preview" [ref=f45e64] [cursor=pointer]:
+                    - generic: 
+                  - button "Set as default" [ref=f45e66] [cursor=pointer]:
+                    - generic: 
+              - article [ref=f45e68]:
+                - generic [ref=f45e69]:
+                  - generic [ref=f45e71]: 
+                  - generic [ref=f45e72]: Included
+                - heading "Technical Portfolio" [level=3] [ref=f45e73]
+                - paragraph [ref=f45e74]: A compact technical profile for engineering and data roles.
+                - paragraph [ref=f45e75]: 21 source lines
+                - generic [ref=f45e76]:
+                  - button "Preview" [ref=f45e77] [cursor=pointer]:
+                    - generic: 
+                  - button "Set as default" [ref=f45e79] [cursor=pointer]:
+                    - generic: 
+          - region "Modern Minimal" [ref=f45e118]:
+            - generic [ref=f45e96]:
+              - generic [ref=f45e97]:
+                - paragraph [ref=f45e98]: Source preview
+                - heading "Modern Minimal" [level=2] [ref=f45e119]
+              - generic [ref=f45e100]:
+                - generic [aria-hidden] [ref=f45e101]: 
+                - text: Source only
+            - paragraph [ref=f45e102]: This safe text preview does not compile LaTeX or generate a PDF.
+            - code [ref=f45e104]: "\\documentclass[11pt,a4paper]{article} \\usepackage[margin=1in]{geometry} \\usepackage{enumitem} \\begin{document} \\begin{center} {\\LARGE Your Name}\\\\ City, Country \\textbar{} email@example.com \\textbar{} portfolio.example \\end{center} \\section*{Profile} Add a short professional introduction. \\section*{Experience} \\textbf{Role} \\hfill Company \\hfill Dates \\begin{itemize}[leftmargin=*] \\item Describe a relevant achievement. \\end{itemize} \\section*{Education} Degree \\hfill Institution \\hfill Year \\end{document}"
+  - generic [ref=f45e106]:
+    - generic [aria-hidden]:
+      - button:
+        - generic: Non autorisé

@@ -15,6 +15,7 @@ import {
   JobOpportunitiesPage,
   JobPreferencesPage,
   LandingPage,
+  LaTeXTemplatesPage,
   LoginPage,
   RegistrationPage,
   ResetPasswordPage,
@@ -43,6 +44,7 @@ export const AppRouter = (): ReactElement => (
         <Route element={<CandidateProfilePage />} path="profile" />
         <Route element={<CvManagementPage />} path="cv" />
         <Route element={<JobPreferencesPage />} path="preferences" />
+        <Route element={<LaTeXTemplatesPage />} path="templates" />
         <Route element={<JobDiscoveryPage />} path="discovery" />
         <Route element={<JobOpportunitiesPage />} path="opportunities" />
         <Route
