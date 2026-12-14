@@ -1,3 +1,5 @@
+export { default as ApplicationAssistantPage } from "./application-assistant/ApplicationAssistant.page";
+export { default as ApplicationTrackerPage } from "./application-tracker/ApplicationTracker.page";
 export { default as CandidateProfilePage } from "./candidate-profile/CandidateProfile.page";
 export { default as CvManagementPage } from "./cv-management/CvManagement.page";
 export { default as DashboardPage } from "./dashboard/Dashboard.page";

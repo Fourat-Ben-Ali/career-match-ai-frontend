@@ -11,9 +11,16 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 
 - **High priority:** Feature 13, LaTeX Template Management, is technically
   validated and awaits final user approval; it is a prerequisite for Feature 14.
-- **Completed next:** Feature 14, AI Resume Builder, is technically validated
-  and approved; work began at the user's direction while Feature 13's final
-  approval remained pending.
+- **Completed:** Feature 14, AI Resume Builder, and Feature 15, Application
+  Assistant, are technically validated and approved. Feature 14 work began at
+  the user's direction while Feature 13's final approval remained pending.
+- **Awaiting user approval:** Feature 16, Application Tracker, is technically
+  validated; its plan was approved before development.
+- **Backend integration:** implementation is tracked in the repository-root
+  [backend-backlog.md](../../backend-backlog.md). PostgreSQL + TypeORM and
+  environment-configured SMTP were selected for this phase. Frontend-only
+  validation/approval history above is retained; API integration progress is
+  tracked separately below.
 
 | ID | Feature | Description | Dependencies | Implementation status | Technical validation | User approval | Remaining issues |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -31,8 +38,8 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 | 12 | Job Details & Matching Analysis | Job details, transparent preference-fit breakdown, sample source disclosure, and demo apply action. | 11 | AWAITING USER APPROVAL | Passed: lint, build, browser (listing-to-detail route, fit breakdown, apply notice, missing-ID state, no console errors, and 320px layout) | Pending final review | Role details are illustrative; sample listings have no external source links, and applying is simulated without submitting an application. |
 | 13 | LaTeX Template Management | Template listing, personal upload, validation, preview, default selection, and management. | 06 | AWAITING USER APPROVAL | Passed: lint, build, browser (built-in templates, invalid/valid upload feedback, safe source preview, default persistence after reload, removal confirmation/default fallback, 320px/400px/1440px layouts without horizontal overflow, and no console errors) | Pending final review | Templates and the selected default are browser-local; previews show source only, and LaTeX is not compiled or exported. |
 | 14 | AI Resume Builder | Mock personalized CV generation, review/editing, comparison, approval, preview, and sample download. | 07, 08, 12, 13 | COMPLETED | Passed: lint, build, browser (profile readiness, draft generation, edits/comparison, validation, approval, .tex sample download and escaping, 320px–1440px responsive layout, mobile navigation, and no console errors) | Approved | Generation is deterministic demo logic, not AI; only sample roles are available; drafts are not saved; CV PDFs are not parsed; uploaded LaTeX source is not merged or compiled; download is .tex, not PDF. |
-| 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | TODO | Not started | Pending | Not started. |
-| 16 | Application Tracker | Application list, filters, statuses, CV versions, history, notes, and status updates. | 15 | TODO | Not started | Pending | Not started. |
+| 15 | Application Assistant | Explicitly confirmed, step-by-step preparation workflow ending in official-page navigation or simulated submission. | 12, 14 | COMPLETED | Passed: lint, build, browser (three-step review, confirmation gate, simulated outcome persistence, keyboard confirmation, 320px layout without horizontal overflow, and no console errors) | Approved | All current listings are samples without official URLs, so external navigation was not exercised; no application is submitted or resume attached. |
+| 16 | Application Tracker | Application list, filters, statuses, CV versions, history, notes, and status updates. | 15 | AWAITING USER APPROVAL | Passed: lint, build, browser (validated entry creation, required fields, status and notes updates with history, filters, read-only simulated records, 320px layout without horizontal overflow, and no console errors) | Pending final review | Tracker data is browser-local; CV versions are labels only, not saved or attached files. |
 | 17 | Notifications | Mock job, discovery, CV, and application notifications with read state and preferences. | 06, 10, 14, 15 | TODO | Not started | Pending | Not started. |
 | 18 | Account & Settings | Account details, password, language, notification/discovery/privacy preferences, and deletion interface. | 06 | TODO | Not started | Pending | Not started. |
 
@@ -55,17 +62,51 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
   simulated discovery/synchronization, and `/app/opportunities` presents
   searchable sample listings with local bookmarks and preference-fit estimates;
   `/app/opportunities/:opportunityId` provides role details, a transparent
-  preference-fit breakdown, and an explicitly simulated apply action;
+  preference-fit breakdown, and a link into application preparation;
   `/app/templates` provides built-in LaTeX starters, browser-local personal
   uploads, default selection, and safe source-only previews; `/app/resume-builder`
   creates a reviewable, session-only sample resume from the saved profile and
-  offers a generated `.tex` download after approval.
+  offers a generated `.tex` download after approval; `/app/apply/:opportunityId`
+  provides a confirmed preparation flow and browser-local simulated outcomes;
+  `/app/applications` tracks manually entered applications with status history
+  and notes, alongside read-only simulated outcomes, in this browser.
 - Yup and its React Hook Form resolver support registration, login, and
   password recovery validation. Redux Toolkit and React Redux hold the mock
   authentication state. No API service layer or test runner is declared in
   `package.json`.
 - `docs/architecture-guidelines.md` and `.github/copilot-instructions.md`
   define the applicable architecture and validation conventions.
+
+## Backend integration status
+
+The backend is currently a NestJS starter with no application database,
+authentication, API client, or feature APIs. The synchronized implementation
+status is:
+
+| Feature | Backend status | Frontend integration status |
+| --- | --- | --- |
+| 01 Foundation | TODO | Not connected |
+| 02 Landing Page | No API required | Existing UI |
+| 03 Registration | TODO | Client-only validation |
+| 04 Login | TODO | Mock authentication |
+| 05 Password Recovery | TODO | Simulated confirmation/reset |
+| 06 Dashboard | TODO | Static demo metrics/activity |
+| 07 Candidate Profile | TODO | Browser-local storage |
+| 08 CV Management | TODO | In-memory PDF and mock corrections |
+| 09 Job Preferences | TODO | Browser-local storage |
+| 10 Job Discovery & Sources | TODO; sample-only, no external provider | Local simulation |
+| 11 Matching Job Opportunities | TODO; seed/sample listings | Sample data and browser-local bookmarks |
+| 12 Job Details & Matching Analysis | TODO; sample listings only | Sample data and simulated apply link |
+| 13 LaTeX Template Management | TODO | Browser-local storage |
+| 14 AI Resume Builder | Excluded (AI integration) | Local deterministic demo remains |
+| 15 Application Assistant | TODO; outcome remains simulated | Browser-local outcome |
+| 16 Application Tracker | TODO | Browser-local storage |
+| 17 Notifications | TODO | Not implemented |
+| 18 Account & Settings | TODO | Not implemented |
+
+Do not remove demo disclosures or treat client-side route gating as
+authorization. Update the matching rows in both backlogs as each API and
+frontend integration is validated.
 
 ## LaTeX template file overview
 

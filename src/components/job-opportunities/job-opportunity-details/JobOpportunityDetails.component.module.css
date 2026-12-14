@@ -174,17 +174,6 @@
   gap: 0.75rem 1.1rem;
 }
 
-.applyButton:global(.p-button) {
-  background: white;
-  border-color: white;
-  color: var(--cm-color-brand-strong);
-  min-height: 2.8rem;
-}
-
-.applyButton:global(.p-button:not(:disabled):hover) {
-  color: white;
-}
-
 .heroBackLink {
   align-items: center;
   color: white;
@@ -332,21 +321,6 @@
 .applyLink:hover {
   background: #e7f4f1;
   border-color: #e7f4f1;
-}
-
-.applyNotice {
-  background: rgb(255 255 255 / 11%);
-  border: 1px solid rgb(255 255 255 / 20%);
-  border-radius: 0.7rem;
-  box-sizing: border-box;
-  color: white;
-  line-height: 1.5;
-  margin: 0;
-  max-width: 100%;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  padding: 0.75rem 0.9rem;
-  width: 100%;
 }
 
 .analysisCard {
@@ -576,7 +550,6 @@
     flex-direction: column;
   }
 
-  .applyButton:global(.p-button),
   .applyLink {
     box-sizing: border-box;
     justify-content: center;

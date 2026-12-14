@@ -1,3 +1,7 @@
+export type { ApplicationStatusHistoryEntry } from "./applications/ApplicationStatusHistoryEntry.type";
+export type { SimulatedApplicationRecord } from "./applications/SimulatedApplicationRecord.type";
+export type { TrackedApplicationRecord } from "./applications/TrackedApplicationRecord.type";
+export type { TrackedApplicationStatus } from "./applications/TrackedApplicationStatus.type";
 export type * from "./form";
 export type {
   JobOpportunity,

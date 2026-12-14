@@ -6,6 +6,8 @@ import {
   RoutePlaceholder,
 } from "components/shared";
 import {
+  ApplicationAssistantPage,
+  ApplicationTrackerPage,
   CandidateProfilePage,
   CvManagementPage,
   DashboardPage,
@@ -50,16 +52,15 @@ export const AppRouter = (): ReactElement => (
         <Route element={<JobOpportunitiesPage />} path="opportunities" />
         <Route element={<ResumeBuilderPage />} path="resume-builder" />
         <Route
+          element={<ApplicationAssistantPage />}
+          path="apply/:opportunityId"
+        />
+        <Route
           element={<JobOpportunityDetailsPage />}
           path="opportunities/:opportunityId"
         />
         <Route
-          element={
-            <RoutePlaceholder
-              featureName="Application tracker"
-              featureNumber={16}
-            />
-          }
+          element={<ApplicationTrackerPage />}
           path="applications"
         />
         <Route

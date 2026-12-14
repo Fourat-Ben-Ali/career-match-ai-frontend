@@ -1,7 +1,6 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FeedbackState } from "components/shared/feedback-state/FeedbackState.component";
-import SharedButton from "components/shared/button/SharedButton.component";
 import { getJobOpportunityMatchAnalysis } from "helpers";
 import { loadJobPreferences } from "helpers/job-preferences/jobPreferences.storage";
 import { sampleJobOpportunities } from "helpers/job-opportunities/jobOpportunityData";
@@ -73,7 +72,6 @@ export const JobOpportunityDetails = (): ReactElement => {
   const [preferences, setPreferences] = useState<JobPreferences | null>(null);
   const [preferencesError, setPreferencesError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [showApplyNotice, setShowApplyNotice] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -199,35 +197,18 @@ export const JobOpportunityDetails = (): ReactElement => {
           </span>
         </div>
         <div className={styles.heroActions}>
-          {opportunity.sourceUrl ? (
-            <a
-              className={styles.applyLink}
-              href={opportunity.sourceUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Apply on employer site
-              <i aria-hidden="true" className="pi pi-arrow-up-right" />
-            </a>
-          ) : (
-            <SharedButton
-              className={styles.applyButton}
-              icon="pi pi-send"
-              label="Apply"
-              onClick={() => setShowApplyNotice(true)}
-            />
-          )}
+          <Link
+            className={styles.applyLink}
+            to={`/app/apply/${opportunity.id}`}
+          >
+            Prepare application
+            <i aria-hidden="true" className="pi pi-arrow-right" />
+          </Link>
           <Link className={styles.heroBackLink} to="/app/opportunities">
             Back to all opportunities
             <i aria-hidden="true" className="pi pi-arrow-right" />
           </Link>
         </div>
-        {showApplyNotice && !opportunity.sourceUrl && (
-          <p aria-live="polite" className={styles.applyNotice} role="status">
-            This is a demo listing. No application was submitted or sent to an
-            employer.
-          </p>
-        )}
       </header>
 
       {preferencesError && (

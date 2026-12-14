@@ -1,0 +1,327 @@
+.tracker {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.toolbar,
+.cardHeader,
+.formActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: space-between;
+}
+
+.toolbar h2 {
+  color: var(--cm-color-text);
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.toolbar p {
+  color: var(--cm-color-text-muted);
+  line-height: 1.55;
+  margin: 0.35rem 0 0;
+  max-width: 50rem;
+}
+
+.form,
+.applicationCard {
+  background: var(--cm-color-surface);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 2rem rgb(23 39 58 / 5%);
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form :global(.field),
+.filters :global(.field),
+.updateForm :global(.field) {
+  align-content: start;
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.form :global(.field > label),
+.filters :global(.field > label),
+.updateForm :global(.field > label) {
+  color: var(--cm-color-text);
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.form :global(.field .p-inputtext),
+.filters :global(.field .p-inputtext),
+.updateForm :global(.field .p-inputtext),
+.form :global(.field .p-dropdown),
+.filters :global(.field .p-dropdown),
+.updateForm :global(.field .p-dropdown),
+.form :global(.field .p-inputtextarea),
+.filters :global(.field .p-inputtextarea),
+.updateForm :global(.field .p-inputtextarea) {
+  border-color: var(--cm-color-border-strong);
+  border-radius: 0.65rem;
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+}
+
+.form :global(.field .p-inputtext),
+.filters :global(.field .p-inputtext),
+.updateForm :global(.field .p-inputtext),
+.form :global(.field .p-dropdown),
+.filters :global(.field .p-dropdown),
+.updateForm :global(.field .p-dropdown) {
+  min-height: 2.9rem;
+}
+
+.form :global(.field .p-error),
+.filters :global(.field .p-error),
+.updateForm :global(.field .p-error) {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.formHeading h3 {
+  color: var(--cm-color-text);
+  font-size: 1.15rem;
+  margin: 0.3rem 0 0;
+}
+
+.eyebrow {
+  color: var(--cm-color-brand-strong);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.formGrid,
+.filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.filters {
+  align-items: end;
+}
+
+.formActions {
+  justify-content: flex-end;
+}
+
+.applicationList {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.applicationCard {
+  display: grid;
+  gap: 1rem;
+}
+
+.cardHeader {
+  align-items: flex-start;
+}
+
+.cardTitle {
+  min-width: 0;
+}
+
+.cardTitle h3 {
+  color: var(--cm-color-text);
+  font-size: 1.15rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cardTitle p {
+  color: var(--cm-color-text-muted);
+  margin: 0.25rem 0 0;
+}
+
+.statusBadge {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+}
+
+.statusPlanned,
+.statusSimulated {
+  background: var(--cm-color-surface-muted);
+  border-color: var(--cm-color-border);
+  color: var(--cm-color-text-muted);
+}
+
+.statusApplied,
+.statusInterviewing {
+  background: var(--cm-color-brand-soft);
+  color: var(--cm-color-brand-strong);
+}
+
+.statusOffer {
+  background: #eaf5f0;
+  color: var(--cm-color-success);
+}
+
+.statusRejected,
+.statusWithdrawn {
+  background: #fff0ee;
+  color: var(--cm-color-danger);
+}
+
+.recordDetails {
+  display: grid;
+  gap: 0.8rem 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.recordDetails div {
+  min-width: 0;
+}
+
+.recordDetails dt {
+  color: var(--cm-color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+  margin-bottom: 0.2rem;
+}
+
+.recordDetails dd {
+  color: var(--cm-color-text);
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.noteDetail {
+  grid-column: 1 / -1;
+}
+
+.simulatedNotice {
+  background: var(--cm-color-surface-muted);
+  border-radius: 0.6rem;
+  color: var(--cm-color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+}
+
+.history {
+  border-top: 1px solid var(--cm-color-border);
+  padding-top: 0.8rem;
+}
+
+.history summary {
+  color: var(--cm-color-brand-strong);
+  cursor: pointer;
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+.history summary:focus-visible {
+  border-radius: 0.2rem;
+  outline: 3px solid var(--cm-color-brand);
+  outline-offset: 3px;
+}
+
+.history ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.history li {
+  color: var(--cm-color-text-muted);
+  line-height: 1.45;
+  padding-left: 0.2rem;
+}
+
+.history li span,
+.history li strong {
+  display: block;
+}
+
+.history li span {
+  font-size: 0.78rem;
+}
+
+.history li strong {
+  color: var(--cm-color-text);
+  font-size: 0.88rem;
+  margin-top: 0.15rem;
+}
+
+.updateForm {
+  border-top: 1px solid var(--cm-color-border);
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.errorMessage,
+.successMessage {
+  border-radius: 0.65rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+}
+
+.errorMessage {
+  background: #fff0ee;
+  color: var(--cm-color-danger);
+}
+
+.successMessage {
+  background: #eaf5f0;
+  color: var(--cm-color-success);
+}
+
+@media (max-width: 42rem) {
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formGrid,
+  .filters,
+  .recordDetails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .noteDetail {
+    grid-column: auto;
+  }
+
+  .formActions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .formActions :global(.p-button) {
+    width: 100%;
+  }
+}

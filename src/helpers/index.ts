@@ -1,4 +1,22 @@
 export {
+  loadSimulatedApplications,
+  recordSimulatedApplication,
+} from "./applications/applicationAssistant.storage";
+export {
+  applicationStatusOptions,
+  getApplicationStatusLabel,
+  isTrackedApplicationStatus,
+} from "./application-tracker/applicationTracker.helpers";
+export {
+  applicationEntrySchema,
+  applicationUpdateSchema,
+} from "./application-tracker/applicationTracker.schema";
+export {
+  createTrackedApplication,
+  loadTrackedApplications,
+  updateTrackedApplication,
+} from "./application-tracker/applicationTracker.storage";
+export {
   createEmptyCandidateProfile,
   loadCandidateProfile,
   saveCandidateProfile,
