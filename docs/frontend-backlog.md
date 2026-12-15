@@ -1,5 +1,7 @@
 # CareerMatch AI Frontend Backlog
 
+See the [remaining feature backlog](../../remaining-backlog.md) for live integrations, AI features and follow-up work.
+
 This backlog tracks the frontend-first implementation. Each feature is handled
 individually; implementation does not begin until its plan is approved, and a
 feature is not completed until the user approves its validated result.
@@ -79,30 +81,28 @@ TECHNICALLY VALIDATED, AWAITING USER APPROVAL, COMPLETED.
 
 ## Backend integration status
 
-The backend is currently a NestJS starter with no application database,
-authentication, API client, or feature APIs. The synchronized implementation
-status is:
+The following table supersedes earlier browser-only implementation notes. See [local setup and verification](../../INTEGRATION.md).
 
 | Feature | Backend status | Frontend integration status |
 | --- | --- | --- |
-| 01 Foundation | TODO | Not connected |
+| 01 Foundation | Implemented | Health check and authenticated workspace |
 | 02 Landing Page | No API required | Existing UI |
-| 03 Registration | TODO | Client-only validation |
-| 04 Login | TODO | Mock authentication |
-| 05 Password Recovery | TODO | Simulated confirmation/reset |
-| 06 Dashboard | TODO | Static demo metrics/activity |
-| 07 Candidate Profile | TODO | Browser-local storage |
-| 08 CV Management | TODO | In-memory PDF and mock corrections |
-| 09 Job Preferences | TODO | Browser-local storage |
-| 10 Job Discovery & Sources | TODO; sample-only, no external provider | Local simulation |
-| 11 Matching Job Opportunities | TODO; seed/sample listings | Sample data and browser-local bookmarks |
-| 12 Job Details & Matching Analysis | TODO; sample listings only | Sample data and simulated apply link |
-| 13 LaTeX Template Management | TODO | Browser-local storage |
+| 03 Registration | Implemented | Registration form |
+| 04 Login | Implemented | Bearer sessions and optional remembered login |
+| 05 Password Recovery | Implemented | Email reset flow with SMTP configuration required |
+| 06 Dashboard | Implemented | Saved counts and activity |
+| 07 Candidate Profile | Implemented | Profile forms and nested entries |
+| 08 CV Management | Implemented | Private PDFs and editable sample data |
+| 09 Job Preferences | Implemented | Saved preferences |
+| 10 Job Discovery & Sources | Implemented | Source selection and cancellable simulated runs |
+| 11 Matching Job Opportunities | Implemented | Sample listings and private bookmarks |
+| 12 Job Details & Matching Analysis | Implemented | Weighted preference comparison |
+| 13 LaTeX Template Management | Implemented | Personal template CRUD and default choice |
 | 14 AI Resume Builder | Excluded (AI integration) | Local deterministic demo remains |
-| 15 Application Assistant | TODO; outcome remains simulated | Browser-local outcome |
-| 16 Application Tracker | TODO | Browser-local storage |
-| 17 Notifications | TODO | Not implemented |
-| 18 Account & Settings | TODO | Not implemented |
+| 15 Application Assistant | Implemented | Confirmed simulations only |
+| 16 Application Tracker | Implemented | Tracker and status history |
+| 17 Notifications | Implemented | Inbox, read state and preferences |
+| 18 Account & Settings | Implemented | Account, password, privacy and deletion |
 
 Do not remove demo disclosures or treat client-side route gating as
 authorization. Update the matching rows in both backlogs as each API and
@@ -115,6 +115,6 @@ supports up to ten personal template uploads, each no larger than 256 KB.
 Uploads are checked for a `.tex` extension, non-empty content, and basic
 standalone document markers (`\documentclass`, `\begin{document}`, and
 `\end{document}`); this is not full LaTeX validation. Personal source and the
-selected default are saved in this browser's local storage. Preview displays
+selected default are saved to the signed-in account. Preview displays
 the source as text only and does not compile or execute LaTeX or generate a
 PDF.

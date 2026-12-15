@@ -1,3 +1,4 @@
+import { api, cache, records } from "helpers/api";
 import * as yup from "yup";
 import type { JobPreferences } from "types/job-preferences/JobPreferences.type";
 import type { JobPreferencesFormValues } from "types/job-preferences/JobPreferencesFormValues.type";
@@ -5,7 +6,7 @@ import { jobPreferencesSchema } from "./jobPreferencesSchema";
 
 export type { JobPreferences };
 
-const storageKey = "careermatch-ai.job-preferences.v1";
+const storageKey = "job-preferences";
 
 export type JobPreferencesLoadResult = {
   errorMessage: string | null;
@@ -33,7 +34,7 @@ export const createDefaultJobPreferences = (): JobPreferences => ({
 
 export const loadJobPreferences = (): JobPreferencesLoadResult => {
   try {
-    const storedPreferences = window.localStorage.getItem(storageKey);
+    const storedPreferences = records.get(storageKey) ?? null;
 
     if (storedPreferences === null) {
       return {
@@ -70,13 +71,15 @@ export const loadJobPreferences = (): JobPreferencesLoadResult => {
   }
 };
 
-export const saveJobPreferences = (
+export const saveJobPreferences = async (
   formValues: JobPreferencesFormValues,
-): string | null => {
+): Promise<string | null> => {
   const preferences: JobPreferences = {
     ...formValues,
     jobTitles: formValues.jobTitles.map(title => title.trim()).filter(Boolean),
-    locations: formValues.locations.map(location => location.trim()).filter(Boolean),
+    locations: formValues.locations
+      .map(location => location.trim())
+      .filter(Boolean),
     salaryRange: {
       ...formValues.salaryRange,
       maxAnnual: formValues.salaryRange.maxAnnual ?? null,
@@ -90,13 +93,9 @@ export const saveJobPreferences = (
   });
 
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(validatedPreferences));
+    cache(storageKey, await api("preferences", "PUT", validatedPreferences));
     return null;
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return "The browser could not save your job preferences. Check your storage settings and try again.";
-    }
-
-    throw error;
+  } catch (e) {
+    return String(e);
   }
 };

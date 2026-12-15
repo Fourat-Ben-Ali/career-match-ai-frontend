@@ -1,10 +1,7 @@
+import { api } from "helpers/api";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  useForm,
-  useWatch,
-  type SubmitHandler,
-} from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import { Link } from "react-router-dom";
 import {
   FeedbackState,
@@ -48,12 +45,29 @@ export const RegistrationForm = (): ReactElement => {
     termsAccepted,
   } = useWatch({ control });
 
-  const handleValidSubmit: SubmitHandler<RegistrationFormFields> = () => {
+  const [failure, setFailure] = useState("");
+  const handleValidSubmit: SubmitHandler<
+    RegistrationFormFields
+  > = async values => {
+    setFailure("");
+    try {
+      await api("auth/register", "POST", {
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        password: values.password,
+        termsAccepted: values.termsAccepted,
+      });
+    } catch (e) {
+      setFailure(String(e));
+      return;
+    }
     setWasValidated(true);
   };
 
   return (
     <div className={styles.formContainer}>
+      {failure && <p role="alert">{failure}</p>}
       <form
         className={styles.form}
         noValidate
@@ -116,9 +130,7 @@ export const RegistrationForm = (): ReactElement => {
             >
               <span
                 aria-hidden="true"
-                className={
-                  isPasswordVisible ? "pi pi-eye-slash" : "pi pi-eye"
-                }
+                className={isPasswordVisible ? "pi pi-eye-slash" : "pi pi-eye"}
               />
             </button>
           </div>
@@ -143,9 +155,7 @@ export const RegistrationForm = (): ReactElement => {
               }
               aria-pressed={isConfirmationVisible}
               className={styles.passwordToggle}
-              onClick={() =>
-                setIsConfirmationVisible(visible => !visible)
-              }
+              onClick={() => setIsConfirmationVisible(visible => !visible)}
               type="button"
             >
               <span
@@ -178,9 +188,9 @@ export const RegistrationForm = (): ReactElement => {
       </form>
       {wasValidated && (
         <FeedbackState
-          message="Your details passed client-side validation. Account creation is not connected yet, so nothing was sent or saved."
+          message="Account created. Sign in to continue."
           status="success"
-          title="Details validated"
+          title="Success"
         />
       )}
     </div>

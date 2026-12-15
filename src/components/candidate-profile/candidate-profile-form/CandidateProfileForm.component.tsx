@@ -88,8 +88,10 @@ export const CandidateProfileForm = (): ReactElement => {
     remove: removeProject,
   } = useFieldArray({ control, name: "projects" });
 
-  const handleValidSubmit: SubmitHandler<CandidateProfileFormFields> = values => {
-    const errorMessage = saveCandidateProfile(values);
+  const handleValidSubmit: SubmitHandler<
+    CandidateProfileFormFields
+  > = async values => {
+    const errorMessage = await saveCandidateProfile(values);
     setStorageError(errorMessage);
     setWasSaved(errorMessage === null);
   };
@@ -101,13 +103,12 @@ export const CandidateProfileForm = (): ReactElement => {
         <h1>Candidate profile</h1>
         <p className={styles.description}>
           Add the details you want to use across your career search. Your
-          profile is saved only in this browser and is not sent to a server.
+          profile is saved in your account.
         </p>
       </header>
 
       <p className={styles.localNotice}>
-        Profile data stays in this browser on this device. Avoid using a shared
-        device if you do not want others with browser access to see it.
+        Sign out after using a shared device to protect your profile.
       </p>
 
       {storageError && (
@@ -119,7 +120,7 @@ export const CandidateProfileForm = (): ReactElement => {
       )}
       {wasSaved && (
         <FeedbackState
-          message="Your candidate profile is saved in this browser. It has not been sent to CareerMatch AI."
+          message="Your candidate profile is saved in your account."
           status="success"
           title="Profile saved"
         />
@@ -131,7 +132,10 @@ export const CandidateProfileForm = (): ReactElement => {
         onChange={() => setWasSaved(false)}
         onSubmit={handleSubmit(handleValidSubmit)}
       >
-        <section aria-labelledby="personal-details-heading" className={styles.section}>
+        <section
+          aria-labelledby="personal-details-heading"
+          className={styles.section}
+        >
           <div className={styles.sectionHeader}>
             <h2 id="personal-details-heading">Personal details</h2>
             <p>How you would like to be identified in your profile.</p>
@@ -198,7 +202,10 @@ export const CandidateProfileForm = (): ReactElement => {
           </div>
         </section>
 
-        <section aria-labelledby="experience-heading" className={styles.section}>
+        <section
+          aria-labelledby="experience-heading"
+          className={styles.section}
+        >
           <div className={styles.sectionHeader}>
             <h2 id="experience-heading">Work experience</h2>
             <p>Add roles that are relevant to the opportunities you want.</p>

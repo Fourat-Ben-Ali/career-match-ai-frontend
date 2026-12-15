@@ -211,13 +211,13 @@ export const JobOpportunitiesPanel = (): ReactElement => {
     setCurrentPage(1);
   };
 
-  const toggleBookmark = (opportunityId: string): void => {
+  const toggleBookmark = async (opportunityId: string): Promise<void> => {
     const nextBookmarkedIds = bookmarkedIds.includes(opportunityId)
       ? bookmarkedIds.filter(id => id !== opportunityId)
       : [...bookmarkedIds, opportunityId];
 
     try {
-      const errorMessage = saveJobOpportunityBookmarks(nextBookmarkedIds);
+      const errorMessage = await saveJobOpportunityBookmarks(nextBookmarkedIds);
       setBookmarkError(errorMessage);
       if (errorMessage === null) {
         setBookmarkedIds(nextBookmarkedIds);
@@ -244,7 +244,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
   if (!preferences || !bookmarksReady) {
     return (
       <FeedbackState
-        message="Loading sample opportunities and saved preferences from this browser."
+        message="Loading sample opportunities and saved preferences from your account."
         status="loading"
         title="Loading opportunities"
       />
@@ -257,8 +257,8 @@ export const JobOpportunitiesPanel = (): ReactElement => {
         <p className={styles.eyebrow}>Career opportunities</p>
         <h1>Matching job opportunities</h1>
         <p className={styles.description}>
-          Explore sample roles, refine the list, and save opportunities to this
-          browser. Preference-fit estimates compare only the criteria you saved;
+          Explore sample roles, refine the list, and save opportunities to your
+          account. Preference-fit estimates compare only the criteria you saved;
           they are not AI assessments.
         </p>
       </header>
@@ -267,8 +267,8 @@ export const JobOpportunitiesPanel = (): ReactElement => {
         <i aria-hidden="true" className="pi pi-info-circle" />
         <p>
           <strong>Demo listings only.</strong> These illustrative opportunities
-          are not live job postings and were not retrieved from external sources.
-          Bookmarks are stored only in this browser.
+          are not live job postings and were not retrieved from external
+          sources. Bookmarks are stored only in your account.
         </p>
       </aside>
 
@@ -300,7 +300,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
           </aside>
         )}
 
-      <section aria-label="Search and filter opportunities" className={styles.filterPanel}>
+      <section
+        aria-label="Search and filter opportunities"
+        className={styles.filterPanel}
+      >
         <form
           className={styles.filters}
           onChange={() => setCurrentPage(1)}
@@ -415,7 +418,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                 );
 
                 return (
-                  <article className={styles.opportunityCard} key={opportunity.id}>
+                  <article
+                    className={styles.opportunityCard}
+                    key={opportunity.id}
+                  >
                     <div className={styles.cardHeader}>
                       <div className={styles.titleGroup}>
                         <span className={styles.demoBadge}>Sample role</span>
@@ -464,8 +470,12 @@ export const JobOpportunitiesPanel = (): ReactElement => {
 
                     <div className={styles.cardFooter}>
                       <div>
-                        <p className={styles.salaryLabel}>Estimated annual salary</p>
-                        <p className={styles.salary}>{formatSalary(opportunity)}</p>
+                        <p className={styles.salaryLabel}>
+                          Estimated annual salary
+                        </p>
+                        <p className={styles.salary}>
+                          {formatSalary(opportunity)}
+                        </p>
                         <p className={styles.experience}>
                           {experienceLevelLabels[opportunity.experienceLevel]}
                         </p>
@@ -510,7 +520,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             </div>
 
             {totalPages > 1 && (
-              <nav aria-label="Opportunity result pages" className={styles.pagination}>
+              <nav
+                aria-label="Opportunity result pages"
+                className={styles.pagination}
+              >
                 <SharedButton
                   appearance="secondary"
                   disabled={safePage === 1}
@@ -536,8 +549,16 @@ export const JobOpportunitiesPanel = (): ReactElement => {
           <FeedbackState
             action={
               <SharedButton
-                label={showBookmarkedOnly ? "Show all opportunities" : "Clear filters"}
-                onClick={showBookmarkedOnly ? () => setShowBookmarkedOnly(false) : clearFilters}
+                label={
+                  showBookmarkedOnly
+                    ? "Show all opportunities"
+                    : "Clear filters"
+                }
+                onClick={
+                  showBookmarkedOnly
+                    ? () => setShowBookmarkedOnly(false)
+                    : clearFilters
+                }
               />
             }
             message={

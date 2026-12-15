@@ -9,7 +9,7 @@ export const LaTeXTemplatesPage = (): ReactElement => (
       <h1>LaTeX templates</h1>
       <p className={styles.description}>
         Choose a starter template, upload your own source, and set a default for
-        future resume work. Personal templates stay in this browser.
+        future resume work. Personal templates stay in your account.
       </p>
     </header>
     <LaTeXTemplateManager />

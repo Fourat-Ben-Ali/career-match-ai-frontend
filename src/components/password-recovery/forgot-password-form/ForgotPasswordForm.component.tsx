@@ -1,3 +1,4 @@
+import { api } from "helpers/api";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
@@ -26,13 +27,24 @@ export const ForgotPasswordForm = (): ReactElement => {
   });
   const email = useWatch({ control, name: "email" });
 
-  const handleValidSubmit: SubmitHandler<ForgotPasswordFormFields> = () => {
+  const [failure, setFailure] = useState("");
+  const handleValidSubmit: SubmitHandler<
+    ForgotPasswordFormFields
+  > = async values => {
+    setFailure("");
+    try {
+      await api("auth/forgot-password", "POST", values);
+    } catch (e) {
+      setFailure(String(e));
+      return;
+    }
     setWasSubmitted(true);
     reset(defaultValues);
   };
 
   return (
     <div className={styles.formContainer}>
+      {failure && <p role="alert">{failure}</p>}
       <form
         className={styles.form}
         noValidate
@@ -64,15 +76,10 @@ export const ForgotPasswordForm = (): ReactElement => {
       {wasSubmitted && (
         <>
           <FeedbackState
-            message="If an account exists for this address, recovery instructions would be sent. This demo does not check accounts or send email."
+            message="If the address is registered, check your inbox for a reset link."
             status="success"
-            title="Request validated"
+            title="Success"
           />
-          <p className={styles.nextStep}>
-            <Link to="/reset-password">
-              Continue to the demo reset form (no token required)
-            </Link>
-          </p>
         </>
       )}
     </div>

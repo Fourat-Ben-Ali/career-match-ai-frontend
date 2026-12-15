@@ -1,9 +1,7 @@
+import { api, cache, records } from "helpers/api";
 import { sampleJobOpportunities } from "./jobOpportunityData";
 
-const storageKey = "careermatch-ai.job-opportunity-bookmarks.v1";
-const knownOpportunityIds = new Set(
-  sampleJobOpportunities.map(opportunity => opportunity.id),
-);
+const storageKey = "job-opportunity-bookmarks";
 
 export type JobOpportunityBookmarksLoadResult = {
   bookmarkedIds: string[];
@@ -13,7 +11,7 @@ export type JobOpportunityBookmarksLoadResult = {
 export const loadJobOpportunityBookmarks =
   (): JobOpportunityBookmarksLoadResult => {
     try {
-      const storedBookmarks = window.localStorage.getItem(storageKey);
+      const storedBookmarks = records.get(storageKey) ?? null;
       if (storedBookmarks === null) {
         return { bookmarkedIds: [], errorMessage: null };
       }
@@ -31,7 +29,7 @@ export const loadJobOpportunityBookmarks =
       }
 
       const bookmarkedIds = [...new Set(parsedBookmarks)].filter(bookmark =>
-        knownOpportunityIds.has(bookmark),
+        sampleJobOpportunities.some(job => job.id === bookmark),
       );
       return { bookmarkedIds, errorMessage: null };
     } catch (error) {
@@ -53,16 +51,20 @@ export const loadJobOpportunityBookmarks =
     }
   };
 
-export const saveJobOpportunityBookmarks = (
+export const saveJobOpportunityBookmarks = async (
   bookmarkedIds: string[],
-): string | null => {
+): Promise<string | null> => {
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(bookmarkedIds));
+    const previous = loadJobOpportunityBookmarks().bookmarkedIds;
+    for (const id of new Set([...previous, ...bookmarkedIds]))
+      if (previous.includes(id) !== bookmarkedIds.includes(id))
+        await api(
+          "bookmarks/" + encodeURIComponent(id),
+          bookmarkedIds.includes(id) ? "PUT" : "DELETE",
+        );
+    cache(storageKey, bookmarkedIds);
     return null;
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return "The browser could not save this bookmark. Check your storage settings and try again.";
-    }
-    throw error;
+  } catch (e) {
+    return String(e);
   }
 };

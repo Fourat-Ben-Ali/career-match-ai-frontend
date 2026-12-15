@@ -1,3 +1,4 @@
+import { Account, Notifications } from "pages/Settings";
 import type { ReactElement } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import {
@@ -33,16 +34,15 @@ export const AppRouter = (): ReactElement => (
   >
     <Routes>
       <Route element={<PublicLayout />}>
-        <Route
-          element={<LandingPage />}
-          index
-        />
+        <Route element={<LandingPage />} index />
         <Route element={<RegistrationPage />} path="register" />
         <Route element={<LoginPage />} path="login" />
         <Route element={<ForgotPasswordPage />} path="forgot-password" />
         <Route element={<ResetPasswordPage />} path="reset-password" />
       </Route>
       <Route element={<ProtectedLayout />} path="/app">
+        <Route element={<Account />} path="account" />
+        <Route element={<Notifications />} path="notifications" />
         <Route element={<DashboardPage />} index />
         <Route element={<CandidateProfilePage />} path="profile" />
         <Route element={<CvManagementPage />} path="cv" />
@@ -59,10 +59,7 @@ export const AppRouter = (): ReactElement => (
           element={<JobOpportunityDetailsPage />}
           path="opportunities/:opportunityId"
         />
-        <Route
-          element={<ApplicationTrackerPage />}
-          path="applications"
-        />
+        <Route element={<ApplicationTrackerPage />} path="applications" />
         <Route
           element={
             <RoutePlaceholder
@@ -75,10 +72,7 @@ export const AppRouter = (): ReactElement => (
       </Route>
       <Route
         element={
-          <RoutePlaceholder
-            featureName="Page not found"
-            featureNumber={0}
-          />
+          <RoutePlaceholder featureName="Page not found" featureNumber={0} />
         }
         path="*"
       />

@@ -1,0 +1,48 @@
+.page {
+  max-width: 44rem;
+  margin: auto;
+  color: #162840;
+}
+.page :is(form, section) {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid #dbe4ed;
+  border-radius: 1rem;
+  margin: 1rem 0;
+}
+.page h2 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.page label {
+  font-weight: 500;
+}
+.page input:not([type="checkbox"]),
+.page select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #9caec2;
+  border-radius: 0.5rem;
+  font: inherit;
+  margin-top: 0.3rem;
+}
+.page button {
+  justify-self: start;
+  background: #2051ae;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  color: white;
+  cursor: pointer;
+}
+.page form:last-child button {
+  background: #ab2339;
+}
+.page article {
+  border-top: 1px solid #dbe4ed;
+}

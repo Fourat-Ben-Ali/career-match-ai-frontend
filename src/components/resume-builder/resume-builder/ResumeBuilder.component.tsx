@@ -1,10 +1,7 @@
+import { SummaryAssistant } from "./SummaryAssistant";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  useForm,
-  useWatch,
-  type SubmitHandler,
-} from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import { Link } from "react-router-dom";
 import {
   FeedbackState,
@@ -164,8 +161,7 @@ export const ResumeBuilder = (): ReactElement => {
   );
   const generatedOpportunity = generatedContext
     ? sampleJobOpportunities.find(
-        opportunity =>
-          opportunity.id === generatedContext.targetOpportunityId,
+        opportunity => opportunity.id === generatedContext.targetOpportunityId,
       )
     : undefined;
   const generatedTemplate = generatedContext
@@ -175,8 +171,8 @@ export const ResumeBuilder = (): ReactElement => {
     : undefined;
   const isDraftCurrent = Boolean(
     generatedContext &&
-      generatedContext.targetOpportunityId === draft.targetOpportunityId &&
-      generatedContext.templateId === draft.templateId,
+    generatedContext.targetOpportunityId === draft.targetOpportunityId &&
+    generatedContext.templateId === draft.templateId,
   );
   const profileChanges = generatedContext
     ? getResumeBuilderChanges(source.profile, draft)
@@ -214,7 +210,7 @@ export const ResumeBuilder = (): ReactElement => {
     setIsApproved(false);
     setActionError(null);
     setActionMessage(
-      `A demo draft for ${selectedOpportunity.title} is ready. Review every detail before approving it.`,
+      `A draft for ${selectedOpportunity.title} is ready. Review every detail before approving it.`,
     );
   };
 
@@ -227,7 +223,9 @@ export const ResumeBuilder = (): ReactElement => {
     }
 
     if (!values.fullName.trim() || !values.email.trim()) {
-      setActionError("Add your name and a valid email address before approval.");
+      setActionError(
+        "Add your name and a valid email address before approval.",
+      );
       return;
     }
 
@@ -240,7 +238,9 @@ export const ResumeBuilder = (): ReactElement => {
 
   const handleDownload = (): void => {
     if (!isApproved || !generatedContext || !isDraftCurrent) {
-      setActionError("Approve the current draft before downloading its sample.");
+      setActionError(
+        "Approve the current draft before downloading its sample.",
+      );
       return;
     }
 
@@ -286,9 +286,8 @@ export const ResumeBuilder = (): ReactElement => {
       <aside className={styles.safetyNotice}>
         <i aria-hidden="true" className="pi pi-lock" />
         <p>
-          Demo generation only: no AI service is connected. The draft uses
-          details from your browser-saved profile, adds no new claims, and is
-          not saved or sent.
+          Your initial draft uses your saved profile. Optional local AI can
+          suggest a new summary after you review the fields and consent.
         </p>
       </aside>
 
@@ -390,8 +389,8 @@ export const ResumeBuilder = (): ReactElement => {
             )}
             <div className={styles.setupFooter}>
               <p>
-                Source: your saved candidate profile. The PDF on the CV page
-                is not read or extracted.
+                Source: your saved candidate profile. The PDF on the CV page is
+                not read or extracted.
               </p>
               <SharedButton
                 icon="pi pi-sparkles"
@@ -407,7 +406,11 @@ export const ResumeBuilder = (): ReactElement => {
             </p>
           )}
           {actionMessage && (
-            <p aria-live="polite" className={styles.actionMessage} role="status">
+            <p
+              aria-live="polite"
+              className={styles.actionMessage}
+              role="status"
+            >
               {actionMessage}
             </p>
           )}
@@ -506,6 +509,25 @@ export const ResumeBuilder = (): ReactElement => {
                       setValue={setValue}
                       value={draft.summary}
                     />
+                    {isDraftCurrent && (
+                      <SummaryAssistant
+                        key={JSON.stringify([
+                          generatedOpportunity.id,
+                          draft.summary,
+                          draft.skills,
+                        ])}
+                        role={generatedOpportunity.title}
+                        skills={draft.skills}
+                        summary={draft.summary}
+                        apply={value => {
+                          setValue("summary", value, {
+                            shouldDirty: true,
+                            shouldValidate: true,
+                          });
+                          changeHandler();
+                        }}
+                      />
+                    )}
                     <FormInputTextarea<ResumeBuilderFormFields>
                       errors={errors}
                       label="Skills (comma-separated)"
@@ -585,7 +607,11 @@ export const ResumeBuilder = (): ReactElement => {
                     <SharedButton
                       disabled={!isDraftCurrent}
                       icon="pi pi-check"
-                      label={isApproved ? "Re-approve current draft" : "Approve this version"}
+                      label={
+                        isApproved
+                          ? "Re-approve current draft"
+                          : "Approve this version"
+                      }
                       type="submit"
                     />
                   </div>
@@ -598,8 +624,8 @@ export const ResumeBuilder = (): ReactElement => {
                   <p className={styles.eyebrow}>Profile comparison</p>
                   <h2 id="resume-comparison-heading">What changed?</h2>
                   <p>
-                    Differences between your saved profile and this draft.
-                    Check that every change is accurate.
+                    Differences between your saved profile and this draft. Check
+                    that every change is accurate.
                   </p>
                   {profileChanges.length === 0 ? (
                     <p className={styles.noChanges}>
@@ -625,8 +651,8 @@ export const ResumeBuilder = (): ReactElement => {
                     </ul>
                   )}
                   <p className={styles.comparisonNote}>
-                    The demo only reorders skills already in your profile and
-                    fills an empty headline with the selected target role.
+                    The initial draft reorders skills already in your profile
+                    and fills an empty headline with the selected target role.
                     Review all content before approval.
                   </p>
                 </aside>

@@ -1,3 +1,4 @@
+import { api, cache, records } from "helpers/api";
 import type {
   ApplicationEntryFormFields,
   ApplicationUpdateFormFields,
@@ -8,7 +9,7 @@ import type {
 } from "types";
 import { isTrackedApplicationStatus } from "./applicationTracker.helpers";
 
-const storageKey = "careermatch-ai.application-tracker.v1";
+const storageKey = "application-tracker";
 
 export type TrackedApplicationsLoadResult = {
   applications: TrackedApplicationRecord[];
@@ -73,9 +74,6 @@ const isTrackedApplicationRecord = (
   );
 };
 
-const storageErrorMessage =
-  "The browser could not save application tracker changes. Check your storage settings and try again.";
-
 const isDateOnly = (value: string): boolean => {
   const parsedDate = new Date(`${value}T00:00:00.000Z`);
   return (
@@ -84,156 +82,66 @@ const isDateOnly = (value: string): boolean => {
   );
 };
 
-export const loadTrackedApplications =
-  (): TrackedApplicationsLoadResult => {
-    try {
-      const savedApplications = window.localStorage.getItem(storageKey);
-      if (savedApplications === null) {
-        return { applications: [], errorMessage: null };
-      }
-
-      const parsedApplications: unknown = JSON.parse(savedApplications);
-      if (
-        !Array.isArray(parsedApplications) ||
-        !parsedApplications.every(isTrackedApplicationRecord)
-      ) {
-        return {
-          applications: [],
-          errorMessage:
-            "Saved application records are unreadable. Their data was not changed.",
-        };
-      }
-
-      return { applications: parsedApplications, errorMessage: null };
-    } catch (error) {
-      if (error instanceof DOMException) {
-        return {
-          applications: [],
-          errorMessage:
-            "The browser could not access saved application records. Check your storage settings.",
-        };
-      }
-      if (error instanceof SyntaxError) {
-        return {
-          applications: [],
-          errorMessage:
-            "Saved application records are unreadable. Their data was not changed.",
-        };
-      }
-      throw error;
-    }
-  };
-
-export const createTrackedApplication = (
-  values: ApplicationEntryFormFields,
-): TrackedApplicationWriteResult => {
-  const savedApplications = loadTrackedApplications();
-  if (savedApplications.errorMessage) {
-    return {
-      application: null,
-      applications: savedApplications.applications,
-      errorMessage: savedApplications.errorMessage,
-    };
-  }
-
-  const now = new Date().toISOString();
-  const application: TrackedApplicationRecord = {
-    applicationDate: values.applicationDate,
-    company: values.company.trim(),
-    createdAt: now,
-    cvVersion: values.cvVersion.trim(),
-    history: [
-      {
-        changedAt: now,
-        fromStatus: null,
-        toStatus: values.status,
-      },
-    ],
-    id: window.crypto.randomUUID(),
-    jobTitle: values.jobTitle.trim(),
-    notes: values.notes.trim(),
-    status: values.status,
-    updatedAt: now,
-  };
-  const applications = [...savedApplications.applications, application];
-
+export const loadTrackedApplications = (): TrackedApplicationsLoadResult => {
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(applications));
-    return { application, applications, errorMessage: null };
+    const savedApplications = records.get(storageKey) ?? null;
+    if (savedApplications === null) {
+      return { applications: [], errorMessage: null };
+    }
+
+    const parsedApplications: unknown = JSON.parse(savedApplications);
+    if (
+      !Array.isArray(parsedApplications) ||
+      !parsedApplications.every(isTrackedApplicationRecord)
+    ) {
+      return {
+        applications: [],
+        errorMessage:
+          "Saved application records are unreadable. Their data was not changed.",
+      };
+    }
+
+    return { applications: parsedApplications, errorMessage: null };
   } catch (error) {
     if (error instanceof DOMException) {
       return {
-        application: null,
-        applications: savedApplications.applications,
-        errorMessage: storageErrorMessage,
+        applications: [],
+        errorMessage:
+          "The browser could not access saved application records. Check your storage settings.",
+      };
+    }
+    if (error instanceof SyntaxError) {
+      return {
+        applications: [],
+        errorMessage:
+          "Saved application records are unreadable. Their data was not changed.",
       };
     }
     throw error;
   }
 };
 
+async function write(
+  values: ApplicationEntryFormFields | ApplicationUpdateFormFields,
+  id?: string,
+): Promise<TrackedApplicationWriteResult> {
+  const application = await api<TrackedApplicationRecord>(
+    id ? "applications/" + id : "applications",
+    id ? "PATCH" : "POST",
+    values,
+  );
+  const applications = [
+    application,
+    ...loadTrackedApplications().applications.filter(
+      a => a.id !== application.id,
+    ),
+  ];
+  cache(storageKey, applications);
+  return { application, applications, errorMessage: null };
+}
+export const createTrackedApplication = (values: ApplicationEntryFormFields) =>
+  write(values);
 export const updateTrackedApplication = (
-  applicationId: string,
+  id: string,
   values: ApplicationUpdateFormFields,
-): TrackedApplicationWriteResult => {
-  const savedApplications = loadTrackedApplications();
-  if (savedApplications.errorMessage) {
-    return {
-      application: null,
-      applications: savedApplications.applications,
-      errorMessage: savedApplications.errorMessage,
-    };
-  }
-
-  const existingApplication = savedApplications.applications.find(
-    application => application.id === applicationId,
-  );
-  if (!existingApplication) {
-    return {
-      application: null,
-      applications: savedApplications.applications,
-      errorMessage:
-        "This application could not be found. Refresh the tracker and try again.",
-    };
-  }
-
-  const now = new Date().toISOString();
-  const statusChanged = existingApplication.status !== values.nextStatus;
-  const updatedApplication: TrackedApplicationRecord = {
-    ...existingApplication,
-    history: statusChanged
-      ? [
-          ...existingApplication.history,
-          {
-            changedAt: now,
-            fromStatus: existingApplication.status,
-            toStatus: values.nextStatus,
-          },
-        ]
-      : existingApplication.history,
-    notes: values.notes.trim(),
-    status: values.nextStatus,
-    updatedAt: now,
-  };
-  const applications = savedApplications.applications.map(application =>
-    application.id === applicationId ? updatedApplication : application,
-  );
-
-  try {
-    window.localStorage.setItem(storageKey, JSON.stringify(applications));
-    return {
-      application: updatedApplication,
-      applications,
-      errorMessage: null,
-    };
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return {
-        application: null,
-        applications: savedApplications.applications,
-        errorMessage: storageErrorMessage,
-      };
-    }
-    throw error;
-  }
-};
+) => write(values, id);

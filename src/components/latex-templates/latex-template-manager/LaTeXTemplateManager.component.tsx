@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ChangeEvent, type ReactElement } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type ReactElement,
+} from "react";
 import { FeedbackState, SharedButton } from "components/shared";
 import {
   formatTemplateFileSize,
@@ -73,12 +79,12 @@ export const LaTeXTemplateManager = (): ReactElement => {
     };
   }, []);
 
-  const persistLibrary = (
+  const persistLibrary = async (
     nextLibrary: LaTeXTemplateLibrary,
     successMessage: string,
-  ): boolean => {
+  ): Promise<boolean> => {
     try {
-      const errorMessage = saveLaTeXTemplateLibrary(nextLibrary);
+      const errorMessage = await saveLaTeXTemplateLibrary(nextLibrary);
       if (errorMessage) {
         setLibraryError(errorMessage);
         setActionMessage(null);
@@ -117,14 +123,16 @@ export const LaTeXTemplateManager = (): ReactElement => {
     }
     if (library.customTemplates.length >= MAX_CUSTOM_LATEX_TEMPLATES) {
       setUploadError(
-        `You can keep up to ${MAX_CUSTOM_LATEX_TEMPLATES} personal templates in this browser.`,
+        `You can keep up to ${MAX_CUSTOM_LATEX_TEMPLATES} personal templates in your account.`,
       );
       return;
     }
 
     const name = getLaTeXTemplateName(file.name);
     if (!name) {
-      setUploadError("The template file needs a name before the .tex extension.");
+      setUploadError(
+        "The template file needs a name before the .tex extension.",
+      );
       return;
     }
 
@@ -143,7 +151,7 @@ export const LaTeXTemplateManager = (): ReactElement => {
       }
 
       const template: LaTeXTemplate = {
-        description: "Personal source uploaded and stored in this browser.",
+        description: "Personal source uploaded and stored in your account.",
         id: `upload-${window.crypto.randomUUID()}`,
         name,
         origin: "uploaded",
@@ -154,7 +162,9 @@ export const LaTeXTemplateManager = (): ReactElement => {
         ...library,
         customTemplates: [...library.customTemplates, template],
       };
-      if (persistLibrary(nextLibrary, `${name} was added to your library.`)) {
+      if (
+        await persistLibrary(nextLibrary, `${name} was added to your library.`)
+      ) {
         setPreviewTemplateId(template.id);
         setPendingRemovalId(null);
       }
@@ -172,13 +182,13 @@ export const LaTeXTemplateManager = (): ReactElement => {
     }
   };
 
-  const setDefaultTemplate = (template: LaTeXTemplate): void => {
+  const setDefaultTemplate = async (template: LaTeXTemplate): Promise<void> => {
     if (!library || library.defaultTemplateId === template.id) {
       return;
     }
     const nextLibrary = { ...library, defaultTemplateId: template.id };
     if (
-      persistLibrary(
+      await persistLibrary(
         nextLibrary,
         `${template.name} is now your default template.`,
       )
@@ -187,7 +197,7 @@ export const LaTeXTemplateManager = (): ReactElement => {
     }
   };
 
-  const removeTemplate = (template: LaTeXTemplate): void => {
+  const removeTemplate = async (template: LaTeXTemplate): Promise<void> => {
     if (!library || template.origin !== "uploaded") {
       return;
     }
@@ -202,9 +212,9 @@ export const LaTeXTemplateManager = (): ReactElement => {
       defaultTemplateId: fallbackDefaultId,
     };
     if (
-      persistLibrary(
+      await persistLibrary(
         nextLibrary,
-        `${template.name} was removed from this browser.`,
+        `${template.name} was removed from your account.`,
       )
     ) {
       if (previewTemplateId === template.id) {
@@ -217,7 +227,7 @@ export const LaTeXTemplateManager = (): ReactElement => {
   if (!library) {
     return (
       <FeedbackState
-        message="Loading built-in templates and saved personal templates from this browser."
+        message="Loading built-in templates and saved personal templates from your account."
         status="loading"
         title="Loading templates"
       />
@@ -238,7 +248,7 @@ export const LaTeXTemplateManager = (): ReactElement => {
       <aside className={styles.localNotice}>
         <i aria-hidden="true" className="pi pi-lock" />
         <p>
-          Personal templates are stored only in this browser. Source files are
+          Personal templates are stored only in your account. Source files are
           shown as text and are never compiled or executed here.
         </p>
       </aside>
@@ -257,7 +267,10 @@ export const LaTeXTemplateManager = (): ReactElement => {
         </p>
       )}
 
-      <section aria-labelledby="upload-template-heading" className={styles.uploadPanel}>
+      <section
+        aria-labelledby="upload-template-heading"
+        className={styles.uploadPanel}
+      >
         <div>
           <p className={styles.eyebrow}>Make it yours</p>
           <h2 id="upload-template-heading">Add a personal template</h2>
@@ -270,7 +283,9 @@ export const LaTeXTemplateManager = (): ReactElement => {
         <label className={styles.uploadButton}>
           <i aria-hidden="true" className="pi pi-upload" />
           <span>
-            {uploadState === "reading" ? "Reading template..." : "Choose .tex file"}
+            {uploadState === "reading"
+              ? "Reading template..."
+              : "Choose .tex file"}
           </span>
           <input
             accept=".tex,text/plain"
@@ -294,19 +309,27 @@ export const LaTeXTemplateManager = (): ReactElement => {
         </p>
       )}
       {uploadError && (
-        <p className={styles.errorMessage} id="template-upload-error" role="alert">
+        <p
+          className={styles.errorMessage}
+          id="template-upload-error"
+          role="alert"
+        >
           {uploadError}
         </p>
       )}
 
-      <section aria-labelledby="template-library-heading" className={styles.librarySection}>
+      <section
+        aria-labelledby="template-library-heading"
+        className={styles.librarySection}
+      >
         <div className={styles.sectionHeading}>
           <div>
             <p className={styles.eyebrow}>Your collection</p>
             <h2 id="template-library-heading">Template library</h2>
           </div>
           <span className={styles.templateCount}>
-            {templates.length} {templates.length === 1 ? "template" : "templates"}
+            {templates.length}{" "}
+            {templates.length === 1 ? "template" : "templates"}
           </span>
         </div>
 
@@ -371,7 +394,7 @@ export const LaTeXTemplateManager = (): ReactElement => {
                   {template.origin === "uploaded" &&
                     (isPendingRemoval ? (
                       <div className={styles.removeConfirmation}>
-                        <p>Remove this personal template from this browser?</p>
+                        <p>Remove this personal template from your account?</p>
                         <div>
                           <SharedButton
                             appearance="text"
@@ -402,7 +425,10 @@ export const LaTeXTemplateManager = (): ReactElement => {
         </div>
       </section>
 
-      <section aria-labelledby="template-preview-heading" className={styles.previewPanel}>
+      <section
+        aria-labelledby="template-preview-heading"
+        className={styles.previewPanel}
+      >
         <div className={styles.previewHeader}>
           <div>
             <p className={styles.eyebrow}>Source preview</p>
@@ -416,6 +442,54 @@ export const LaTeXTemplateManager = (): ReactElement => {
         <p className={styles.previewDescription}>
           This safe text preview does not compile LaTeX or generate a PDF.
         </p>
+        {previewTemplate.origin === "uploaded" && (
+          <details key={previewTemplate.id}>
+            <summary>Edit personal template</summary>
+            <form
+              onSubmit={async e => {
+                e.preventDefault();
+                const data = new FormData(e.currentTarget);
+                const name = String(data.get("name")).trim(),
+                  source = String(data.get("source"));
+                const error = validateLaTeXTemplateSource(source);
+                if (!name || error) {
+                  setLibraryError(error || "Name required");
+                  return;
+                }
+                await persistLibrary(
+                  {
+                    ...library,
+                    customTemplates: library.customTemplates.map(t =>
+                      t.id === previewTemplate.id ? { ...t, name, source } : t,
+                    ),
+                  },
+                  "Template updated",
+                );
+              }}
+            >
+              <label>
+                Name
+                <input
+                  name="name"
+                  required
+                  maxLength={80}
+                  defaultValue={previewTemplate.name}
+                />
+              </label>
+              <label>
+                Source
+                <textarea
+                  style={{ width: "100%" }}
+                  rows={14}
+                  name="source"
+                  required
+                  defaultValue={previewTemplate.source}
+                />
+              </label>
+              <SharedButton label="Save template" type="submit" />
+            </form>
+          </details>
+        )}
         <pre className={styles.sourcePreview}>
           <code>{previewTemplate.source}</code>
         </pre>

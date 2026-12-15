@@ -9,7 +9,7 @@ export const ApplicationTrackerPage = (): ReactElement => (
       <h1>Keep your next steps in view</h1>
       <p className={styles.description}>
         Organize the applications you track, update their status, and keep notes
-        about each next step. Records stay in this browser.
+        about each next step. Records stay in your account.
       </p>
     </header>
     <ApplicationTracker />

@@ -1,10 +1,7 @@
+import { api } from "helpers/api";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  useForm,
-  useWatch,
-  type SubmitHandler,
-} from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import { Link } from "react-router-dom";
 import { FeedbackState, FormInputText, SharedButton } from "components/shared";
 import type { ResetPasswordFormFields } from "types";
@@ -33,13 +30,27 @@ export const ResetPasswordForm = (): ReactElement => {
   });
   const { confirmPassword, password } = useWatch({ control });
 
-  const handleValidSubmit: SubmitHandler<ResetPasswordFormFields> = () => {
+  const [failure, setFailure] = useState("");
+  const handleValidSubmit: SubmitHandler<
+    ResetPasswordFormFields
+  > = async values => {
+    setFailure("");
+    try {
+      await api("auth/reset-password", "POST", {
+        token: new URLSearchParams(location.search).get("token"),
+        newPassword: values.password,
+      });
+    } catch (e) {
+      setFailure(String(e));
+      return;
+    }
     setWasValidated(true);
     reset(defaultValues);
   };
 
   return (
     <div className={styles.formContainer}>
+      {failure && <p role="alert">{failure}</p>}
       <form
         className={styles.form}
         noValidate
@@ -93,9 +104,7 @@ export const ResetPasswordForm = (): ReactElement => {
             }
             aria-pressed={isConfirmationVisible}
             className={styles.passwordToggle}
-            onClick={() =>
-              setIsConfirmationVisible(visible => !visible)
-            }
+            onClick={() => setIsConfirmationVisible(visible => !visible)}
             type="button"
           >
             <span
@@ -119,9 +128,9 @@ export const ResetPasswordForm = (): ReactElement => {
       </form>
       {wasValidated && (
         <FeedbackState
-          message="Your new password passed client-side validation. No password was sent or changed."
+          message="Password updated. Sign in with your new password."
           status="success"
-          title="Details validated"
+          title="Success"
         />
       )}
     </div>

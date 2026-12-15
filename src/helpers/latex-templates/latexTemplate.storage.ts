@@ -1,3 +1,4 @@
+import { api, cache, records } from "helpers/api";
 import type {
   LaTeXTemplate,
   LaTeXTemplateLibrary,
@@ -9,7 +10,7 @@ import {
   validateLaTeXTemplateSource,
 } from "./latexTemplate.helpers";
 
-const storageKey = "careermatch-ai.latex-template-library.v1";
+const storageKey = "latex-template-library";
 const builtInTemplateIds = new Set(
   builtInLaTeXTemplates.map(template => template.id),
 );
@@ -19,11 +20,10 @@ export type LaTeXTemplateLibraryLoadResult = {
   library: LaTeXTemplateLibrary;
 };
 
-export const createDefaultLaTeXTemplateLibrary =
-  (): LaTeXTemplateLibrary => ({
-    customTemplates: [],
-    defaultTemplateId: builtInLaTeXTemplates[0].id,
-  });
+export const createDefaultLaTeXTemplateLibrary = (): LaTeXTemplateLibrary => ({
+  customTemplates: [],
+  defaultTemplateId: builtInLaTeXTemplates[0].id,
+});
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -37,7 +37,7 @@ const isUploadedTemplate = (value: unknown): value is LaTeXTemplate => {
   return (
     typeof description === "string" &&
     typeof id === "string" &&
-    id.startsWith("upload-") &&
+    id.length > 0 &&
     typeof name === "string" &&
     name.trim().length > 0 &&
     name.length <= 80 &&
@@ -51,9 +51,7 @@ const isUploadedTemplate = (value: unknown): value is LaTeXTemplate => {
   );
 };
 
-const isValidLibrary = (
-  value: unknown,
-): value is LaTeXTemplateLibrary => {
+const isValidLibrary = (value: unknown): value is LaTeXTemplateLibrary => {
   if (!isRecord(value)) {
     return false;
   }
@@ -79,60 +77,83 @@ const isValidLibrary = (
   );
 };
 
-export const loadLaTeXTemplateLibrary =
-  (): LaTeXTemplateLibraryLoadResult => {
-    try {
-      const savedLibrary = window.localStorage.getItem(storageKey);
-      if (savedLibrary === null) {
-        return {
-          errorMessage: null,
-          library: createDefaultLaTeXTemplateLibrary(),
-        };
-      }
-
-      const parsedLibrary: unknown = JSON.parse(savedLibrary);
-      if (!isValidLibrary(parsedLibrary)) {
-        return {
-          errorMessage:
-            "Saved templates could not be read. Choose a default or upload a template to replace the saved library.",
-          library: createDefaultLaTeXTemplateLibrary(),
-        };
-      }
-
-      return { errorMessage: null, library: parsedLibrary };
-    } catch (error) {
-      if (error instanceof DOMException) {
-        return {
-          errorMessage:
-            "The browser could not access saved templates. Check your storage settings before making changes.",
-          library: createDefaultLaTeXTemplateLibrary(),
-        };
-      }
-      if (error instanceof SyntaxError) {
-        return {
-          errorMessage:
-            "Saved templates are unreadable. Choose a default or upload a template to replace the saved library.",
-          library: createDefaultLaTeXTemplateLibrary(),
-        };
-      }
-      throw error;
+export const loadLaTeXTemplateLibrary = (): LaTeXTemplateLibraryLoadResult => {
+  try {
+    const savedLibrary = records.get(storageKey) ?? null;
+    if (savedLibrary === null) {
+      return {
+        errorMessage: null,
+        library: createDefaultLaTeXTemplateLibrary(),
+      };
     }
-  };
 
-export const saveLaTeXTemplateLibrary = (
+    const parsedLibrary: unknown = JSON.parse(savedLibrary);
+    if (!isValidLibrary(parsedLibrary)) {
+      return {
+        errorMessage:
+          "Saved templates could not be read. Choose a default or upload a template to replace the saved library.",
+        library: createDefaultLaTeXTemplateLibrary(),
+      };
+    }
+
+    return { errorMessage: null, library: parsedLibrary };
+  } catch (error) {
+    if (error instanceof DOMException) {
+      return {
+        errorMessage:
+          "The browser could not access saved templates. Check your storage settings before making changes.",
+        library: createDefaultLaTeXTemplateLibrary(),
+      };
+    }
+    if (error instanceof SyntaxError) {
+      return {
+        errorMessage:
+          "Saved templates are unreadable. Choose a default or upload a template to replace the saved library.",
+        library: createDefaultLaTeXTemplateLibrary(),
+      };
+    }
+    throw error;
+  }
+};
+
+export const saveLaTeXTemplateLibrary = async (
   library: LaTeXTemplateLibrary,
-): string | null => {
+): Promise<string | null> => {
   if (!isValidLibrary(library)) {
     return "The template library is invalid and could not be saved.";
   }
 
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(library));
-    return null;
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return "The browser could not save your templates. Check available storage and try again.";
+    const old = loadLaTeXTemplateLibrary().library;
+    for (const t of old.customTemplates)
+      if (!library.customTemplates.some(item => item.id === t.id))
+        await api("templates/" + t.id, "DELETE");
+    for (const t of library.customTemplates)
+      if (!old.customTemplates.some(item => item.id === t.id)) {
+        const uploaded = await api<LaTeXTemplate>("templates", "POST", {
+          name: t.name,
+          source: t.source,
+        });
+        Object.assign(t, uploaded);
+      }
+    for (const item of library.customTemplates) {
+      const previous = old.customTemplates.find(t => t.id === item.id);
+      if (
+        previous &&
+        (item.name !== previous.name || item.source !== previous.source)
+      )
+        await api("templates/" + item.id, "PUT", {
+          name: item.name,
+          source: item.source,
+        });
     }
-    throw error;
+    if (old.defaultTemplateId !== library.defaultTemplateId)
+      await api("templates/default", "PUT", {
+        templateId: library.defaultTemplateId,
+      });
+    cache(storageKey, library);
+    return null;
+  } catch (e) {
+    return String(e);
   }
 };

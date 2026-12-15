@@ -1,33 +1,33 @@
+import { api, cache, records } from "helpers/api";
 import * as yup from "yup";
 import { candidateProfileSchema } from "./candidateProfileSchema";
 import type { CandidateProfileFormFields } from "types";
 
-const storageKey = "careermatch-ai.candidate-profile.v1";
+const storageKey = "candidate-profile";
 
 export type CandidateProfileLoadResult = {
   errorMessage: string | null;
   profile: CandidateProfileFormFields;
 };
 
-export const createEmptyCandidateProfile =
-  (): CandidateProfileFormFields => ({
-    certifications: [],
-    education: [],
-    email: "",
-    experience: [],
-    fullName: "",
-    headline: "",
-    languages: [],
-    location: "",
-    phone: "",
-    projects: [],
-    skills: [],
-    summary: "",
-  });
+export const createEmptyCandidateProfile = (): CandidateProfileFormFields => ({
+  certifications: [],
+  education: [],
+  email: "",
+  experience: [],
+  fullName: "",
+  headline: "",
+  languages: [],
+  location: "",
+  phone: "",
+  projects: [],
+  skills: [],
+  summary: "",
+});
 
 export const loadCandidateProfile = (): CandidateProfileLoadResult => {
   try {
-    const storedProfile = window.localStorage.getItem(storageKey);
+    const storedProfile = records.get(storageKey) ?? null;
 
     if (storedProfile === null) {
       return {
@@ -64,17 +64,13 @@ export const loadCandidateProfile = (): CandidateProfileLoadResult => {
   }
 };
 
-export const saveCandidateProfile = (
+export const saveCandidateProfile = async (
   profile: CandidateProfileFormFields,
-): string | null => {
+): Promise<string | null> => {
   try {
-    window.localStorage.setItem(storageKey, JSON.stringify(profile));
+    cache(storageKey, await api("profile", "PUT", profile));
     return null;
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return "The browser could not save your profile. Check your storage settings and try again.";
-    }
-
-    throw error;
+  } catch (e) {
+    return String(e);
   }
 };

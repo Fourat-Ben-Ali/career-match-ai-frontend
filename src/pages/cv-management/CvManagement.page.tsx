@@ -8,8 +8,7 @@ export const CvManagementPage = (): ReactElement => (
       <p className={styles.eyebrow}>Career documents</p>
       <h1>CV management</h1>
       <p className={styles.description}>
-        Preview a CV and review editable sample details. This local demo does
-        not upload, store, or extract information from your document.
+        Upload and review your PDFs. Sample details are editable.
       </p>
     </header>
     <CvManagement />

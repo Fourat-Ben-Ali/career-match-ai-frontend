@@ -7,8 +7,7 @@ export const ResetPasswordPage = (): ReactElement => (
     <p className={styles.eyebrow}>Account access</p>
     <h1 id="reset-password-heading">Choose a new password</h1>
     <p className={styles.description}>
-      This demo does not verify a reset link or change a saved password. Use
-      this form to preview password validation.
+      Use the link from your recovery email to change your password.
     </p>
     <ResetPasswordForm />
   </section>

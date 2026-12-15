@@ -72,18 +72,18 @@ export const ApplicationAssistant = (): ReactElement => {
   const profile = profileState.profile;
   const profileReady = Boolean(
     !profileState.errorMessage &&
-      profile.fullName.trim() &&
-      profile.email.trim() &&
-      hasResumeSourceContent(profile),
+    profile.fullName.trim() &&
+    profile.email.trim() &&
+    hasResumeSourceContent(profile),
   );
 
-  const handleRecordDemoOutcome = (): void => {
+  const handleRecordDemoOutcome = async (): Promise<void> => {
     if (!hasConfirmed) {
       return;
     }
 
     try {
-      const result = recordSimulatedApplication(opportunity);
+      const result = await recordSimulatedApplication(opportunity);
       if (result.errorMessage || !result.application) {
         setActionError(
           result.errorMessage ??
@@ -112,7 +112,7 @@ export const ApplicationAssistant = (): ReactElement => {
               Browse opportunities
             </Link>
           }
-          message={`A simulated outcome for ${simulatedApplication.jobTitle} at ${simulatedApplication.company} was saved in this browser. No employer was contacted and no application was submitted.`}
+          message={`A simulated outcome for ${simulatedApplication.jobTitle} at ${simulatedApplication.company} was saved in your account. No employer was contacted and no application was submitted.`}
           status="success"
           title="Demo outcome recorded"
         />
@@ -188,7 +188,7 @@ export const ApplicationAssistant = (): ReactElement => {
             <p className={styles.eyebrow}>Step 2 of 3</p>
             <h2 id="preparation-heading">Check your preparation</h2>
             <p className={styles.intro}>
-              Review the candidate details saved in this browser. Nothing on
+              Review the candidate details saved in your account. Nothing on
               this page sends them to an employer.
             </p>
 
@@ -246,21 +246,21 @@ export const ApplicationAssistant = (): ReactElement => {
             <p className={styles.eyebrow}>Step 3 of 3</p>
             <h2 id="confirmation-heading">Confirm your next step</h2>
             <p className={styles.intro}>
-              You are preparing for {opportunity.title} at {opportunity.company}.
-              Review the outcome before you continue.
+              You are preparing for {opportunity.title} at {opportunity.company}
+              . Review the outcome before you continue.
             </p>
 
             <div className={styles.outcomeNotice}>
               {opportunity.sourceUrl ? (
                 <p>
                   Continuing opens the employer’s official page in a new tab.
-                  CareerMatch will not submit an application or know whether
-                  you completed one.
+                  CareerMatch will not submit an application or know whether you
+                  completed one.
                 </p>
               ) : (
                 <p>
                   This is a sample listing. Continuing records a simulated
-                  outcome in this browser only; no employer is contacted.
+                  outcome in your account only; no employer is contacted.
                 </p>
               )}
             </div>
@@ -315,7 +315,11 @@ export const ApplicationAssistant = (): ReactElement => {
             )}
 
             {employerPageOpened && (
-              <p aria-live="polite" className={styles.statusMessage} role="status">
+              <p
+                aria-live="polite"
+                className={styles.statusMessage}
+                role="status"
+              >
                 The employer page opened in a new tab. Your application was not
                 submitted or tracked by CareerMatch.
               </p>
@@ -331,9 +335,7 @@ export const ApplicationAssistant = (): ReactElement => {
             icon="pi pi-arrow-left"
             label="Previous step"
             onClick={() =>
-              setCurrentStep((step): PreparationStep =>
-                step === 3 ? 2 : 1,
-              )
+              setCurrentStep((step): PreparationStep => (step === 3 ? 2 : 1))
             }
           />
         ) : (
@@ -346,9 +348,7 @@ export const ApplicationAssistant = (): ReactElement => {
             icon="pi pi-arrow-right"
             label="Continue"
             onClick={() =>
-              setCurrentStep((step): PreparationStep =>
-                step === 1 ? 2 : 3,
-              )
+              setCurrentStep((step): PreparationStep => (step === 1 ? 2 : 3))
             }
           />
         )}

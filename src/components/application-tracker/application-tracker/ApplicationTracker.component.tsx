@@ -1,10 +1,7 @@
+import { api, cache } from "helpers/api";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  useForm,
-  useWatch,
-  type SubmitHandler,
-} from "react-hook-form";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import {
   FeedbackState,
   FormDropdown,
@@ -114,9 +111,7 @@ const loadTrackerSource = (): TrackerSource => {
 };
 
 const formatDate = (date: string): string => {
-  const parsedDate = new Date(
-    date.includes("T") ? date : `${date}T00:00:00`,
-  );
+  const parsedDate = new Date(date.includes("T") ? date : `${date}T00:00:00`);
   if (Number.isNaN(parsedDate.getTime())) {
     return "Unknown date";
   }
@@ -231,9 +226,9 @@ export const ApplicationTracker = (): ReactElement => {
 
   const handleCreateApplication: SubmitHandler<
     ApplicationEntryFormFields
-  > = values => {
+  > = async values => {
     try {
-      const result = createTrackedApplication(values);
+      const result = await createTrackedApplication(values);
       if (result.errorMessage || !result.application) {
         setActionError(
           result.errorMessage ??
@@ -272,14 +267,19 @@ export const ApplicationTracker = (): ReactElement => {
     setActionMessage(null);
   };
 
-  const handleSaveUpdate: SubmitHandler<ApplicationUpdateFormFields> = values => {
+  const handleSaveUpdate: SubmitHandler<
+    ApplicationUpdateFormFields
+  > = async values => {
     if (!editingApplicationId) {
       setActionError("Choose an application before saving changes.");
       return;
     }
 
     try {
-      const result = updateTrackedApplication(editingApplicationId, values);
+      const result = await updateTrackedApplication(
+        editingApplicationId,
+        values,
+      );
       if (result.errorMessage || !result.application) {
         setActionError(
           result.errorMessage ??
@@ -328,8 +328,8 @@ export const ApplicationTracker = (): ReactElement => {
         <div>
           <h2 id="tracker-heading">Your applications</h2>
           <p>
-            Tracker records are saved only in this browser. CareerMatch does
-            not submit applications or contact employers.
+            Tracker records are saved only in your account. CareerMatch does not
+            submit applications or contact employers.
           </p>
         </div>
         <SharedButton
@@ -511,7 +511,10 @@ export const ApplicationTracker = (): ReactElement => {
           />
         )
       ) : (
-        <div aria-label="Application records" className={styles.applicationList}>
+        <div
+          aria-label="Application records"
+          className={styles.applicationList}
+        >
           {filteredItems.map(item => {
             const isSimulated = item.kind === "simulated";
             const status: TrackerStatus = isSimulated
@@ -567,6 +570,30 @@ export const ApplicationTracker = (): ReactElement => {
                   </p>
                 ) : (
                   <>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        if (
+                          !confirm(
+                            "Delete this tracked application and its history?",
+                          )
+                        )
+                          return;
+                        try {
+                          await api("applications/" + item.record.id, "DELETE");
+                          const trackedApplications =
+                            source.trackedApplications.filter(
+                              a => a.id !== item.record.id,
+                            );
+                          cache("application-tracker", trackedApplications);
+                          setSource({ ...source, trackedApplications });
+                        } catch (e) {
+                          setActionError(String(e));
+                        }
+                      }}
+                    >
+                      Delete application
+                    </button>
                     <details className={styles.history}>
                       <summary>Status history ({history.length})</summary>
                       <ol>
@@ -616,10 +643,7 @@ export const ApplicationTracker = (): ReactElement => {
                             label="Cancel"
                             onClick={() => setEditingApplicationId(null)}
                           />
-                          <SharedButton
-                            label="Save updates"
-                            type="submit"
-                          />
+                          <SharedButton label="Save updates" type="submit" />
                         </div>
                       </form>
                     ) : (

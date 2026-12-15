@@ -57,7 +57,9 @@ const currencyOptions: SelectItemOptionsType = [
   { label: "AUD — Australian dollar", value: "AUD" },
 ];
 
-const toFormValues = (preferences: JobPreferences): JobPreferencesFormValues => ({
+const toFormValues = (
+  preferences: JobPreferences,
+): JobPreferencesFormValues => ({
   ...preferences,
   jobTitles: preferences.jobTitles.length ? preferences.jobTitles : [""],
   locations: preferences.locations,
@@ -107,8 +109,10 @@ export const JobPreferencesForm = (): ReactElement => {
     return () => window.cancelAnimationFrame(loadingFrame);
   }, [reset]);
 
-  const handleValidSubmit: SubmitHandler<JobPreferencesFormValues> = values => {
-    const errorMessage = saveJobPreferences(values);
+  const handleValidSubmit: SubmitHandler<
+    JobPreferencesFormValues
+  > = async values => {
+    const errorMessage = await saveJobPreferences(values);
     setStorageError(errorMessage);
     setWasSaved(errorMessage === null);
   };
@@ -116,7 +120,7 @@ export const JobPreferencesForm = (): ReactElement => {
   if (loadResult === null) {
     return (
       <FeedbackState
-        message="Reading your saved preferences from this browser."
+        message="Reading your saved preferences from your account."
         status="loading"
         title="Loading job preferences"
       />
@@ -140,12 +144,7 @@ export const JobPreferencesForm = (): ReactElement => {
 
       <aside aria-label="Privacy information" className={styles.privacyNotice}>
         <i aria-hidden="true" className="pi pi-lock" />
-        <p>
-          <strong>Private to this browser.</strong> Your preferences are saved
-          only in local storage on this device. They are not sent to a server,
-          used for notifications, or shared with employers. Anyone with access
-          to this browser profile may be able to view them.
-        </p>
+        <p>Your preferences are private to your account.</p>
       </aside>
 
       {storageError && (
@@ -157,7 +156,7 @@ export const JobPreferencesForm = (): ReactElement => {
       )}
       {wasSaved && (
         <FeedbackState
-          message="Your job preferences are saved in this browser only. Nothing was sent over the network."
+          message="Your job preferences are saved in your account."
           status="success"
           title="Preferences saved"
         />
@@ -179,7 +178,9 @@ export const JobPreferencesForm = (): ReactElement => {
         <section aria-labelledby="roles-heading" className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 id="roles-heading">Roles and locations</h2>
-            <p>Add the job titles and places you want to include in your search.</p>
+            <p>
+              Add the job titles and places you want to include in your search.
+            </p>
           </div>
           <div className={styles.repeatableGroup}>
             <h3>Job titles *</h3>
@@ -326,7 +327,10 @@ export const JobPreferencesForm = (): ReactElement => {
         <section aria-labelledby="salary-heading" className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 id="salary-heading">Salary range</h2>
-            <p>Optional annual gross salary range. Leave either amount blank if open.</p>
+            <p>
+              Optional annual gross salary range. Leave either amount blank if
+              open.
+            </p>
           </div>
           <div className={styles.salaryGrid}>
             <FormDropdown<JobPreferencesFormValues>

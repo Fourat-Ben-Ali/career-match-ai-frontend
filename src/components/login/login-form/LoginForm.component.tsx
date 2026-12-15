@@ -1,3 +1,4 @@
+import { api } from "helpers/api";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
@@ -14,7 +15,7 @@ import {
   setAuthenticationError,
   signInSucceeded,
 } from "app-state/authentication/authentication.slice";
-import { saveMockAuthentication } from "app-state/authentication/authentication.storage";
+import { saveSession } from "app-state/authentication/authentication.storage";
 import type { LoginFormFields } from "types";
 import { loginSchema } from "../login-schema/loginSchema";
 import styles from "./LoginForm.module.css";
@@ -29,9 +30,7 @@ export const LoginForm = (): ReactElement => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const authenticationError = useAppSelector(
-    state => state.auth.errorMessage,
-  );
+  const authenticationError = useAppSelector(state => state.auth.errorMessage);
   const {
     formState: { errors, isSubmitting },
     handleSubmit,
@@ -44,22 +43,18 @@ export const LoginForm = (): ReactElement => {
   });
   const { email, password, rememberMe } = useWatch({ control });
 
-  const handleValidSubmit: SubmitHandler<LoginFormFields> = values => {
+  const handleValidSubmit: SubmitHandler<LoginFormFields> = async values => {
     try {
-      saveMockAuthentication(values.rememberMe);
+      const session = await api<{ accessToken: string }>(
+        "auth/login",
+        "POST",
+        values,
+      );
+      saveSession(session.accessToken, values.rememberMe);
       dispatch(signInSucceeded());
       navigate("/app", { replace: true });
     } catch (error) {
-      if (error instanceof DOMException) {
-        dispatch(
-          setAuthenticationError(
-            "The browser could not save your demo sign-in. Check your storage settings and try again.",
-          ),
-        );
-        return;
-      }
-
-      throw error;
+      dispatch(setAuthenticationError(String(error)));
     }
   };
 

@@ -1,3 +1,4 @@
+import { api } from "helpers/api";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { FeedbackState } from "components/shared/feedback-state/FeedbackState.component";
 import SharedButton from "components/shared/button/SharedButton.component";
@@ -117,18 +118,21 @@ const formatList = <T extends string>(
   values: T[],
   labels: Record<T, string>,
   emptyLabel: string,
-): string => (values.length ? values.map(value => labels[value]).join(", ") : emptyLabel);
+): string =>
+  values.length ? values.map(value => labels[value]).join(", ") : emptyLabel;
 
 export const JobDiscoveryPanel = (): ReactElement => {
   const [loadResult, setLoadResult] = useState<JobPreferencesLoadResult | null>(
     null,
   );
+  const [sourceMessage, setSourceMessage] = useState("");
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(
-    () => sources.map(source => source.id),
+  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>(() =>
+    sources.map(source => source.id),
   );
-  const [discoveryState, setDiscoveryState] =
-    useState<JobDiscoveryAsyncState>(initialOperationState);
+  const [discoveryState, setDiscoveryState] = useState<JobDiscoveryAsyncState>(
+    initialOperationState,
+  );
   const [synchronizationState, setSynchronizationState] =
     useState<JobDiscoveryAsyncState>(initialOperationState);
   const operationController = useRef<AbortController | null>(null);
@@ -136,6 +140,11 @@ export const JobDiscoveryPanel = (): ReactElement => {
 
   useEffect(() => {
     isMounted.current = true;
+    void api<{ sources: string[] }>("discovery/sources")
+      .then(config => {
+        if (isMounted.current) setSelectedSourceIds(config.sources);
+      })
+      .catch(e => setLoadError(String(e)));
     const loadingFrame = window.requestAnimationFrame(() => {
       try {
         setLoadResult(loadJobPreferences());
@@ -191,7 +200,8 @@ export const JobDiscoveryPanel = (): ReactElement => {
       discoveryState.status !== "completed"
     ) {
       setSynchronizationState({
-        message: "Complete a mock discovery run before simulating synchronization.",
+        message:
+          "Complete a mock discovery run before simulating synchronization.",
         status: "error",
       });
       return;
@@ -228,6 +238,24 @@ export const JobDiscoveryPanel = (): ReactElement => {
     });
 
     try {
+      let runId = "";
+      if (operation === "discovery") {
+        await api("discovery/sources", "PUT", {
+          sources: selectedSourceIds,
+          frequency: loadResult.preferences.discovery.frequency,
+        });
+        const run = await api<{ id: string }>("discovery/runs", "POST");
+        runId = run.id;
+        const cancel = () =>
+          void api("discovery/runs/" + run.id + "/cancel", "POST").catch(e =>
+            setLoadError(String(e)),
+          );
+        if (controller.signal.aborted) {
+          cancel();
+          throw new Error("Cancelled");
+        }
+        controller.signal.addEventListener("abort", cancel, { once: true });
+      }
       await runJobDiscoverySimulation(
         operation,
         controller.signal,
@@ -241,6 +269,11 @@ export const JobDiscoveryPanel = (): ReactElement => {
         },
       );
 
+      if (runId && !controller.signal.aborted) {
+        const result = await api<{ status: string }>("discovery/runs/" + runId);
+        if (result.status !== "completed")
+          throw new Error("Run " + result.status);
+      }
       if (isMounted.current && !controller.signal.aborted) {
         setOperationState(operation, {
           message:
@@ -259,7 +292,8 @@ export const JobDiscoveryPanel = (): ReactElement => {
         operation,
         controller.signal.aborted
           ? {
-              message: "Simulation cancelled. No external search or data transfer occurred.",
+              message:
+                "Simulation cancelled. No external search or data transfer occurred.",
               status: "cancelled",
             }
           : {
@@ -284,7 +318,11 @@ export const JobDiscoveryPanel = (): ReactElement => {
   if (loadError) {
     return (
       <div className={styles.panel}>
-        <FeedbackState message={loadError} status="error" title="Preferences unavailable" />
+        <FeedbackState
+          message={loadError}
+          status="error"
+          title="Preferences unavailable"
+        />
       </div>
     );
   }
@@ -293,7 +331,7 @@ export const JobDiscoveryPanel = (): ReactElement => {
     return (
       <div className={styles.panel}>
         <FeedbackState
-          message="Reading your saved job preferences from this browser."
+          message="Reading your saved job preferences from your account."
           status="loading"
           title="Loading job discovery"
         />
@@ -334,7 +372,7 @@ export const JobDiscoveryPanel = (): ReactElement => {
       <section aria-labelledby="preferences-heading" className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <p className={styles.eyebrow}>From this browser</p>
+            <p className={styles.eyebrow}>Your account</p>
             <h2 id="preferences-heading">Saved search preferences</h2>
           </div>
         </div>
@@ -357,7 +395,13 @@ export const JobDiscoveryPanel = (): ReactElement => {
           </div>
           <div className={styles.preferenceItem}>
             <dt>Work mode</dt>
-            <dd>{formatList(preferences.workModes, workModeLabels, "Not specified")}</dd>
+            <dd>
+              {formatList(
+                preferences.workModes,
+                workModeLabels,
+                "Not specified",
+              )}
+            </dd>
           </div>
           <div className={styles.preferenceItem}>
             <dt>Contract types</dt>
@@ -397,11 +441,11 @@ export const JobDiscoveryPanel = (): ReactElement => {
       <section aria-labelledby="sources-heading" className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <p className={styles.eyebrow}>Local configuration only</p>
+            <p className={styles.eyebrow}>Saved sources</p>
             <h2 id="sources-heading">Source categories</h2>
             <p className={styles.sectionDescription}>
-              Select categories to include in a mock run. Your selection is not
-              saved and does not connect any source.
+              Select categories to include in a mock run. Your selection is also
+              saved when you start a run.
             </p>
           </div>
         </div>
@@ -410,7 +454,11 @@ export const JobDiscoveryPanel = (): ReactElement => {
             Categories to include in the mock discovery run
           </legend>
           {sources.map(source => (
-            <label className={styles.sourceOption} htmlFor={`source-${source.id}`} key={source.id}>
+            <label
+              className={styles.sourceOption}
+              htmlFor={`source-${source.id}`}
+              key={source.id}
+            >
               <input
                 checked={selectedSourceIds.includes(source.id)}
                 id={`source-${source.id}`}
@@ -435,12 +483,28 @@ export const JobDiscoveryPanel = (): ReactElement => {
             </label>
           ))}
         </fieldset>
+        <SharedButton
+          label="Save sources"
+          disabled={isBusy}
+          onClick={async () => {
+            try {
+              await api("discovery/sources", "PUT", {
+                sources: selectedSourceIds,
+                frequency: loadResult.preferences.discovery.frequency,
+              });
+              setSourceMessage("Sources saved.");
+            } catch (e) {
+              setSourceMessage(String(e));
+            }
+          }}
+        />
+        <p role="status">{sourceMessage}</p>
       </section>
 
       <section aria-labelledby="simulation-heading" className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <p className={styles.eyebrow}>No network activity</p>
+            <p className={styles.eyebrow}>Simulated search</p>
             <h2 id="simulation-heading">Simulate discovery</h2>
             <p className={styles.sectionDescription}>
               Progress is timed locally to demonstrate the flow; it does not
@@ -476,10 +540,7 @@ export const JobDiscoveryPanel = (): ReactElement => {
           )}
         </div>
 
-        <OperationFeedback
-          state={discoveryState}
-          title="Mock discovery"
-        />
+        <OperationFeedback state={discoveryState} title="Mock discovery" />
         <OperationFeedback
           state={synchronizationState}
           title="Synchronization simulation"
@@ -540,17 +601,27 @@ const OperationFeedback = ({
   }
 
   if (state.status === "error") {
-    return <FeedbackState message={state.message} status="error" title={title} />;
+    return (
+      <FeedbackState message={state.message} status="error" title={title} />
+    );
   }
 
   if (state.status === "cancelled") {
     return (
-      <FeedbackState message={state.message} status="empty" title={`${title} cancelled`} />
+      <FeedbackState
+        message={state.message}
+        status="empty"
+        title={`${title} cancelled`}
+      />
     );
   }
 
   return (
-    <FeedbackState message={state.message} status="success" title={`${title} complete`} />
+    <FeedbackState
+      message={state.message}
+      status="success"
+      title={`${title} complete`}
+    />
   );
 };
 

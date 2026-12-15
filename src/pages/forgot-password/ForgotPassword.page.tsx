@@ -7,8 +7,7 @@ export const ForgotPasswordPage = (): ReactElement => (
     <p className={styles.eyebrow}>Account access</p>
     <h1 id="forgot-password-heading">Forgot your password?</h1>
     <p className={styles.description}>
-      Enter your email address to preview the recovery flow. This demo does not
-      look up accounts or send email.
+      Request a password reset link by email.
     </p>
     <ForgotPasswordForm />
   </section>

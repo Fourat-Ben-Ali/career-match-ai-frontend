@@ -1,6 +1,7 @@
+import { api, cache, records } from "helpers/api";
 import type { SimulatedApplicationRecord } from "types";
 
-const storageKey = "careermatch-ai.simulated-applications.v1";
+const storageKey = "simulated-applications";
 
 export type SimulatedApplicationsLoadResult = {
   applications: SimulatedApplicationRecord[];
@@ -33,7 +34,7 @@ const isSimulatedApplicationRecord = (
 export const loadSimulatedApplications =
   (): SimulatedApplicationsLoadResult => {
     try {
-      const savedApplications = window.localStorage.getItem(storageKey);
+      const savedApplications = records.get(storageKey) ?? null;
       if (savedApplications === null) {
         return { applications: [], errorMessage: null };
       }
@@ -73,40 +74,19 @@ export const loadSimulatedApplications =
     }
   };
 
-export const recordSimulatedApplication = (
-  opportunity: { company: string; id: string; title: string },
-): SimulatedApplicationSaveResult => {
-  const savedApplications = loadSimulatedApplications();
-  if (savedApplications.errorMessage) {
-    return {
-      application: null,
-      errorMessage: savedApplications.errorMessage,
-    };
-  }
-
-  const application: SimulatedApplicationRecord = {
-    company: opportunity.company,
-    createdAt: new Date().toISOString(),
-    id: window.crypto.randomUUID(),
-    jobTitle: opportunity.title,
-    opportunityId: opportunity.id,
-    status: "simulated",
-  };
-
-  try {
-    window.localStorage.setItem(
-      storageKey,
-      JSON.stringify([...savedApplications.applications, application]),
-    );
-    return { application, errorMessage: null };
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return {
-        application: null,
-        errorMessage:
-          "The demo outcome could not be saved in this browser. Check your storage settings and try again.",
-      };
-    }
-    throw error;
-  }
-};
+export async function recordSimulatedApplication(opportunity: {
+  id: string;
+}): Promise<SimulatedApplicationSaveResult> {
+  const application = await api<SimulatedApplicationRecord>(
+    "applications/simulated",
+    "POST",
+    { opportunityId: opportunity.id },
+  );
+  cache(storageKey, [
+    application,
+    ...loadSimulatedApplications().applications.filter(
+      a => a.id !== application.id,
+    ),
+  ]);
+  return { application, errorMessage: null };
+}

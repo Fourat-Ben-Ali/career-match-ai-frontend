@@ -1,13 +1,14 @@
+import { api } from "helpers/api";
+type SavedCv = {
+  id: string;
+  fileName: string;
+  fileSize: number;
+  corrections:
+    (Omit<CvManagementFormFields, "skills"> & { skills: string[] }) | null;
+};
 import { useEffect, useRef, useState, type ReactElement } from "react";
-import {
-  useForm,
-  useWatch,
-  type SubmitHandler,
-} from "react-hook-form";
-import {
-  FormInputText,
-  SharedButton,
-} from "components/shared";
+import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
+import { FormInputText, SharedButton } from "components/shared";
 import {
   EMPTY_CV_FORM_VALUES,
   formatCvFileSize,
@@ -20,6 +21,8 @@ import type { CvManagementFormFields } from "types/form/cv-management/CvManageme
 import styles from "./CvManagement.component.module.css";
 
 export const CvManagement = (): ReactElement => {
+  const [documents, setDocuments] = useState<SavedCv[]>([]);
+  const [current, setCurrent] = useState("");
   const [cvDocument, setCvDocument] = useState<CvDocument | null>(null);
   const [uploadState, setUploadState] = useState<"idle" | "validating">("idle");
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -49,6 +52,38 @@ export const CvManagement = (): ReactElement => {
     [],
   );
 
+  const openDocument = async (doc: SavedCv) => {
+    const revision = ++validationIdRef.current;
+    try {
+      const blob = await api<Blob>("cvs/" + doc.id + "/file");
+      if (revision !== validationIdRef.current) return;
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+      const objectUrl = URL.createObjectURL(blob);
+      objectUrlRef.current = objectUrl;
+      setCurrent(doc.id);
+      setCvDocument({ name: doc.fileName, size: doc.fileSize, objectUrl });
+      reset(
+        doc.corrections
+          ? { ...doc.corrections, skills: doc.corrections.skills.join(", ") }
+          : MOCK_CV_EXTRACTION,
+      );
+      setWasSaved(false);
+      setUploadError(null);
+    } catch (e) {
+      setUploadError(String(e));
+    }
+  };
+  useEffect(() => {
+    let live = true;
+    api<SavedCv[]>("cvs")
+      .then(list => {
+        if (live) setDocuments(list);
+      })
+      .catch(e => setUploadError(String(e)));
+    return () => {
+      live = false;
+    };
+  }, []);
   const handleFileSelection = async (file: File): Promise<void> => {
     const validationId = ++validationIdRef.current;
     setUploadState("validating");
@@ -65,6 +100,11 @@ export const CvManagement = (): ReactElement => {
     }
 
     try {
+      const data = new FormData();
+      data.append("file", file);
+      const saved = await api<SavedCv>("cvs", "POST", data);
+      setDocuments(previous => [saved, ...previous]);
+      setCurrent(saved.id);
       const objectUrl = URL.createObjectURL(file);
       if (validationId !== validationIdRef.current) {
         URL.revokeObjectURL(objectUrl);
@@ -76,13 +116,22 @@ export const CvManagement = (): ReactElement => {
       setCvDocument({ name: file.name, objectUrl, size: file.size });
       reset(MOCK_CV_EXTRACTION);
       setUploadState("idle");
-    } catch {
-      setUploadError("A local preview could not be created. Try choosing the PDF again.");
+    } catch (e) {
+      setUploadError(String(e));
       setUploadState("idle");
     }
   };
 
-  const handleRemoveCv = (): void => {
+  const handleRemoveCv = async () => {
+    if (!confirm("Delete this saved CV?")) return;
+    try {
+      await api("cvs/" + current, "DELETE");
+      setDocuments(previous => previous.filter(d => d.id !== current));
+      setCurrent("");
+    } catch (e) {
+      setUploadError(String(e));
+      return;
+    }
     validationIdRef.current += 1;
     if (objectUrlRef.current) {
       URL.revokeObjectURL(objectUrlRef.current);
@@ -95,7 +144,24 @@ export const CvManagement = (): ReactElement => {
     reset(EMPTY_CV_FORM_VALUES);
   };
 
-  const handleSaveCorrections: SubmitHandler<CvManagementFormFields> = () => {
+  const handleSaveCorrections: SubmitHandler<
+    CvManagementFormFields
+  > = async values => {
+    try {
+      const saved = await api<SavedCv>("cvs/" + current, "PATCH", {
+        ...values,
+        skills: values.skills
+          .split(",")
+          .map(s => s.trim())
+          .filter(Boolean),
+      });
+      setDocuments(previous =>
+        previous.map(d => (d.id === current ? saved : d)),
+      );
+    } catch (e) {
+      setUploadError(String(e));
+      return;
+    }
     setWasSaved(true);
   };
 
@@ -115,10 +181,17 @@ export const CvManagement = (): ReactElement => {
       </header>
 
       <p className={styles.localNotice} id="cv-upload-help">
-        Demo only: the PDF is kept in memory for this page and is never
-        uploaded or saved. The temporary preview is cleared when you remove
-        the file or leave this page.
+        PDFs are uploaded to your account. Extraction uses sample data.
       </p>
+      {documents.map(doc => (
+        <button
+          type="button"
+          key={doc.id}
+          onClick={() => void openDocument(doc)}
+        >
+          {doc.fileName}
+        </button>
+      ))}
 
       <div className={styles.uploadArea}>
         <label className={styles.uploadLabel} htmlFor="cv-file">
@@ -135,9 +208,7 @@ export const CvManagement = (): ReactElement => {
         <input
           accept=".pdf,application/pdf"
           aria-describedby={
-            uploadError
-              ? "cv-upload-help cv-upload-error"
-              : "cv-upload-help"
+            uploadError ? "cv-upload-help cv-upload-error" : "cv-upload-help"
           }
           aria-invalid={Boolean(uploadError)}
           className={styles.fileInput}
@@ -283,8 +354,7 @@ export const CvManagement = (): ReactElement => {
             <div className={styles.formFooter}>
               {wasSaved && (
                 <p className={styles.savedMessage} role="status">
-                  Corrections applied for this page only. Nothing was saved or
-                  sent.
+                  Corrections saved.
                 </p>
               )}
               <SharedButton

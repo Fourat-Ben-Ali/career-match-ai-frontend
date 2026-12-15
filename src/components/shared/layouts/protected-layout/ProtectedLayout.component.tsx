@@ -1,5 +1,7 @@
+import { WorkspaceData } from "helpers/WorkspaceData";
+import { api } from "helpers/api";
 import type { ReactElement } from "react";
-import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { FeedbackState } from "../../feedback-state/FeedbackState.component";
 import SharedButton from "../../button/SharedButton.component";
 import { ResponsiveNavigation } from "../../navigation/ResponsiveNavigation.component";
@@ -7,11 +9,13 @@ import {
   setAuthenticationError,
   signOutSucceeded,
 } from "app-state/authentication/authentication.slice";
-import { clearMockAuthentication } from "app-state/authentication/authentication.storage";
+import { clearSession } from "app-state/authentication/authentication.storage";
 import { useAppDispatch, useAppSelector } from "app-state/hooks";
 import styles from "./ProtectedLayout.module.css";
 
 const navigationItems = [
+  { label: "Notifications", to: "/app/notifications" },
+  { label: "Settings", to: "/app/account" },
   { label: "Overview", to: "/app" },
   { label: "Profile", to: "/app/profile" },
   { label: "CV", to: "/app/cv" },
@@ -26,23 +30,20 @@ const navigationItems = [
 export const ProtectedLayout = (): ReactElement => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const isAuthenticated = useAppSelector(
-    state => state.auth.isAuthenticated,
-  );
-  const authenticationError = useAppSelector(
-    state => state.auth.errorMessage,
-  );
+  const isAuthenticated = useAppSelector(state => state.auth.isAuthenticated);
+  const authenticationError = useAppSelector(state => state.auth.errorMessage);
 
-  const handleSignOut = (): void => {
+  const handleSignOut = async (): Promise<void> => {
     try {
-      clearMockAuthentication();
+      await api("auth/logout", "POST").catch(() => undefined);
+      clearSession();
       dispatch(signOutSucceeded());
       navigate("/login", { replace: true });
     } catch (error) {
       if (error instanceof DOMException) {
         dispatch(
           setAuthenticationError(
-            "The browser could not clear your demo sign-in. Check your storage settings and try again.",
+            "The browser could not clear your session. Check your storage settings and try again.",
           ),
         );
         return;
@@ -97,7 +98,7 @@ export const ProtectedLayout = (): ReactElement => {
             title="Sign-out unavailable"
           />
         )}
-        <Outlet />
+        <WorkspaceData />
       </main>
     </div>
   );
