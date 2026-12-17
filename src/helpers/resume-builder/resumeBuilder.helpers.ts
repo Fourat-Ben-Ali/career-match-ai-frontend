@@ -37,7 +37,7 @@ const toProfileResumeFields = (
   experienceHighlights: profile.experience
     .map(experience => {
       const heading = [
-        [experience.role, experience.company].filter(Boolean).join(" at "),
+        [experience.role, experience.company].filter(Boolean).join(" · "),
         experience.location,
         formatDateRange(experience.startDate, experience.endDate),
       ]
@@ -86,10 +86,24 @@ export const createResumeBuilderDraft = (
   profile: CandidateProfileFormFields,
   opportunity: Pick<JobOpportunity, "title" | "skills">,
 ): Omit<ResumeBuilderFormFields, "targetOpportunityId" | "templateId"> => {
-  const profileFields = toProfileResumeFields(profile);
   const targetSkills = new Set(
     opportunity.skills.map(skill => skill.trim().toLocaleLowerCase()),
   );
+  // Keep each project intact and preserve the original order for equal scores.
+  const score = (project: CandidateProfileFormFields["projects"][number]) => {
+    const text = (
+      " " +
+      [project.name, project.role, project.description]
+        .join(" ")
+        .toLowerCase() +
+      " "
+    ).replace(/[^\p{L}\p{N}+#]+/gu, " ");
+    return [...targetSkills].filter(
+      skill => skill && text.includes(" " + skill + " "),
+    ).length;
+  };
+  const projects = [...profile.projects].sort((a, b) => score(b) - score(a));
+  const profileFields = toProfileResumeFields({ ...profile, projects });
   const rankedSkills = profile.skills
     .map((skill, index) => ({
       index,
@@ -107,7 +121,7 @@ export const createResumeBuilderDraft = (
 
   return {
     ...profileFields,
-    headline: profile.headline.trim() || opportunity.title,
+    headline: profile.headline.trim(),
     skills: rankedSkills.join(", "),
   };
 };

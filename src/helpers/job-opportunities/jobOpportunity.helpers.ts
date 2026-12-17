@@ -115,7 +115,10 @@ export const getJobOpportunityMatchAnalysis = (
       weight: 20,
     });
   }
-  if (preferences.workModes.length > 0) {
+  if (
+    workModeLabels[opportunity.workMode] &&
+    preferences.workModes.length > 0
+  ) {
     const matches = preferences.workModes.includes(opportunity.workMode);
     criteria.push({
       explanation: `Your saved work modes are ${preferences.workModes
@@ -127,7 +130,10 @@ export const getJobOpportunityMatchAnalysis = (
       weight: 15,
     });
   }
-  if (preferences.contractTypes.length > 0) {
+  if (
+    contractTypeLabels[opportunity.contractType] &&
+    preferences.contractTypes.length > 0
+  ) {
     const matches = preferences.contractTypes.includes(
       opportunity.contractType,
     );
@@ -143,7 +149,10 @@ export const getJobOpportunityMatchAnalysis = (
       weight: 15,
     });
   }
-  if (preferences.experienceLevel !== "any") {
+  if (
+    experienceLevelLabels[opportunity.experienceLevel] &&
+    preferences.experienceLevel !== "any"
+  ) {
     const matches = preferences.experienceLevel === opportunity.experienceLevel;
     criteria.push({
       explanation: `Your saved experience level is ${experienceLevelLabels[preferences.experienceLevel]}; this listing is ${experienceLevelLabels[opportunity.experienceLevel]}.`,

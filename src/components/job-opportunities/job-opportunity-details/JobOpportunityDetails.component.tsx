@@ -168,7 +168,9 @@ export const JobOpportunityDetails = (): ReactElement => {
             </span>
             <div className={styles.heroText}>
               <p className={styles.eyebrow}>
-                {opportunity.sourceUrl ? "Greenhouse" : "Sample opportunity"}
+                {opportunity.sourceUrl
+                  ? (opportunity.source ?? "Greenhouse")
+                  : "Sample opportunity"}
               </p>
               <h1>{opportunity.title}</h1>
               <p className={styles.company}>{opportunity.company}</p>
@@ -190,7 +192,7 @@ export const JobOpportunityDetails = (): ReactElement => {
         <div aria-label="Opportunity details" className={styles.metadata}>
           <span>
             <i aria-hidden="true" className="pi pi-map-marker" />
-            {opportunity.location}
+            {opportunity.originalLocation ?? opportunity.location}
           </span>
           <span>
             <i aria-hidden="true" className="pi pi-briefcase" />
@@ -278,7 +280,9 @@ export const JobOpportunityDetails = (): ReactElement => {
           <section aria-labelledby="source-heading" className={styles.card}>
             <h2 id="source-heading">Listing source</h2>
             <p className={styles.sourceName}>
-              {opportunity.sourceUrl ? "Greenhouse" : "CareerMatch sample data"}
+              {opportunity.sourceUrl
+                ? (opportunity.source ?? "Greenhouse")
+                : "CareerMatch sample data"}
             </p>
             {opportunity.sourceUrl ? (
               <a

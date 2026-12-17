@@ -1,10 +1,13 @@
+import { MarketSelect } from "components/shared/MarketSelect";
 import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { api } from "helpers/api";
-import { loadJobPreferences } from "helpers/job-preferences/jobPreferences.storage";
+import type { JobPreferences } from "types/job-preferences/JobPreferences.type";
 import styles from "pages/Flow.module.css";
 type Run = {
+  sources: string[];
+  finished_at: string | null;
   id: string;
   status: string;
   result_count: number | null;
@@ -20,6 +23,7 @@ type Config = {
 };
 export function JobDiscoveryPanel() {
   type Results = {
+    marketTotal: number;
     total: number;
     items: {
       id: string;
@@ -34,23 +38,41 @@ export function JobDiscoveryPanel() {
   const [runs, history] = useState<Run[]>([]);
   const [message, notice] = useState("");
   const [busy, lock] = useState(false);
-  const { preferences: prefs } = loadJobPreferences();
+  const { preferences: prefs } = useOutletContext<{
+    preferences: JobPreferences;
+  }>();
+  const [market, area] = useState<string>(() => {
+    const q = new URLSearchParams(location.search).get("market");
+    return q && ["tn", "tn-remote", "regional", "all"].includes(q)
+      ? q
+      : (prefs.market ?? "all");
+  });
+  const local = market === "tn" || market === "tn-remote";
+  const [initialLocal] = useState(local);
+  const source = local ? "tunisia" : "greenhouse";
+  const last = runs.find(
+    r => r.status === "completed" && r.sources.includes(source) && !r.failure,
+  );
+  const [error, fail] = useState("");
   const active = runs.filter(r => ["queued", "running"].includes(r.status));
   const polling = active.length > 0;
   const latest = runs[0]?.id + "-" + runs[0]?.status;
   useEffect(() => {
     let current = true;
-    api<Results>("opportunities?preferred=true&limit=5")
+    api<Results>("opportunities?preferred=true&limit=5&market=" + market)
       .then(data => {
-        if (current) show(data);
+        if (current) {
+          show(data);
+          fail("");
+        }
       })
       .catch(e => {
-        if (current) notice(String(e));
+        if (current) fail(String(e));
       });
     return () => {
       current = false;
     };
-  }, [latest]);
+  }, [latest, market]);
   useEffect(() => {
     let live = true;
     const refresh = () =>
@@ -77,13 +99,14 @@ export function JobDiscoveryPanel() {
       .then(c =>
         set({
           ...c,
+          sources: initialLocal ? ["tunisia"] : c.sources,
           timezone: c.scheduled
             ? c.timezone
             : Intl.DateTimeFormat().resolvedOptions().timeZone,
         }),
       )
       .catch(e => notice(String(e)));
-  }, []);
+  }, [initialLocal]);
   async function submit(start: boolean) {
     lock(true);
     try {
@@ -106,7 +129,58 @@ export function JobDiscoveryPanel() {
       </p>
       <section>
         <h2>Jobs for your preferences</h2>
-        {!prefs.jobTitles.length ? (
+        <MarketSelect
+          value={market}
+          onChange={value => {
+            area(value);
+            show(undefined);
+            fail("");
+            if (config)
+              set({
+                ...config,
+                sources: [
+                  value === "tn" || value === "tn-remote"
+                    ? "tunisia"
+                    : "greenhouse",
+                ],
+              });
+          }}
+        />
+        <Link to={"/app/opportunities?market=" + market}>
+          {results
+            ? "Browse all " + results.marketTotal + " jobs in this area"
+            : "Browse jobs in this area"}
+        </Link>
+        {local && <p>Devoteam, Sopra Steria and Inetum · SmartRecruiters</p>}
+        {last && (
+          <small>
+            Last successful refresh for this account ·{" "}
+            {new Date(last.finished_at ?? last.created_at).toLocaleString()}
+          </small>
+        )}
+        {error && <p role="alert">{error}</p>}
+        {local && (
+          <p>
+            More places to look ·{" "}
+            <a
+              href="https://www.actia.com/carrieres/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ACTIA careers
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://www.keejob.com/offres-emploi/metiers/recrutement-informatique-multimedia-ingenieur-en-informatique-industrielle/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Keejob industrial computing
+            </a>
+            . These external listings are excluded from the counts.
+          </p>
+        )}
+        {error ? null : !prefs.jobTitles.length ? (
           <Link to="/app/preferences">Save a job title to find matches</Link>
         ) : results ? (
           <>
@@ -128,14 +202,15 @@ export function JobDiscoveryPanel() {
               </article>
             ))}
             {results.total ? (
-              <Link to="/app/opportunities?preferred=true">
+              <Link to={"/app/opportunities?preferred=true&market=" + market}>
                 View all {results.total} matches
               </Link>
             ) : (
               <p>
-                Try refreshing the live catalog or{" "}
-                <Link to="/app/preferences">editing your job titles</Link>. The
-                live source covers Canonical only.
+                {results.marketTotal
+                  ? "No saved titles match these jobs. Browse the full list above or "
+                  : "There are no jobs in this area yet. Refresh the source or "}
+                <Link to="/app/preferences">edit your preferences</Link>.
               </p>
             )}
           </>
@@ -155,12 +230,15 @@ export function JobDiscoveryPanel() {
               Source
               <select
                 value={
-                  config.sources.includes("greenhouse")
-                    ? "greenhouse"
-                    : "company-sites"
+                  config.sources.includes("tunisia")
+                    ? "tunisia"
+                    : config.sources.includes("greenhouse")
+                      ? "greenhouse"
+                      : "company-sites"
                 }
                 onChange={e => set({ ...config, sources: [e.target.value] })}
               >
+                <option value="tunisia">Tunisia · SmartRecruiters</option>
                 <option value="greenhouse">
                   Canonical via Greenhouse · live
                 </option>
@@ -221,7 +299,12 @@ export function JobDiscoveryPanel() {
         {runs.map(r => (
           <article key={r.id}>
             <strong>
-              {r.live ? "Canonical" : "Sample"} · {r.status}
+              {r.sources.includes("tunisia")
+                ? "Tunisia"
+                : r.live
+                  ? "Canonical"
+                  : "Sample"}{" "}
+              · {r.status}
             </strong>{" "}
             ·{" "}
             {new Date(r.created_at).toLocaleString(
@@ -251,7 +334,9 @@ export function JobDiscoveryPanel() {
             )}
           </article>
         ))}
-        <Link to="/app/opportunities">Browse opportunities</Link>
+        <Link to={"/app/opportunities?market=" + market}>
+          Browse opportunities
+        </Link>
       </section>
     </div>
   );

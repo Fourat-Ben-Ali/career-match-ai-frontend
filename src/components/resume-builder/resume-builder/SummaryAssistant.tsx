@@ -1,109 +1,398 @@
-import { useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import { api } from "helpers/api";
-import { SharedButton } from "components/shared";
+import type { ResumeBuilderFormFields as Draft } from "types/form/resume-builder/ResumeBuilderFormFields.type";
 import styles from "./SummaryAssistant.module.css";
-
-type Input = { role: string; skills: string; summary: string };
-type Props = Input & { apply: (value: string) => void };
-
-export function SummaryAssistant({ role, skills, summary, apply }: Props) {
-  const [status, setStatus] = useState<{
-    enabled: boolean;
-    model: string;
-    dailyLimit: number;
-  }>();
-  const [error, setError] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [pending, setPending] = useState(false);
-  const [suggestion, setSuggestion] = useState("");
-  useEffect(() => {
-    api<{ enabled: boolean; model: string; dailyLimit: number }>("ai/status")
-      .then(setStatus)
-      .catch(() =>
-        setError("Local AI unavailable. You can still edit the draft."),
-      );
-  }, []);
-  async function suggest() {
-    if (!consent || pending) return;
-    setPending(true);
-    setConsent(false);
-    setError("");
-    setSuggestion("");
+const labels = {
+  headline: "Headline",
+  summary: "Professional summary",
+  skills: "Skill order",
+  experienceHighlights: "Experience",
+  projects: "Project",
+};
+type Field = keyof typeof labels;
+type Focus = "full" | "overview" | "experienceHighlights" | "projects";
+type Suggestion = {
+  field: Field;
+  before: string;
+  after: string;
+  original: string;
+  applied?: string;
+  line?: number;
+  prefix?: string;
+  suffix?: string;
+};
+type Props = {
+  draft: Draft;
+  role: string;
+  requirements: string;
+  language: "en" | "fr";
+  apply: (key: Field, value: string) => void;
+};
+export function SummaryAssistant({
+  draft,
+  role,
+  requirements,
+  language,
+  apply,
+}: Props) {
+  const [focus, choose] = useState<Focus>("overview"),
+    [line, pick] = useState(0);
+  const [cards, setCards] = useState<Suggestion[]>([]),
+    [note, say] = useState(""),
+    [tip, ask] = useState("");
+  const [busy, wait] = useState(false);
+  const [progress, report] = useState("");
+  const pending = useRef<AbortController | null>(null);
+  useEffect(
+    () => () => {
+      pending.current?.abort();
+      pending.current = null;
+    },
+    [],
+  );
+  const single = focus === "experienceHighlights" || focus === "projects";
+  const lines = single ? draft[focus].split("\n") : [];
+  const jobs: {
+    label: string;
+    line?: number;
+    prefix: string;
+    suffix: string;
+    original: string;
+    input: Record<string, string>;
+  }[] = [];
+  const base = { role, requirements, language };
+  if (
+    (focus === "overview" || focus === "full") &&
+    (draft.headline + draft.summary + draft.skills).trim()
+  ) {
+    jobs.push({
+      label: "Headline, summary and skills",
+      prefix: "",
+      suffix: "",
+      original: "",
+      input: {
+        ...base,
+        focus: "overview",
+        excerpt: "",
+        headline: draft.headline,
+        summary: draft.summary,
+        skills: draft.skills,
+      },
+    });
+  }
+  for (const field of ["experienceHighlights", "projects"] as const) {
+    if (focus !== "full" && focus !== field) continue;
+    draft[field].split("\n").forEach((original, index) => {
+      if (single && index !== line) return;
+      const suffix =
+        field === "projects"
+          ? (original.match(/ · https?:\/\/\S+$/i)?.[0] ?? "")
+          : "";
+      const body = original.slice(0, original.length - suffix.length);
+      const cut =
+        field === "projects" ? body.lastIndexOf(" · ") : body.indexOf(" — ");
+      const prefix = cut < 0 ? "" : body.slice(0, cut + 3);
+      const excerpt = body.slice(prefix.length);
+      if (!excerpt.trim()) return;
+      jobs.push({
+        label: labels[field] + " " + (index + 1),
+        line: index,
+        prefix,
+        suffix,
+        original,
+        input: {
+          ...base,
+          focus: field,
+          excerpt,
+          headline: "",
+          summary: "",
+          skills: "",
+        },
+      });
+    });
+  }
+  function clear() {
+    setCards([]);
+    ask("");
+    say("");
+    report("");
+  }
+  function update(card: Suggestion, changes: Partial<Suggestion>) {
+    setCards(prev => prev.map(c => (c === card ? { ...c, ...changes } : c)));
+  }
+  async function run() {
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    wait(true);
+    clear();
+    let completed = 0,
+      failures = 0,
+      count = 0;
     try {
-      const result = await api<{ summary: string }>(
-        "ai/resume-summary",
-        "POST",
-        { role, skills, summary, consent: true },
+      for (const job of jobs) {
+        if (controller.signal.aborted) break;
+        report(
+          "Reviewing " +
+            (completed + 1) +
+            " of " +
+            jobs.length +
+            " · " +
+            job.label,
+        );
+        try {
+          const data = await api<Record<string, string>>(
+            "ai/cv-review",
+            "POST",
+            { ...job.input, consent: true },
+            controller.signal,
+          );
+          if (controller.signal.aborted) return;
+          const next: Suggestion[] = [];
+          if (job.input.focus === "overview") {
+            for (const field of ["headline", "summary", "skills"] as const) {
+              if (data[field])
+                next.push({
+                  field,
+                  before: draft[field],
+                  after: data[field],
+                  original: draft[field],
+                });
+            }
+            ask(data.tip ?? "");
+          } else if (data.rewrite)
+            next.push({
+              field: job.input.focus as Field,
+              line: job.line,
+              prefix: job.prefix,
+              suffix: job.suffix,
+              original: job.original,
+              before: job.input.excerpt,
+              after: data.rewrite,
+            });
+          count += next.length;
+          setCards(old => [...old, ...next]);
+        } catch (e) {
+          if (controller.signal.aborted) return;
+          failures++;
+          if (
+            !/Invalid AI suggestion|Shorten|shorter than or equal/i.test(
+              String(e),
+            )
+          )
+            throw e;
+        }
+        completed++;
+      }
+      say(
+        count +
+          " suggested changes" +
+          (failures
+            ? " · " +
+              failures +
+              " sections skipped. Try reviewing them individually."
+            : ""),
       );
-      setSuggestion(result.summary);
     } catch (e) {
-      setError(String(e));
+      if (!controller.signal.aborted) say(String(e));
     } finally {
-      setPending(false);
+      if (pending.current === controller) {
+        pending.current = null;
+        wait(false);
+        if (controller.signal.aborted)
+          say("Stopped. Completed suggestions are still available.");
+      }
     }
   }
-  if (!status?.enabled)
-    return (
-      <p role="status">
-        {error ||
-          (status
-            ? "Local AI is disabled. Edit the summary manually."
-            : "Checking local AI...")}
-      </p>
-    );
+  const enough = jobs.length > 0;
   return (
-    <section className={styles.panel} aria-label="Local AI summary">
-      <strong>Suggest a summary with {status.model}</strong>
-      <p>
-        Only these fields go to Ollama on the backend machine. Remove sensitive
-        details first. Limit of {status.dailyLimit} requests per day.
-      </p>
-      <dl>
-        {Object.entries({ Role: role, Skills: skills, Summary: summary }).map(
-          ([label, text]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{text || "Empty"}</dd>
-            </div>
-          ),
-        )}
-      </dl>
-      <label>
-        <input
-          type="checkbox"
-          disabled={pending}
-          checked={consent}
-          onChange={e => setConsent(e.target.checked)}
-        />{" "}
-        I agree to process these fields for this request.
-      </label>
-      <SharedButton
-        type="button"
-        disabled={pending || !consent || !(skills.trim() || summary.trim())}
-        label={pending ? "Writing..." : "Suggest summary"}
-        onClick={() => void suggest()}
-      />
-      {error && <p role="alert">{error}</p>}
-      {suggestion && (
-        <div aria-live="polite">
-          <strong>Check every claim before applying</strong>
-          <p>{suggestion}</p>
-          <SharedButton
-            type="button"
-            label="Use suggestion"
-            onClick={() => {
-              apply(suggestion);
-              setSuggestion("");
+    <section className={styles.panel} aria-label="AI suggestions">
+      <header>
+        <div>
+          <h2>
+            <i className="pi pi-sparkles" aria-hidden="true" /> AI suggestions
+          </h2>
+          <p>
+            Local Ollama receives filtered draft text. Remove personal details from free text first. Review every claim before
+            applying a change.
+          </p>
+        </div>
+        <strong>{language === "fr" ? "Français" : "English"}</strong>
+      </header>
+      <div className={styles.tools}>
+        <label>
+          Review section
+          <select
+            disabled={busy}
+            value={focus}
+            onChange={e => {
+              choose(e.target.value as Focus);
+              pick(0);
+              clear();
             }}
-          />
-          <SharedButton
+          >
+            <option value="full">Full CV · all editable suggestions</option>
+            <option value="overview">Headline, summary and skills</option>
+            <option
+              value="experienceHighlights"
+              disabled={!draft.experienceHighlights.trim()}
+            >
+              Experience
+            </option>
+            <option value="projects" disabled={!draft.projects.trim()}>
+              Projects
+            </option>
+          </select>
+        </label>
+        {single && (
+          <label>
+            Entry
+            <select
+              disabled={busy}
+              value={line}
+              onChange={e => {
+                pick(Number(e.target.value));
+                clear();
+              }}
+            >
+              {lines.map((text, i) => (
+                <option key={i} value={i}>
+                  {i + 1} · {text.slice(0, 75)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <button type="button" disabled={busy || !enough} onClick={run}>
+          {busy ? "Reviewing…" : "Get AI suggestions"}
+        </button>
+      </div>
+      {focus === "full" && (
+        <p>
+          Includes your headline, summary, skills and each experience and
+          project entry. Uses up to {jobs.length} local AI requests from your
+          daily allowance. Contact details and education fields are excluded.
+        </p>
+      )}
+      <details>
+        <summary>Review source fields before filtering</summary>
+        {jobs.map(job => (
+          <div key={job.label}>
+            <strong>{job.label}</strong>
+            {Object.entries(job.input)
+              .filter(([, v]) => v)
+              .map(([k, v]) => (
+                <p key={k}>
+                  <b>{k}</b> · {v}
+                </p>
+              ))}
+          </div>
+        ))}
+      </details>
+      {!enough && (
+        <p>Add text to this section before requesting suggestions.</p>
+      )}
+      {busy && (
+        <div>
+          <p role="status">{progress}</p>
+          <button
+            className={styles.dismiss}
             type="button"
-            appearance="text"
-            label="Discard"
-            onClick={() => setSuggestion("")}
-          />
+            onClick={() => pending.current?.abort()}
+          >
+            Stop review
+          </button>
         </div>
       )}
+      {note && <p role="status">{note}</p>}
+      {
+        <>
+          {tip && (
+            <p className={styles.tip}>
+              <b>Consider this</b> · {tip}
+            </p>
+          )}
+          {cards.map(card => {
+            const current = draft[card.field];
+            const entry =
+              card.line === undefined
+                ? current
+                : current.split("\n")[card.line];
+            const changed = entry !== (card.applied ?? card.original);
+            const done = card.applied !== undefined;
+            const value = done
+              ? card.original
+              : (card.prefix ?? "") + card.after.trim() + (card.suffix ?? "");
+            const replacement =
+              card.line === undefined
+                ? value
+                : current
+                    .split("\n")
+                    .map((v, i) => (i === card.line ? value : v))
+                    .join("\n");
+            return (
+              <article key={card.field + String(card.line)}>
+                <h3>
+                  {labels[card.field]}
+                  {card.line !== undefined ? " " + (card.line + 1) : ""}
+                  {done ? " · Applied" : ""}
+                </h3>
+                <p>
+                  <b>Original</b> · {card.before || "Empty"}
+                </p>
+                <label>
+                  Suggestion
+                  <textarea
+                    value={card.after}
+                    rows={card.field === "headline" ? 2 : 4}
+                    readOnly={done || card.field === "skills"}
+                    onChange={e => update(card, { after: e.target.value })}
+                  />
+                </label>
+                {changed ? (
+                  <p>This field has changed. Review it again.</p>
+                ) : (
+                  <div>
+                    <button
+                      type="button"
+                      disabled={
+                        !done &&
+                        (!card.after.trim() ||
+                          (card.line !== undefined &&
+                            card.after.includes("\n")) ||
+                          replacement.length >
+                            {
+                              headline: 180,
+                              summary: 2000,
+                              skills: 2000,
+                              experienceHighlights: 8000,
+                              projects: 4000,
+                            }[card.field])
+                      }
+                      onClick={() => {
+                        apply(card.field, replacement);
+                        update(card, {
+                          applied: done ? undefined : value,
+                        });
+                      }}
+                    >
+                      {done ? "Undo" : "Apply"}{" "}
+                      {labels[card.field].toLowerCase()}
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.dismiss}
+                      onClick={() => setCards(cards.filter(c => c !== card))}
+                    >
+                      {done ? "Close" : "Dismiss"}
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </>
+      }
     </section>
   );
 }

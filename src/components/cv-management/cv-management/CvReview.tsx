@@ -398,7 +398,7 @@ export function CvReview({ id, corrections, onSave }: Props) {
           <details>
             <summary>Optional AI suggestions · {model}</summary>
             <p>
-              Only the excerpt shown below goes to local Ollama. Each request
+              Local Ollama receives only recognized skill keywords from this excerpt. Each request
               counts toward your daily limit.
             </p>
             {text.length > 1500 && (

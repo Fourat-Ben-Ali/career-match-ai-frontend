@@ -39,6 +39,10 @@ const salaryAmount = () =>
 
 export const jobPreferencesFormSchema: yup.ObjectSchema<JobPreferencesFormValues> =
   yup.object({
+    market: yup
+      .string()
+      .oneOf(["all", "tn", "tn-remote", "regional"])
+      .optional(),
     contractTypes: yup
       .array()
       .of(yup.mixed<ContractType>().oneOf(contractTypes).required())
@@ -82,7 +86,10 @@ export const jobPreferencesFormSchema: yup.ObjectSchema<JobPreferencesFormValues
     relocation: yup.boolean().required(),
     salaryRange: yup
       .object({
-        currency: yup.mixed<SalaryCurrency>().oneOf(salaryCurrencies).required(),
+        currency: yup
+          .mixed<SalaryCurrency>()
+          .oneOf(salaryCurrencies)
+          .required(),
         maxAnnual: salaryAmount(),
         minAnnual: salaryAmount(),
       })
@@ -108,59 +115,67 @@ export const jobPreferencesFormSchema: yup.ObjectSchema<JobPreferencesFormValues
       .required(),
   });
 
-export const jobPreferencesSchema: yup.ObjectSchema<JobPreferences> = yup.object({
-  contractTypes: yup
-    .array()
-    .of(yup.mixed<ContractType>().oneOf(contractTypes).required())
-    .required(),
-  discovery: yup
-    .object({
-      enabled: yup.boolean().required(),
-      frequency: yup
-        .mixed<DiscoveryFrequency>()
-        .oneOf(discoveryFrequencies)
-        .required(),
-      includeAdjacentTitles: yup.boolean().required(),
-    })
-    .required(),
-  experienceLevel: yup
-    .mixed<ExperienceLevel>()
-    .oneOf(experienceLevels)
-    .required(),
-  jobTitles: yup
-    .array()
-    .of(yup.string().trim().max(120).required())
-    .required(),
-  locations: yup
-    .array()
-    .of(yup.string().trim().max(160).required())
-    .required(),
-  relocation: yup.boolean().required(),
-  salaryRange: yup
-    .object({
-      currency: yup.mixed<SalaryCurrency>().oneOf(salaryCurrencies).required(),
-      maxAnnual: yup.number().nullable().min(0).defined(),
-      minAnnual: yup.number().nullable().min(0).defined(),
-    })
-    .required()
-    .test("salary-range-order", function (range) {
-      if (
-        range?.minAnnual !== null &&
-        range?.minAnnual !== undefined &&
-        range.maxAnnual !== null &&
-        range?.maxAnnual !== undefined &&
-        range.maxAnnual < range.minAnnual
-      ) {
-        return this.createError({
-          message: "Maximum salary must be equal to or above the minimum.",
-          path: "salaryRange.maxAnnual",
-        });
-      }
+export const jobPreferencesSchema: yup.ObjectSchema<JobPreferences> =
+  yup.object({
+    market: yup
+      .string()
+      .oneOf(["all", "tn", "tn-remote", "regional"])
+      .optional(),
+    contractTypes: yup
+      .array()
+      .of(yup.mixed<ContractType>().oneOf(contractTypes).required())
+      .required(),
+    discovery: yup
+      .object({
+        enabled: yup.boolean().required(),
+        frequency: yup
+          .mixed<DiscoveryFrequency>()
+          .oneOf(discoveryFrequencies)
+          .required(),
+        includeAdjacentTitles: yup.boolean().required(),
+      })
+      .required(),
+    experienceLevel: yup
+      .mixed<ExperienceLevel>()
+      .oneOf(experienceLevels)
+      .required(),
+    jobTitles: yup
+      .array()
+      .of(yup.string().trim().max(120).required())
+      .required(),
+    locations: yup
+      .array()
+      .of(yup.string().trim().max(160).required())
+      .required(),
+    relocation: yup.boolean().required(),
+    salaryRange: yup
+      .object({
+        currency: yup
+          .mixed<SalaryCurrency>()
+          .oneOf(salaryCurrencies)
+          .required(),
+        maxAnnual: yup.number().nullable().min(0).defined(),
+        minAnnual: yup.number().nullable().min(0).defined(),
+      })
+      .required()
+      .test("salary-range-order", function (range) {
+        if (
+          range?.minAnnual !== null &&
+          range?.minAnnual !== undefined &&
+          range.maxAnnual !== null &&
+          range?.maxAnnual !== undefined &&
+          range.maxAnnual < range.minAnnual
+        ) {
+          return this.createError({
+            message: "Maximum salary must be equal to or above the minimum.",
+            path: "salaryRange.maxAnnual",
+          });
+        }
 
-      return true;
-    }),
-  workModes: yup
-    .array()
-    .of(yup.mixed<WorkMode>().oneOf(workModes).required())
-    .required(),
-});
+        return true;
+      }),
+    workModes: yup
+      .array()
+      .of(yup.mixed<WorkMode>().oneOf(workModes).required())
+      .required(),
+  });

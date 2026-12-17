@@ -7,6 +7,7 @@ export async function api<T = void>(
   path: string,
   method = "GET",
   data?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const headers = new Headers();
   const session = token();
@@ -22,6 +23,7 @@ export async function api<T = void>(
     headers,
     body,
     credentials: "include",
+    signal,
   });
   if (session !== token())
     throw new Error("Session changed. Reload the workspace.");

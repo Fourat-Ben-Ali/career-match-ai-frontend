@@ -6,6 +6,8 @@ import type {
 } from "../job-preferences/JobPreferences.type";
 
 export type JobOpportunity = {
+  source?: string;
+  originalLocation?: string;
   titleFit?: number;
   company: string;
   contractType: ContractType;

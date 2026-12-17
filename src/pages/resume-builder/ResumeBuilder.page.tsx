@@ -6,10 +6,10 @@ export const ResumeBuilderPage = (): ReactElement => (
   <div className={styles.page}>
     <header className={styles.pageHeader}>
       <p className={styles.eyebrow}>Resume studio</p>
-      <h1>AI resume builder</h1>
+      <h1>CV generator</h1>
       <p className={styles.description}>
-        Create a role-focused draft from your saved profile, review every
-        change, and approve a PDF for download.
+        Create an editable CV from your saved profile, review every change, and
+        approve a PDF for download.
       </p>
     </header>
     <ResumeBuilder />

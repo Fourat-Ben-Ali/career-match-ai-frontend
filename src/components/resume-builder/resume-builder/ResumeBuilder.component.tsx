@@ -1,3 +1,4 @@
+import { ApprovedCV } from "./ApprovedCV";
 import { History } from "pages/Flow";
 import { api } from "helpers/api";
 import { SummaryAssistant } from "./SummaryAssistant";
@@ -14,7 +15,6 @@ import {
 } from "components/shared";
 import {
   createResumeBuilderDraft,
-  createResumeTexSource,
   getResumeBuilderChanges,
   getResumeDownloadName,
   getResumePreviewLines,
@@ -120,7 +120,18 @@ export const ResumeBuilder = (): ReactElement => {
   const [generatedContext, setGeneratedContext] =
     useState<GeneratedContext | null>(null);
   const [refresh, bump] = useState(0);
-  const [isApproved, setIsApproved] = useState(false);
+  const [language, setLanguage] = useState<"fr" | "en">(
+    document.documentElement.lang === "fr" ? "fr" : "en",
+  );
+  const [approved, setApproved] = useState<{ id: string; signature: string }>();
+  const [saving, setSaving] = useState(false);
+  const signature = (values: ResumeBuilderFormFields) =>
+    JSON.stringify([
+      language,
+      ...Object.keys(EMPTY_FORM_VALUES).map(k =>
+        values[k as keyof ResumeBuilderFormFields]?.trim(),
+      ),
+    ]);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const {
@@ -161,6 +172,7 @@ export const ResumeBuilder = (): ReactElement => {
     targetOpportunityId: useWatch({ control, name: "targetOpportunityId" }),
     templateId: useWatch({ control, name: "templateId" }),
   };
+  const isApproved = approved?.signature === signature(draft);
   const profileBlocker = getProfileBlocker(source.profile, source.profileError);
   const selectedOpportunity = targets.find(
     opportunity => opportunity.id === draft.targetOpportunityId,
@@ -187,7 +199,7 @@ export const ResumeBuilder = (): ReactElement => {
     ? getResumeBuilderChanges(source.profile, draft)
     : [];
   const changeHandler = (): void => {
-    setIsApproved(false);
+    setApproved(undefined);
     setActionMessage(null);
     setActionError(null);
   };
@@ -216,7 +228,7 @@ export const ResumeBuilder = (): ReactElement => {
       targetOpportunityId: selectedOpportunity.id,
       templateId: selectedTemplate.id,
     });
-    setIsApproved(false);
+    setApproved(undefined);
     setActionError(null);
     setActionMessage(
       `A draft for ${selectedOpportunity.title} is ready. Review every detail before approving it.`,
@@ -225,7 +237,11 @@ export const ResumeBuilder = (): ReactElement => {
 
   const saveDraft = async () => {
     try {
-      await api("resumes", "POST", { draft: getValues(), approve: false });
+      await api("resumes", "POST", {
+        draft: getValues(),
+        language,
+        approve: false,
+      });
       bump(n => n + 1);
       setActionError(null);
       setActionMessage("Private draft saved.");
@@ -251,29 +267,38 @@ export const ResumeBuilder = (): ReactElement => {
     }
 
     try {
-      await api("resumes", "POST", { draft: values, approve: true });
+      setSaving(true);
+      const saved = await api<{ id: string }>("resumes", "POST", {
+        draft: values,
+        language,
+        approve: true,
+      });
+      setApproved({ id: saved.id, signature: signature(values) });
       bump(n => n + 1);
     } catch (e) {
       setActionError(String(e));
       return;
+    } finally {
+      setSaving(false);
     }
-    setIsApproved(JSON.stringify(values) === JSON.stringify(getValues()));
     setActionError(null);
     setActionMessage(
-      "Approved copy saved. Choose it under Saved versions to preview the PDF.",
+      "Approved CV saved. Your PDF is available below the editor.",
     );
   };
 
-  const handleDownload = (): void => {
-    if (!isApproved || !generatedContext || !isDraftCurrent) {
+  const handleDownload = async () => {
+    if (!approved || !isApproved || !generatedContext || !isDraftCurrent) {
       setActionError(
-        "Approve the current draft before downloading its sample.",
+        "Approve the current draft before downloading the source.",
       );
       return;
     }
 
     try {
-      const sourceText = createResumeTexSource(draft);
+      const { text: sourceText } = await api<{ text: string }>(
+        "resumes/" + approved.id + "/source",
+      );
       const objectUrl = URL.createObjectURL(
         new Blob([sourceText], { type: "application/x-tex;charset=utf-8" }),
       );
@@ -286,13 +311,13 @@ export const ResumeBuilder = (): ReactElement => {
       window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
       setActionError(null);
       setActionMessage(
-        "Your sample .tex source was downloaded. It is not a compiled PDF.",
+        "Your LaTeX source was downloaded. It is not a compiled PDF.",
       );
     } catch (error) {
       setActionError(
         error instanceof Error
-          ? `The sample source could not be downloaded: ${error.message}`
-          : "The sample source could not be downloaded because of an unexpected error.",
+          ? `The LaTeX source could not be downloaded: ${error.message}`
+          : "The LaTeX source could not be downloaded because of an unexpected error.",
       );
     }
   };
@@ -315,7 +340,7 @@ export const ResumeBuilder = (): ReactElement => {
         <i aria-hidden="true" className="pi pi-lock" />
         <p>
           Your initial draft uses your saved profile. Optional local AI can
-          suggest a new summary after you review the fields and consent.
+          suggest edits after you choose a section and request a review.
         </p>
       </aside>
 
@@ -359,8 +384,8 @@ export const ResumeBuilder = (): ReactElement => {
                 <p className={styles.eyebrow}>Step 1</p>
                 <h2 id="resume-setup-heading">Choose a target and style</h2>
                 <p>
-                  Pick one of the roles and a saved LaTeX starter. The HTML
-                  preview is not compiled from the source file.
+                  Start with a general CV or select a job to prioritize matching
+                  skills.
                 </p>
               </div>
               <span aria-hidden="true" className={styles.stepIcon}>
@@ -395,7 +420,21 @@ export const ResumeBuilder = (): ReactElement => {
                 value={draft.templateId}
               />
             </div>
-            {selectedOpportunity && (
+            <label className={styles.cvLanguage}>
+              CV headings and AI suggestions
+              <select
+                value={language}
+                onChange={e => {
+                  changeHandler();
+                  setLanguage(e.target.value === "fr" ? "fr" : "en");
+                }}
+              >
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+              </select>
+              <small>Your own text stays in its original language.</small>
+            </label>
+            {selectedOpportunity && selectedOpportunity.id !== "general" && (
               <div className={styles.roleContext}>
                 <div>
                   <strong>{selectedOpportunity.title}</strong>
@@ -403,8 +442,8 @@ export const ResumeBuilder = (): ReactElement => {
                 </div>
                 <p>
                   Skills requested in this listing:{" "}
-                  {selectedOpportunity.skills.join(", ")}. Matching skills
-                  already in your profile will be shown first.
+                  {selectedOpportunity.skills.join(", ")}. Matching skills and
+                  projects already in your profile appear first.
                 </p>
               </div>
             )}
@@ -412,13 +451,13 @@ export const ResumeBuilder = (): ReactElement => {
               <p className={styles.templateDisclosure}>
                 {selectedTemplate.origin === "uploaded"
                   ? "After approval, PDF export uses your uploaded template with the % CAREERMATCH_BODY placeholder."
-                  : "The in-app preview approximates this starter's layout. Its LaTeX is not compiled."}
+                  : "Approve your draft to generate the final A4 PDF."}
               </p>
             )}
             <div className={styles.setupFooter}>
               <p>
-                Source: your saved candidate profile. The PDF on the CV page is
-                not read or extracted.
+                This CV uses your saved profile. To include an uploaded PDF,
+                review and import its details in CV management first.
               </p>
               <SharedButton
                 icon="pi pi-sparkles"
@@ -431,7 +470,7 @@ export const ResumeBuilder = (): ReactElement => {
           <History
             refresh={refresh}
             draft={draft}
-            restore={v => {
+            restore={(v, lang) => {
               if (
                 !source.templates.some(t => t.id === v.templateId) ||
                 !targets.some(j => j.id === v.targetOpportunityId)
@@ -439,12 +478,13 @@ export const ResumeBuilder = (): ReactElement => {
                 setActionError("This role or template is no longer available.");
                 return;
               }
+              setLanguage(lang);
               reset(v);
               setGeneratedContext({
                 targetOpportunityId: v.targetOpportunityId,
                 templateId: v.templateId,
               });
-              setIsApproved(false);
+              setApproved(undefined);
               setActionMessage(
                 "Restored for review. Approve to create a new version.",
               );
@@ -476,6 +516,37 @@ export const ResumeBuilder = (): ReactElement => {
                 />
               )}
 
+              {source.profile?.experience.some(entry => entry.endDate && entry.endDate.slice(0,7) > new Date().toISOString().slice(0,7)) && (
+                <p role="status" className={styles.comparisonNote}>
+                  An experience ends in the future. Check the dates and mark ongoing work clearly before approval.
+                </p>
+              )}
+              {isDraftCurrent && (
+                <SummaryAssistant
+                  key={JSON.stringify([
+                    generatedOpportunity.id,
+                    generatedTemplate.id,
+                    language,
+                  ])}
+                  role={
+                    generatedOpportunity.id === "general"
+                      ? ""
+                      : generatedOpportunity.title.slice(0, 300)
+                  }
+                  requirements={generatedOpportunity.skills
+                    .join(", ")
+                    .slice(0, 800)}
+                  draft={draft}
+                  language={language}
+                  apply={(field, value) => {
+                    setValue(field, value, {
+                      shouldDirty: true,
+                      shouldValidate: true,
+                    });
+                    changeHandler();
+                  }}
+                />
+              )}
               <div className={styles.reviewGrid}>
                 <form
                   aria-labelledby="resume-review-heading"
@@ -560,25 +631,7 @@ export const ResumeBuilder = (): ReactElement => {
                       setValue={setValue}
                       value={draft.summary}
                     />
-                    {isDraftCurrent && (
-                      <SummaryAssistant
-                        key={JSON.stringify([
-                          generatedOpportunity.id,
-                          draft.summary,
-                          draft.skills,
-                        ])}
-                        role={generatedOpportunity.title}
-                        skills={draft.skills}
-                        summary={draft.summary}
-                        apply={value => {
-                          setValue("summary", value, {
-                            shouldDirty: true,
-                            shouldValidate: true,
-                          });
-                          changeHandler();
-                        }}
-                      />
-                    )}
+
                     <FormInputTextarea<ResumeBuilderFormFields>
                       errors={errors}
                       label="Skills (comma-separated)"
@@ -662,16 +715,25 @@ export const ResumeBuilder = (): ReactElement => {
                       onClick={saveDraft}
                     />
                     <SharedButton
-                      disabled={!isDraftCurrent}
+                      disabled={saving || !isDraftCurrent}
                       icon="pi pi-check"
                       label={
-                        isApproved
-                          ? "Re-approve current draft"
-                          : "Approve this version"
+                        saving
+                          ? "Saving…"
+                          : isApproved
+                            ? "Re-approve current draft"
+                            : "Approve and generate PDF"
                       }
                       type="submit"
                     />
                   </div>
+                  {approved && isApproved && isDraftCurrent && (
+                    <ApprovedCV
+                      key={approved.id}
+                      id={approved.id}
+                      name={draft.fullName}
+                    />
+                  )}
                 </form>
 
                 <aside
@@ -709,7 +771,7 @@ export const ResumeBuilder = (): ReactElement => {
                   )}
                   <p className={styles.comparisonNote}>
                     The initial draft reorders skills already in your profile
-                    and fills an empty headline with the selected target role.
+                    and keeps your profile headline.
                     Review all content before approval.
                   </p>
                 </aside>
@@ -750,13 +812,13 @@ export const ResumeBuilder = (): ReactElement => {
                   </header>
                   {draft.summary.trim() && (
                     <section>
-                      <h4>Profile</h4>
+                      <h4>{language === "fr" ? "Profil" : "Profile"}</h4>
                       <p className={styles.previewParagraph}>{draft.summary}</p>
                     </section>
                   )}
                   {skillItems.length > 0 && (
                     <section>
-                      <h4>Skills</h4>
+                      <h4>{language === "fr" ? "Compétences" : "Skills"}</h4>
                       <ul className={styles.skillList}>
                         {skillItems.map((skill, index) => (
                           <li key={`${skill}-${index}`}>{skill}</li>
@@ -766,7 +828,11 @@ export const ResumeBuilder = (): ReactElement => {
                   )}
                   {experienceLines.length > 0 && (
                     <section>
-                      <h4>Experience</h4>
+                      <h4>
+                        {language === "fr"
+                          ? "Expérience professionnelle"
+                          : "Experience"}
+                      </h4>
                       <ul className={styles.previewList}>
                         {experienceLines.map((line, index) => (
                           <li key={`${line}-${index}`}>{line}</li>
@@ -776,7 +842,7 @@ export const ResumeBuilder = (): ReactElement => {
                   )}
                   {educationLines.length > 0 && (
                     <section>
-                      <h4>Education</h4>
+                      <h4>{language === "fr" ? "Formation" : "Education"}</h4>
                       <ul className={styles.previewList}>
                         {educationLines.map((line, index) => (
                           <li key={`${line}-${index}`}>{line}</li>
@@ -786,7 +852,7 @@ export const ResumeBuilder = (): ReactElement => {
                   )}
                   {projectLines.length > 0 && (
                     <section>
-                      <h4>Projects</h4>
+                      <h4>{language === "fr" ? "Projets" : "Projects"}</h4>
                       <ul className={styles.previewList}>
                         {projectLines.map((line, index) => (
                           <li key={`${line}-${index}`}>{line}</li>
@@ -806,7 +872,7 @@ export const ResumeBuilder = (): ReactElement => {
                   )}
                   {languageLines.length > 0 && (
                     <section>
-                      <h4>Languages</h4>
+                      <h4>{language === "fr" ? "Langues" : "Languages"}</h4>
                       <ul className={styles.previewList}>
                         {languageLines.map((line, index) => (
                           <li key={`${line}-${index}`}>{line}</li>
@@ -817,14 +883,11 @@ export const ResumeBuilder = (): ReactElement => {
                 </article>
 
                 <div className={styles.previewFooter}>
-                  <p>
-                    The downloaded source is a generated LaTeX sample; it does
-                    not merge or compile your selected template.
-                  </p>
+                  <p>Download the LaTeX source for the approved PDF.</p>
                   <SharedButton
                     disabled={!isApproved || !isDraftCurrent}
                     icon="pi pi-download"
-                    label="Download sample .tex"
+                    label="Download .tex"
                     onClick={handleDownload}
                   />
                 </div>

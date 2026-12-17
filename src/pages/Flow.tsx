@@ -6,7 +6,8 @@ import type { JobOpportunity as Job } from "types/job-opportunities/JobOpportuni
 import styles from "./Flow.module.css";
 type Version = {
   id: string;
-  job_id: string;
+  job_id: string | null;
+  language?: "en" | "fr";
   title: string;
   created_at: string;
   approved_at: string | null;
@@ -14,6 +15,8 @@ type Version = {
 function label(v: Version) {
   return (
     v.title +
+    " · " +
+    (v.language ?? "en").toUpperCase() +
     " · " +
     new Date(v.created_at).toLocaleString(
       document.documentElement.lang || undefined,
@@ -28,7 +31,7 @@ export function History({
   refresh,
 }: {
   draft: Draft;
-  restore: (v: Draft) => void;
+  restore: (v: Draft, language: "en" | "fr") => void;
   refresh: number;
 }) {
   const [items, set] = useState<Version[]>([]),
@@ -119,7 +122,7 @@ export function History({
                     </div>
                   ))}
               </details>
-              <button onClick={() => restore(other)}>
+              <button onClick={() => restore(other, item?.language ?? "en")}>
                 Replace editor with this copy
               </button>
             </>
@@ -220,7 +223,7 @@ export function Handoff({ job, name }: { job: Job; name: string }) {
             label: d.fileName + " · " + d.id.slice(0, 8),
           })),
           ...versions
-            .filter(v => v.approved_at && v.job_id === job.id)
+            .filter(v => v.approved_at && (!v.job_id || v.job_id === job.id))
             .map(v => ({ value: "resumes/" + v.id, label: label(v) })),
         ]),
       )

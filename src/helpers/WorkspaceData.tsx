@@ -60,6 +60,12 @@ async function loadRoute(path: string, query: string) {
       (async () => {
         const target = new URLSearchParams(query).get("job");
         const items = await api<Target[]>("resume-targets");
+        items.unshift({
+          id: "general",
+          title: "General CV",
+          company: "No job required",
+          skills: [],
+        });
         if (target)
           items.sort(
             (a, b) => Number(b.id === target) - Number(a.id === target),

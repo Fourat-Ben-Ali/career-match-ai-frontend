@@ -477,3 +477,23 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.cvLanguage {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.cvLanguage select {
+  max-width: 19rem;
+  border: 1px solid var(--cm-color-border-strong);
+  border-radius: 0.65rem;
+  background: white;
+  padding: 0.75rem;
+  font: inherit;
+  color: inherit;
+}
+.cvLanguage small {
+  font-weight: 400;
+  color: var(--cm-color-text-muted);
+}

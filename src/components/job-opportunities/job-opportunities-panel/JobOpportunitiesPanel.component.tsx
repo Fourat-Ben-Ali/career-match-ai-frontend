@@ -1,3 +1,4 @@
+import { MarketSelect } from "components/shared/MarketSelect";
 import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -125,6 +126,15 @@ export const JobOpportunitiesPanel = (): ReactElement => {
     previous?.preferred ??
       new URLSearchParams(window.location.search).get("preferred") === "true",
   );
+  const [market, setMarket] = useState<string>(() => {
+    const area = new URLSearchParams(window.location.search).get("market");
+    return (
+      previous?.market ??
+      (area && ["all", "tn", "tn-remote", "regional"].includes(area)
+        ? area
+        : (route.preferences?.market ?? "all"))
+    );
+  });
   const [live, setLive] = useState<boolean>(previous?.live ?? false);
   const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(
     previous?.saved ?? false,
@@ -197,10 +207,12 @@ export const JobOpportunitiesPanel = (): ReactElement => {
   const [result, setResult] = useState<{
     items: JobOpportunity[];
     locations: string[];
+    marketTotal?: number;
     total: number;
   }>({ items: [], locations: [], total: 0 });
   const [retry, refresh] = useState(0);
   const key = JSON.stringify([
+    market,
     filters,
     preferred,
     live,
@@ -217,6 +229,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
       {
         ...window.history.state,
         careerSearch: {
+          market,
           preferred,
           filters,
           page: currentPage,
@@ -228,6 +241,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
     );
     const timer = setTimeout(() => {
       const query = new URLSearchParams({
+        market,
         ...filters,
         page: String(currentPage),
         limit: String(pageSize),
@@ -262,6 +276,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
     };
   }, [
     key,
+    market,
     preferred,
     live,
     filters,
@@ -463,6 +478,14 @@ export const JobOpportunitiesPanel = (): ReactElement => {
           />
         </form>
         <div className={styles.filterActions}>
+          <MarketSelect
+            value={market}
+            onChange={value => {
+              setMarket(value);
+              setValue("location", "all");
+              setCurrentPage(1);
+            }}
+          />
           {preferences.jobTitles.length > 0 && (
             <label>
               <input
@@ -479,8 +502,8 @@ export const JobOpportunitiesPanel = (): ReactElement => {
           <label>
             <input
               type="checkbox"
-              checked={live || preferred}
-              disabled={preferred}
+              checked={market !== "all" || live || preferred}
+              disabled={preferred || market !== "all"}
               onChange={e => {
                 setLive(e.target.checked);
                 setCurrentPage(1);
@@ -564,7 +587,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                               ? "Related title"
                               : opportunity.titleFit === 2
                                 ? "Title match"
-                                : "Greenhouse"
+                                : (opportunity.source ?? "Greenhouse")
                             : "Sample role"}
                         </span>
                         <h3>{opportunity.title}</h3>
@@ -708,7 +731,11 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             message={
               showBookmarkedOnly
                 ? "Try clearing filters or show all jobs."
-                : "Try a different search or remove one of the selected filters."
+                : market !== "all" && !result.marketTotal
+                  ? "No listings available for this area. Check Discovery for refresh status."
+                  : preferred
+                    ? "No saved titles match these filters. Uncheck My saved titles to browse this area."
+                    : "Try removing a filter. Jobs with unknown contract or experience are excluded by strict filters."
             }
             status="empty"
             title={

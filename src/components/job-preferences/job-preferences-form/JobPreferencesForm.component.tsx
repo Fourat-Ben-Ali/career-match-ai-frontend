@@ -1,3 +1,5 @@
+import { useOutletContext } from "react-router-dom";
+import { MarketSelect } from "components/shared/MarketSelect";
 import { useEffect, useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import type { SelectItemOptionsType } from "primereact/selectitem";
@@ -71,6 +73,9 @@ const toFormValues = (
 });
 
 export const JobPreferencesForm = (): ReactElement => {
+  const { preferences: saved } = useOutletContext<{
+    preferences: JobPreferences;
+  }>();
   const [loadResult, setLoadResult] = useState<JobPreferencesLoadResult | null>(
     null,
   );
@@ -100,14 +105,16 @@ export const JobPreferencesForm = (): ReactElement => {
 
   useEffect(() => {
     const loadingFrame = window.requestAnimationFrame(() => {
-      const result = loadJobPreferences();
+      const result = saved
+        ? { preferences: saved, errorMessage: null }
+        : loadJobPreferences();
       setLoadResult(result);
       setStorageError(result.errorMessage);
       reset(toFormValues(result.preferences));
     });
 
     return () => window.cancelAnimationFrame(loadingFrame);
-  }, [reset]);
+  }, [reset, saved]);
 
   const handleValidSubmit: SubmitHandler<
     JobPreferencesFormValues
@@ -137,8 +144,7 @@ export const JobPreferencesForm = (): ReactElement => {
         <h1>Job preferences</h1>
         <p className={styles.description}>
           Choose the roles and conditions you want to explore. These settings
-          help shape future discovery features; they do not fetch or recommend
-          jobs yet.
+          rank jobs in Discovery and Opportunities.
         </p>
       </header>
 
@@ -230,6 +236,16 @@ export const JobPreferencesForm = (): ReactElement => {
 
           <div className={styles.repeatableGroup}>
             <h3>Preferred locations</h3>
+            <MarketSelect
+              value={preferences.market ?? "all"}
+              onChange={value =>
+                setValue("market", value, { shouldDirty: true })
+              }
+            />
+            <p className={styles.fieldHint}>
+              The search area limits results. City preferences below influence
+              ranking.
+            </p>
             <p className={styles.fieldHint}>
               Leave this list empty if you are open to any location. Remote
               preferences can be selected below.
@@ -373,16 +389,13 @@ export const JobPreferencesForm = (): ReactElement => {
         <section aria-labelledby="discovery-heading" className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 id="discovery-heading">Discovery settings</h2>
-            <p>
-              Save how you would like future job discovery to behave. This does
-              not send alerts or contact you.
-            </p>
+            <p>Choose how CareerMatch finds roles for you.</p>
           </div>
           <FormCheckBox<JobPreferencesFormValues>
             checked={preferences.discovery?.enabled}
             className={styles.checkboxField}
             errors={errors}
-            label="Enable job discovery when it becomes available"
+            label="Enable job discovery"
             name="discovery.enabled"
             setValue={setValue}
           />
@@ -404,8 +417,8 @@ export const JobPreferencesForm = (): ReactElement => {
             setValue={setValue}
           />
           <p className={styles.fieldHint}>
-            Frequency is stored as a preference only. No emails, push
-            notifications, or background searches are sent.
+            Choose Never to disable scheduled searches. Set the active source,
+            time zone and refresh schedule in Discovery.
           </p>
         </section>
 
