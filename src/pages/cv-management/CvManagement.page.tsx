@@ -8,7 +8,7 @@ export const CvManagementPage = (): ReactElement => (
       <p className={styles.eyebrow}>Career documents</p>
       <h1>CV management</h1>
       <p className={styles.description}>
-        Upload and review your PDFs. Sample details are editable.
+        Upload a PDF, review extracted details and import selected fields into your profile.
       </p>
     </header>
     <CvManagement />

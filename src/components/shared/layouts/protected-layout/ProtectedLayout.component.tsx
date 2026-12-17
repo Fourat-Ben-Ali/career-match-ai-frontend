@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { WorkspaceData } from "helpers/WorkspaceData";
 import { api } from "helpers/api";
 import type { ReactElement } from "react";
@@ -28,6 +29,39 @@ const navigationItems = [
 ];
 
 export const ProtectedLayout = (): ReactElement => {
+  const [fr, setFr] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const apply = (lang: string) => {
+      setFr(lang === "fr");
+      document.documentElement.lang = lang === "fr" ? "fr" : "en";
+    };
+    const sync = () => apply(document.documentElement.lang);
+    window.addEventListener("account-language", sync);
+    api<{ settings: { language: string } }>("account")
+      .then(a => {
+        if (active) apply(a.settings.language);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+      window.removeEventListener("account-language", sync);
+      document.documentElement.lang = "en";
+    };
+  }, []);
+  const labels = [
+    "Notifications",
+    "Paramètres",
+    "Accueil",
+    "Profil",
+    "CV",
+    "Modèles",
+    "Créer un CV",
+    "Préférences",
+    "Recherche",
+    "Offres",
+    "Candidatures",
+  ];
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const isAuthenticated = useAppSelector(state => state.auth.isAuthenticated);
@@ -60,7 +94,7 @@ export const ProtectedLayout = (): ReactElement => {
   return (
     <div className={styles.layout}>
       <a className={styles.skipLink} href="#main-content">
-        Skip to content
+        {fr ? "Aller au contenu" : "Skip to content"}
       </a>
       <header className={styles.header}>
         <div className={styles.headerContent}>
@@ -79,12 +113,19 @@ export const ProtectedLayout = (): ReactElement => {
           <div className={styles.headerActions}>
             <ResponsiveNavigation
               ariaLabel="Workspace navigation"
-              items={navigationItems}
+              items={
+                fr
+                  ? navigationItems.map((item, i) => ({
+                      ...item,
+                      label: labels[i],
+                    }))
+                  : navigationItems
+              }
             />
             <SharedButton
               appearance="secondary"
               className={styles.signOutButton}
-              label="Sign out"
+              label={fr ? "Déconnexion" : "Sign out"}
               onClick={handleSignOut}
             />
           </div>

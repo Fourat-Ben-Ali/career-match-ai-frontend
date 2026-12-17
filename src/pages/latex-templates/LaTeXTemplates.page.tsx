@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { LaTeXTemplateManager } from "components";
+import { LaTeXTemplateManager } from "components/latex-templates/latex-template-manager/LaTeXTemplateManager.component";
 import styles from "./LaTeXTemplates.page.module.css";
 
 export const LaTeXTemplatesPage = (): ReactElement => (

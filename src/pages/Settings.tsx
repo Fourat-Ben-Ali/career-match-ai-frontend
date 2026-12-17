@@ -1,3 +1,4 @@
+import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { useState, useEffect, type FormEvent } from "react";
 import { api } from "helpers/api";
 import { clearSession } from "app-state/authentication/authentication.storage";
@@ -44,8 +45,14 @@ export function Account() {
           privateProfile: !!data.privateProfile,
         });
         if (updated.email === user?.email) {
+          document.documentElement.lang = updated.settings.language;
+          window.dispatchEvent(new Event("account-language"));
           setUser(updated);
-          setMessage("Profile saved");
+          setMessage(
+            updated.settings.language === "fr"
+              ? "Profil enregistré"
+              : "Profile saved",
+          );
           return;
         }
       } else if (form.name === "password")
@@ -59,22 +66,34 @@ export function Account() {
   }
   return (
     <div className={styles.page}>
-      <h1>Account settings</h1>
-      <p role="status">{message || (!user ? "Loading..." : "")}</p>
+      <h1>
+        {user?.settings.language === "fr"
+          ? "Paramètres du compte"
+          : "Account settings"}
+      </h1>
+      {!user && !message ? (
+        <LoadingState label="Loading your account" />
+      ) : (
+        <p role="status">{message}</p>
+      )}
       {user && (
         <>
           <form name="profile" onSubmit={submit}>
-            <h2>Personal details</h2>
+            <h2>
+              {user.settings.language === "fr"
+                ? "Informations personnelles"
+                : "Personal details"}
+            </h2>
             <label>
-              First name
+              {user.settings.language === "fr" ? "Prénom" : "First name"}
               <input name="firstName" required defaultValue={user.firstName} />
             </label>
             <label>
-              Last name
+              {user.settings.language === "fr" ? "Nom" : "Last name"}
               <input name="lastName" required defaultValue={user.lastName} />
             </label>
             <label>
-              Email
+              {user.settings.language === "fr" ? "Adresse e-mail" : "Email"}
               <input
                 type="email"
                 name="email"
@@ -83,7 +102,9 @@ export function Account() {
               />
             </label>
             <label>
-              Confirm password to change email
+              {user.settings.language === "fr"
+                ? "Confirmez votre mot de passe pour changer votre adresse e-mail"
+                : "Confirm password to change email"}
               <input
                 type="password"
                 name="currentPassword"
@@ -91,7 +112,9 @@ export function Account() {
               />
             </label>
             <label>
-              Preferred language
+              {user.settings.language === "fr"
+                ? "Langue de navigation"
+                : "Navigation language"}
               <select name="language" defaultValue={user.settings.language}>
                 <option value="en">English</option>
                 <option value="fr">French</option>
@@ -103,18 +126,30 @@ export function Account() {
                 name="privateProfile"
                 defaultChecked={user.settings.privacy.privateProfile ?? true}
               />{" "}
-              Prefer a private profile
+              {user.settings.language === "fr"
+                ? "Préférer un profil privé. Seul votre compte peut consulter vos documents et votre profil, quel que soit ce réglage."
+                : "Prefer a private profile. Only your account can access your documents and profile in either setting."}
             </label>
-            <button>Save details</button>
+            <button>
+              {user.settings.language === "fr" ? "Enregistrer" : "Save details"}
+            </button>
           </form>
           <form name="password" onSubmit={submit}>
-            <h2>Change password</h2>
+            <h2>
+              {user.settings.language === "fr"
+                ? "Modifier le mot de passe"
+                : "Change password"}
+            </h2>
             <label>
-              Current password
+              {user.settings.language === "fr"
+                ? "Mot de passe actuel"
+                : "Current password"}
               <input type="password" name="currentPassword" required />
             </label>
             <label>
-              New password
+              {user.settings.language === "fr"
+                ? "Nouveau mot de passe"
+                : "New password"}
               <input
                 type="password"
                 name="newPassword"
@@ -125,13 +160,23 @@ export function Account() {
             <button>Change password and sign out</button>
           </form>
           <form name="delete" onSubmit={submit}>
-            <h2>Delete account</h2>
+            <h2>
+              {user.settings.language === "fr"
+                ? "Supprimer le compte"
+                : "Delete account"}
+            </h2>
             <p>This permanently removes all your saved records.</p>
             <label>
-              Confirm password
+              {user.settings.language === "fr"
+                ? "Confirmez le mot de passe"
+                : "Confirm password"}
               <input type="password" name="password" required />
             </label>
-            <button>Delete account</button>
+            <button>
+              {user.settings.language === "fr"
+                ? "Supprimer le compte"
+                : "Delete account"}
+            </button>
           </form>
         </>
       )}
@@ -174,7 +219,11 @@ export function Notifications() {
   return (
     <div className={styles.page}>
       <h1>Notifications</h1>
-      <p role="status">{message || (!inbox ? "Loading..." : "")}</p>
+      {!inbox && !message ? (
+        <LoadingState label="Loading notifications" />
+      ) : (
+        <p role="status">{message}</p>
+      )}
       {inbox && (
         <section>
           <h2>{inbox.unreadCount} unread</h2>

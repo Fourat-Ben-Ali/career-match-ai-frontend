@@ -1,3 +1,4 @@
+import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { api } from "helpers/api";
 import { signInSucceeded } from "./redux/authentication/authentication.slice";
 import {
@@ -16,9 +17,13 @@ import "primereact/resources/primereact.min.css";
 import "primeicons/primeicons.css";
 import "./index.css";
 
+const root = createRoot(document.getElementById("root")!);
 async function start() {
   try {
     if (!token() && localStorage.getItem("careermatch.access") === "remember") {
+      root.render(
+        <LoadingState label="Restoring your session" size="screen" />,
+      );
       const session = await api<{ accessToken: string }>(
         "auth/session",
         "POST",
@@ -33,7 +38,7 @@ async function start() {
       /* Browser storage disabled */
     }
   }
-  createRoot(document.getElementById("root")!).render(
+  root.render(
     <StrictMode>
       <Provider store={store}>
         <PrimeReactProvider>

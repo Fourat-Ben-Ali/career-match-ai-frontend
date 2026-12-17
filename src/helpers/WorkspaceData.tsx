@@ -1,9 +1,81 @@
+import { LoadingState } from "components/shared/loading-state/LoadingState";
+import type { JobPreferences } from "types/job-preferences/JobPreferences.type";
 import { useEffect, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { api, cache, records } from "./api";
-import { sampleJobOpportunities } from "./job-opportunities/jobOpportunityData";
-export function WorkspaceData() {
-  const [status, setStatus] = useState("Loading your workspace...");
+type Target = Pick<JobOpportunity, "id" | "title" | "company" | "skills">;
+type RouteData = {
+  preferences?: JobPreferences;
+  bookmarks?: string[];
+  job?: JobOpportunity;
+  targets?: Target[];
+};
+import type { JobOpportunity } from "types/job-opportunities/JobOpportunity.type";
+
+async function loadRoute(path: string, query: string) {
+  const route = path.split("/")[2] || "";
+  const id = path.split("/")[3];
+  const context: RouteData = {};
+  const tasks: Promise<() => void>[] = [];
+  function request<T>(endpoint: string, commit: (data: T) => void) {
+    tasks.push(api<T>(endpoint).then(data => () => commit(data)));
+  }
+  request("auth/me", () => {});
+  if (["profile", "apply", "resume-builder"].includes(route))
+    request("profile", (p: { fullName: string }) => {
+      if (p.fullName) cache("candidate-profile", p);
+    });
+  if (["preferences", "discovery", "opportunities"].includes(route))
+    request("preferences", (p: JobPreferences) => {
+      context.preferences = p;
+      cache("job-preferences", p);
+    });
+  if (route === "opportunities" && !id)
+    request("bookmarks", (m: { ids: string[] }) => {
+      context.bookmarks = m.ids;
+      cache("job-opportunity-bookmarks", m.ids);
+    });
+  if (route === "applications" || route === "apply")
+    request("applications", a => cache("application-tracker", a));
+  if (route === "applications" || route === "apply")
+    request("applications/simulated", a => cache("simulated-applications", a));
+  if (["resume-builder", "templates"].includes(route))
+    request(
+      "templates",
+      (lib: { templates: unknown[]; defaultTemplateId: string }) =>
+        cache("latex-template-library", {
+          customTemplates: lib.templates,
+          defaultTemplateId: lib.defaultTemplateId,
+        }),
+    );
+  if (id && ["opportunities", "apply"].includes(route))
+    request(
+      "opportunities/" + encodeURIComponent(id),
+      (item: JobOpportunity) => {
+        context.job = item;
+      },
+    );
+  if (route === "resume-builder") {
+    tasks.push(
+      (async () => {
+        const target = new URLSearchParams(query).get("job");
+        const items = await api<Target[]>("resume-targets");
+        if (target)
+          items.sort(
+            (a, b) => Number(b.id === target) - Number(a.id === target),
+          );
+        return () => {
+          context.targets = items;
+        };
+      })(),
+    );
+  }
+  return { commits: await Promise.all(tasks), context };
+}
+function Loader({ path, query }: { path: string; query: string }) {
+  const [data, setData] = useState<RouteData>({});
+  const [status, setStatus] = useState<string | null>(null);
+  const [attempt, retry] = useState(0);
   useEffect(() => {
     let active = true;
     const sync = (event: StorageEvent) => {
@@ -11,33 +83,12 @@ export function WorkspaceData() {
         location.reload();
     };
     window.addEventListener("storage", sync);
-    Promise.all([
-      api("auth/me"),
-      api<{ fullName: string }>("profile"),
-      api<{ jobTitles: string[] }>("preferences"),
-      api<{ ids: string[] }>("bookmarks"),
-      api("applications"),
-      api("applications/simulated"),
-      api<{ templates: unknown[]; defaultTemplateId: string }>("templates"),
-      api<{ items: typeof sampleJobOpportunities }>("opportunities?limit=50"),
-    ])
-      .then(([, profile, prefs, marks, apps, sims, library, jobs]) => {
+    loadRoute(path, query)
+      .then(({ commits, context }) => {
         if (!active) return;
         records.clear();
-        if (profile.fullName) cache("candidate-profile", profile);
-        if (prefs.jobTitles.length) cache("job-preferences", prefs);
-        cache("job-opportunity-bookmarks", marks.ids);
-        cache("application-tracker", apps);
-        cache("simulated-applications", sims);
-        cache("latex-template-library", {
-          customTemplates: library.templates,
-          defaultTemplateId: library.defaultTemplateId,
-        });
-        sampleJobOpportunities.splice(
-          0,
-          sampleJobOpportunities.length,
-          ...jobs.items,
-        );
+        for (const commit of commits) commit();
+        setData(context);
         setStatus("");
       })
       .catch(error => {
@@ -48,15 +99,34 @@ export function WorkspaceData() {
       window.removeEventListener("storage", sync);
       records.clear();
     };
-  }, []);
+  }, [path, query, attempt]);
+  if (status === null)
+    return (
+      <LoadingState
+        label={
+          document.documentElement.lang === "fr"
+            ? "Chargement de votre espace"
+            : "Loading your workspace"
+        }
+      />
+    );
   return status ? (
-    <div role="status">
+    <div role="alert">
       {status}{" "}
-      {status !== "Loading your workspace..." && (
-        <button onClick={() => location.reload()}>Retry</button>
-      )}
+      <button
+        onClick={() => {
+          setStatus(null);
+          retry(n => n + 1);
+        }}
+      >
+        Retry
+      </button>
     </div>
   ) : (
-    <Outlet />
+    <Outlet context={data} />
   );
+}
+export function WorkspaceData() {
+  const { pathname, search } = useLocation();
+  return <Loader key={pathname + search} path={pathname} query={search} />;
 }

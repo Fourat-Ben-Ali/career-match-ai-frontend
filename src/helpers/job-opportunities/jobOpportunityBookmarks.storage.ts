@@ -1,5 +1,4 @@
 import { api, cache, records } from "helpers/api";
-import { sampleJobOpportunities } from "./jobOpportunityData";
 
 const storageKey = "job-opportunity-bookmarks";
 
@@ -28,9 +27,7 @@ export const loadJobOpportunityBookmarks =
         };
       }
 
-      const bookmarkedIds = [...new Set(parsedBookmarks)].filter(bookmark =>
-        sampleJobOpportunities.some(job => job.id === bookmark),
-      );
+      const bookmarkedIds = [...new Set(parsedBookmarks)];
       return { bookmarkedIds, errorMessage: null };
     } catch (error) {
       if (error instanceof DOMException) {

@@ -14,7 +14,11 @@ export const sampleJobOpportunities: JobOpportunity[] = [
       "Experience building production interfaces with React and TypeScript.",
       "A practical understanding of accessible, responsive UI patterns.",
     ],
-    relatedTitles: ["Frontend Developer", "Frontend Engineer", "React Developer"],
+    relatedTitles: [
+      "Frontend Developer",
+      "Frontend Engineer",
+      "React Developer",
+    ],
     responsibilities: [
       "Build and maintain responsive product features.",
       "Partner with design and engineering on quality and accessibility.",
@@ -164,7 +168,11 @@ export const sampleJobOpportunities: JobOpportunity[] = [
       "Experience shipping TypeScript applications across the stack.",
       "Comfort collaborating on APIs and production-quality software.",
     ],
-    relatedTitles: ["Software Engineer", "Full Stack Engineer", "Frontend Engineer"],
+    relatedTitles: [
+      "Software Engineer",
+      "Full Stack Engineer",
+      "Frontend Engineer",
+    ],
     responsibilities: [
       "Build and maintain customer-facing product capabilities.",
       "Coordinate implementation details with design and platform teams.",

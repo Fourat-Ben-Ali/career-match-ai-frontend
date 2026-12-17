@@ -11,14 +11,7 @@ export const EMPTY_CV_FORM_VALUES: CvManagementFormFields = {
   skills: "",
 };
 
-export const MOCK_CV_EXTRACTION: CvManagementFormFields = {
-  email: "alex.morgan@example.com",
-  fullName: "Alex Morgan",
-  headline: "Product designer",
-  location: "Toronto, Canada",
-  phone: "+1 555 010 2048",
-  skills: "UX research, prototyping, accessibility",
-};
+
 
 export const validatePdfFile = async (file: File): Promise<string | null> => {
   if (file.size > MAX_CV_SIZE_BYTES) {

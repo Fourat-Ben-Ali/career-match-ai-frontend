@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { ApplicationAssistant } from "components";
+import { ApplicationAssistant } from "components/application-assistant/application-assistant/ApplicationAssistant.component";
 import styles from "./ApplicationAssistant.page.module.css";
 
 export const ApplicationAssistantPage = (): ReactElement => (
@@ -9,7 +9,7 @@ export const ApplicationAssistantPage = (): ReactElement => (
       <h1>Prepare your next step</h1>
       <p className={styles.description}>
         Review the opportunity and your preparation before choosing whether to
-        continue. This demo never submits an application for you.
+        continue. You choose when to submit on the employer’s website.
       </p>
     </header>
     <ApplicationAssistant />

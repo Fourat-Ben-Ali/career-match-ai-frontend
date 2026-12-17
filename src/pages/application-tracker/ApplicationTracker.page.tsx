@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { ApplicationTracker } from "components";
+import { ApplicationTracker } from "components/application-tracker/application-tracker/ApplicationTracker.component";
 import styles from "./ApplicationTracker.page.module.css";
 
 export const ApplicationTrackerPage = (): ReactElement => (

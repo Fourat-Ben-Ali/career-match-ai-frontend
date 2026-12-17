@@ -1,3 +1,5 @@
+import { History } from "pages/Flow";
+import { api } from "helpers/api";
 import { SummaryAssistant } from "./SummaryAssistant";
 import { useState, type ReactElement } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -22,7 +24,8 @@ import {
   resumeBuilderSchema,
 } from "helpers";
 import { builtInLaTeXTemplates } from "helpers/latex-templates/latexTemplateData";
-import { sampleJobOpportunities } from "helpers/job-opportunities/jobOpportunityData";
+import { useOutletContext } from "react-router-dom";
+import type { JobOpportunity } from "types/job-opportunities/JobOpportunity.type";
 import type { CandidateProfileFormFields } from "types/form/candidate-profile/CandidateProfileFormFields.type";
 import type { ResumeBuilderFormFields } from "types/form/resume-builder/ResumeBuilderFormFields.type";
 import type { LaTeXTemplate } from "types/latex-templates/LaTeXTemplate.type";
@@ -105,14 +108,18 @@ const EMPTY_FORM_VALUES: ResumeBuilderFormFields = {
   projects: "",
   skills: "",
   summary: "",
-  targetOpportunityId: sampleJobOpportunities[0].id,
+  targetOpportunityId: "",
   templateId: builtInLaTeXTemplates[0].id,
 };
 
 export const ResumeBuilder = (): ReactElement => {
+  const { targets } = useOutletContext<{
+    targets: Pick<JobOpportunity, "id" | "title" | "company" | "skills">[];
+  }>();
   const [source] = useState(loadResumeBuilderSource);
   const [generatedContext, setGeneratedContext] =
     useState<GeneratedContext | null>(null);
+  const [refresh, bump] = useState(0);
   const [isApproved, setIsApproved] = useState(false);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -120,11 +127,13 @@ export const ResumeBuilder = (): ReactElement => {
     control,
     formState: { errors },
     handleSubmit,
+    getValues,
     reset,
     setValue,
   } = useForm<ResumeBuilderFormFields>({
     defaultValues: {
       ...EMPTY_FORM_VALUES,
+      targetOpportunityId: targets[0]?.id ?? "",
       templateId: source.defaultTemplateId,
     },
     mode: "onChange",
@@ -153,14 +162,14 @@ export const ResumeBuilder = (): ReactElement => {
     templateId: useWatch({ control, name: "templateId" }),
   };
   const profileBlocker = getProfileBlocker(source.profile, source.profileError);
-  const selectedOpportunity = sampleJobOpportunities.find(
+  const selectedOpportunity = targets.find(
     opportunity => opportunity.id === draft.targetOpportunityId,
   );
   const selectedTemplate = source.templates.find(
     template => template.id === draft.templateId,
   );
   const generatedOpportunity = generatedContext
-    ? sampleJobOpportunities.find(
+    ? targets.find(
         opportunity => opportunity.id === generatedContext.targetOpportunityId,
       )
     : undefined;
@@ -214,7 +223,19 @@ export const ResumeBuilder = (): ReactElement => {
     );
   };
 
-  const handleApprove: SubmitHandler<ResumeBuilderFormFields> = values => {
+  const saveDraft = async () => {
+    try {
+      await api("resumes", "POST", { draft: getValues(), approve: false });
+      bump(n => n + 1);
+      setActionError(null);
+      setActionMessage("Private draft saved.");
+    } catch (e) {
+      setActionError(String(e));
+    }
+  };
+  const handleApprove: SubmitHandler<
+    ResumeBuilderFormFields
+  > = async values => {
     if (!generatedContext || !isDraftCurrent) {
       setActionError(
         "Your target role or template changed. Generate a fresh draft before approving it.",
@@ -229,10 +250,17 @@ export const ResumeBuilder = (): ReactElement => {
       return;
     }
 
-    setIsApproved(true);
+    try {
+      await api("resumes", "POST", { draft: values, approve: true });
+      bump(n => n + 1);
+    } catch (e) {
+      setActionError(String(e));
+      return;
+    }
+    setIsApproved(JSON.stringify(values) === JSON.stringify(getValues()));
     setActionError(null);
     setActionMessage(
-      "This version is approved for the current page session only. It has not been saved or sent.",
+      "Approved copy saved. Choose it under Saved versions to preview the PDF.",
     );
   };
 
@@ -331,8 +359,8 @@ export const ResumeBuilder = (): ReactElement => {
                 <p className={styles.eyebrow}>Step 1</p>
                 <h2 id="resume-setup-heading">Choose a target and style</h2>
                 <p>
-                  Pick one of the sample roles and a saved LaTeX starter. The
-                  HTML preview is not compiled from the source file.
+                  Pick one of the roles and a saved LaTeX starter. The HTML
+                  preview is not compiled from the source file.
                 </p>
               </div>
               <span aria-hidden="true" className={styles.stepIcon}>
@@ -346,7 +374,7 @@ export const ResumeBuilder = (): ReactElement => {
                 name="targetOpportunityId"
                 optionLabel="label"
                 optionValue="value"
-                options={sampleJobOpportunities.map(opportunity => ({
+                options={targets.map(opportunity => ({
                   label: `${opportunity.title} · ${opportunity.company}`,
                   value: opportunity.id,
                 }))}
@@ -374,7 +402,7 @@ export const ResumeBuilder = (): ReactElement => {
                   <span>{selectedOpportunity.company}</span>
                 </div>
                 <p>
-                  Skills requested in this sample listing:{" "}
+                  Skills requested in this listing:{" "}
                   {selectedOpportunity.skills.join(", ")}. Matching skills
                   already in your profile will be shown first.
                 </p>
@@ -383,7 +411,7 @@ export const ResumeBuilder = (): ReactElement => {
             {selectedTemplate && (
               <p className={styles.templateDisclosure}>
                 {selectedTemplate.origin === "uploaded"
-                  ? "Your uploaded .tex source is selected, but this demo preview and sample do not merge or compile custom source."
+                  ? "After approval, PDF export uses your uploaded template with the % CAREERMATCH_BODY placeholder."
                   : "The in-app preview approximates this starter's layout. Its LaTeX is not compiled."}
               </p>
             )}
@@ -400,6 +428,29 @@ export const ResumeBuilder = (): ReactElement => {
             </div>
           </section>
 
+          <History
+            refresh={refresh}
+            draft={draft}
+            restore={v => {
+              if (
+                !source.templates.some(t => t.id === v.templateId) ||
+                !targets.some(j => j.id === v.targetOpportunityId)
+              ) {
+                setActionError("This role or template is no longer available.");
+                return;
+              }
+              reset(v);
+              setGeneratedContext({
+                targetOpportunityId: v.targetOpportunityId,
+                templateId: v.templateId,
+              });
+              setIsApproved(false);
+              setActionMessage(
+                "Restored for review. Approve to create a new version.",
+              );
+              setActionError(null);
+            }}
+          />
           {actionError && (
             <p className={styles.errorMessage} role="alert">
               {actionError}
@@ -601,9 +652,15 @@ export const ResumeBuilder = (): ReactElement => {
                     {isApproved && (
                       <span className={styles.approvedBadge}>
                         <i aria-hidden="true" className="pi pi-check-circle" />
-                        Approved for this session
+                        Approved copy saved
                       </span>
                     )}
+                    <SharedButton
+                      type="button"
+                      label="Save draft"
+                      disabled={!isDraftCurrent}
+                      onClick={saveDraft}
+                    />
                     <SharedButton
                       disabled={!isDraftCurrent}
                       icon="pi pi-check"

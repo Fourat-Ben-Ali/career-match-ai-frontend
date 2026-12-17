@@ -1,0 +1,87 @@
+.review {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.review h3,
+.review p {
+  margin: 0;
+}
+.review fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  margin: 0;
+}
+.review article,
+.review details {
+  border: 1px solid var(--cm-color-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  display: grid;
+  gap: 0.55rem;
+  background: var(--cm-color-surface);
+  overflow-wrap: anywhere;
+}
+.review details {
+  display: block;
+}
+.review summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.review pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 18rem;
+  background: var(--cm-color-brand-soft);
+  padding: 0.8rem;
+  font: inherit;
+  line-height: 1.5;
+}
+.review small {
+  color: var(--cm-color-text-muted);
+  white-space: pre-wrap;
+}
+.review label {
+  display: block;
+  font-weight: 550;
+}
+.review input:not([type="checkbox"]),
+.review select,
+.review button {
+  padding: 0.7rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--cm-color-border);
+  background: var(--cm-color-surface);
+  font: inherit;
+  color: var(--cm-color-text);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.review input:not([type="checkbox"]) {
+  width: 100%;
+}
+.review button,
+.review select {
+  margin: 0.4rem 0.5rem 0.4rem 0;
+  cursor: pointer;
+}
+.review button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.review button.primary {
+  background: #164d9d;
+  color: white;
+}
+.review [role="status"] {
+  color: var(--cm-color-brand-strong);
+  overflow-wrap: anywhere;
+}
+.review input[type="checkbox"] {
+  accent-color: #164d9d;
+  width: 1rem;
+  height: 1rem;
+}

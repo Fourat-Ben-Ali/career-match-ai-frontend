@@ -1,3 +1,4 @@
+import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { useEffect, useState } from "react";
 import { api } from "helpers/api";
 import type { ReactElement } from "react";
@@ -43,7 +44,7 @@ const quickActions = [
     path: "/app/resume-builder",
   },
   {
-    description: "Browse sample roles and compare your preferences.",
+    description: "Browse roles and compare your preferences.",
     icon: "pi-search",
     label: "Browse opportunities",
     path: "/app/opportunities",
@@ -64,7 +65,12 @@ export const DashboardPage = (): ReactElement => {
       .then(setData)
       .catch(e => setError(String(e)));
   }, []);
-  if (!data) return <p role="status">{error || "Loading dashboard..."}</p>;
+  if (!data)
+    return error ? (
+      <p role="alert">{error}</p>
+    ) : (
+      <LoadingState label="Loading your dashboard" />
+    );
   return (
     <div className={styles.page}>
       <header className={styles.pageHeader}>

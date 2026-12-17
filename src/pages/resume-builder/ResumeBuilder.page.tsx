@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { ResumeBuilder } from "components";
+import { ResumeBuilder } from "components/resume-builder/resume-builder/ResumeBuilder.component";
 import styles from "./ResumeBuilder.page.module.css";
 
 export const ResumeBuilderPage = (): ReactElement => (
@@ -9,7 +9,7 @@ export const ResumeBuilderPage = (): ReactElement => (
       <h1>AI resume builder</h1>
       <p className={styles.description}>
         Create a role-focused draft from your saved profile, review every
-        change, and approve a downloadable LaTeX sample.
+        change, and approve a PDF for download.
       </p>
     </header>
     <ResumeBuilder />

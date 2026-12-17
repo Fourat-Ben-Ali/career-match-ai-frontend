@@ -1,0 +1,86 @@
+.page {
+  max-width: 70rem;
+  margin: auto;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  color: var(--cm-color-text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.page section,
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--cm-color-border);
+  border-radius: 1rem;
+  background: var(--cm-color-surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page h1,
+.page h2,
+.page p,
+.card h3,
+.card p {
+  margin: 0;
+}
+.page label,
+.card label {
+  display: block;
+  font-weight: 550;
+}
+.page article,
+.card article {
+  border-top: 1px solid var(--cm-color-border);
+  padding-top: 0.8rem;
+}
+.page :is(input:not([type="checkbox"]), select, textarea),
+.card :is(select, textarea, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  margin-top: 0.3rem;
+  border: 1px solid #94a9bf;
+  border-radius: 0.5rem;
+  font: inherit;
+  box-sizing: border-box;
+}
+.page button,
+.card button {
+  background: var(--cm-color-brand-strong, #174da1);
+  border: 0;
+  color: white;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  justify-self: start;
+  margin: 0.2rem;
+}
+.page button:disabled,
+.card button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.card pre,
+.page pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 20rem;
+  font: inherit;
+  font-size: 0.9rem;
+  background: var(--cm-color-brand-soft);
+  padding: 1rem;
+}
+.card iframe {
+  width: 100%;
+  min-height: 28rem;
+  border: none;
+}
+.card small,
+.page small {
+  color: var(--cm-color-text-muted);
+}

@@ -1,3 +1,4 @@
+import { Handoff } from "pages/Flow";
 import { useState, type ReactElement } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FeedbackState, SharedButton } from "components/shared";
@@ -7,7 +8,8 @@ import {
   loadCandidateProfile,
   recordSimulatedApplication,
 } from "helpers";
-import { sampleJobOpportunities } from "helpers/job-opportunities/jobOpportunityData";
+import { useOutletContext } from "react-router-dom";
+import type { JobOpportunity as RouteJob } from "types/job-opportunities/JobOpportunity.type";
 import type { CandidateProfileFormFields } from "types/form/candidate-profile/CandidateProfileFormFields.type";
 import type { SimulatedApplicationRecord } from "types";
 import styles from "./ApplicationAssistant.component.module.css";
@@ -43,9 +45,8 @@ const steps = [
 
 export const ApplicationAssistant = (): ReactElement => {
   const { opportunityId } = useParams<{ opportunityId: string }>();
-  const opportunity = sampleJobOpportunities.find(
-    item => item.id === opportunityId,
-  );
+  const { job } = useOutletContext<{ job?: RouteJob }>();
+  const opportunity = job?.id === opportunityId ? job : undefined;
   const [profileState] = useState(loadProfile);
   const [currentStep, setCurrentStep] = useState<PreparationStep>(1);
   const [hasConfirmed, setHasConfirmed] = useState(false);
@@ -70,6 +71,15 @@ export const ApplicationAssistant = (): ReactElement => {
   }
 
   const profile = profileState.profile;
+  if (opportunity.sourceUrl)
+    return (
+      <Handoff
+        job={opportunity}
+        name={[profile?.fullName, profile?.email, profile?.phone]
+          .filter(Boolean)
+          .join(" · ")}
+      />
+    );
   const profileReady = Boolean(
     !profileState.errorMessage &&
     profile.fullName.trim() &&

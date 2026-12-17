@@ -57,17 +57,15 @@ const toProfileResumeFields = (
   phone: profile.phone,
   projects: profile.projects
     .map(project =>
-      [
-        project.name,
-        project.role,
-        project.description,
-        project.url,
-      ]
+      [project.name, project.role, project.description, project.url]
         .filter(Boolean)
         .join(" · "),
     )
     .join("\n"),
-  skills: profile.skills.map(skill => skill.name.trim()).filter(Boolean).join(", "),
+  skills: profile.skills
+    .map(skill => skill.name.trim())
+    .filter(Boolean)
+    .join(", "),
   summary: profile.summary,
 });
 
@@ -76,17 +74,17 @@ export const hasResumeSourceContent = (
 ): boolean =>
   Boolean(
     profile.summary.trim() ||
-      profile.skills.length ||
-      profile.experience.length ||
-      profile.education.length ||
-      profile.projects.length ||
-      profile.certifications.length ||
-      profile.languages.length,
+    profile.skills.length ||
+    profile.experience.length ||
+    profile.education.length ||
+    profile.projects.length ||
+    profile.certifications.length ||
+    profile.languages.length,
   );
 
 export const createResumeBuilderDraft = (
   profile: CandidateProfileFormFields,
-  opportunity: JobOpportunity,
+  opportunity: Pick<JobOpportunity, "title" | "skills">,
 ): Omit<ResumeBuilderFormFields, "targetOpportunityId" | "templateId"> => {
   const profileFields = toProfileResumeFields(profile);
   const targetSkills = new Set(
@@ -153,23 +151,21 @@ export const getResumePreviewLines = (value: string): string[] =>
     .filter(Boolean);
 
 const escapeLatexText = (value: string): string =>
-  value
-    .replace(/\s+/g, " ")
-    .replace(/[\\{}$&%#_^~]/g, character => {
-      const replacements: Record<string, string> = {
-        "\\": String.raw`\textbackslash{}`,
-        "{": String.raw`\{`,
-        "}": String.raw`\}`,
-        "$": String.raw`\$`,
-        "&": String.raw`\&`,
-        "%": String.raw`\%`,
-        "#": String.raw`\#`,
-        "_": String.raw`\_`,
-        "^": String.raw`\textasciicircum{}`,
-        "~": String.raw`\textasciitilde{}`,
-      };
-      return replacements[character] ?? character;
-    });
+  value.replace(/\s+/g, " ").replace(/[\\{}$&%#_^~]/g, character => {
+    const replacements: Record<string, string> = {
+      "\\": String.raw`\textbackslash{}`,
+      "{": String.raw`\{`,
+      "}": String.raw`\}`,
+      $: String.raw`\$`,
+      "&": String.raw`\&`,
+      "%": String.raw`\%`,
+      "#": String.raw`\#`,
+      _: String.raw`\_`,
+      "^": String.raw`\textasciicircum{}`,
+      "~": String.raw`\textasciitilde{}`,
+    };
+    return replacements[character] ?? character;
+  });
 
 const createLatexSection = (title: string, content: string): string => {
   const lines = getResumePreviewLines(content);
@@ -200,10 +196,9 @@ export const createResumeTexSource = (
     .join(String.raw` \textbar{} `);
   const sections = [
     draft.summary.trim()
-      ? [
-          String.raw`\section*{Profile}`,
-          escapeLatexText(draft.summary),
-        ].join("\n")
+      ? [String.raw`\section*{Profile}`, escapeLatexText(draft.summary)].join(
+          "\n",
+        )
       : "",
     createLatexSection("Experience", draft.experienceHighlights),
     createLatexSection("Education", draft.educationHighlights),

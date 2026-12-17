@@ -12,16 +12,16 @@ import type {
   WorkMode,
 } from "types/job-preferences/JobPreferences.type";
 
-const normalize = (value: string): string =>
-  value.trim().toLocaleLowerCase();
+const normalize = (value: string): string => value.trim().toLocaleLowerCase();
 
 const titleMatches = (
   opportunity: JobOpportunity,
   preferredTitles: string[],
 ): boolean => {
-  const opportunityTitles = [opportunity.title, ...opportunity.relatedTitles].map(
-    normalize,
-  );
+  const opportunityTitles = [
+    opportunity.title,
+    ...opportunity.relatedTitles,
+  ].map(normalize);
 
   return preferredTitles.some(preferredTitle => {
     const normalizedTitle = normalize(preferredTitle);
@@ -88,11 +88,17 @@ export const getJobOpportunityMatchAnalysis = (
   const criteria: JobOpportunityMatchCriterion[] = [];
 
   if (preferences.jobTitles.length > 0) {
-    const matches = titleMatches(opportunity, preferences.jobTitles);
+    const matches =
+      opportunity.titleFit === undefined
+        ? titleMatches(opportunity, preferences.jobTitles)
+        : opportunity.titleFit > 0;
     criteria.push({
-      explanation: matches
-        ? `At least one saved role title matches this role: ${preferences.jobTitles.join(", ")}.`
-        : `This role does not match your saved role titles: ${preferences.jobTitles.join(", ")}.`,
+      explanation:
+        opportunity.titleFit === 1
+          ? "Related title included by your discovery preferences."
+          : matches
+            ? `At least one saved role title matches this role: ${preferences.jobTitles.join(", ")}.`
+            : `This role does not match your saved role titles: ${preferences.jobTitles.join(", ")}.`,
       id: "roleTitle",
       label: "Role title",
       matches,
@@ -122,11 +128,15 @@ export const getJobOpportunityMatchAnalysis = (
     });
   }
   if (preferences.contractTypes.length > 0) {
-    const matches = preferences.contractTypes.includes(opportunity.contractType);
+    const matches = preferences.contractTypes.includes(
+      opportunity.contractType,
+    );
     criteria.push({
       explanation: `Your saved contract types are ${preferences.contractTypes
         .map(contractType => contractTypeLabels[contractType])
-        .join(", ")}; this listing is ${contractTypeLabels[opportunity.contractType]}.`,
+        .join(
+          ", ",
+        )}; this listing is ${contractTypeLabels[opportunity.contractType]}.`,
       id: "contractType",
       label: "Contract type",
       matches,
@@ -134,8 +144,7 @@ export const getJobOpportunityMatchAnalysis = (
     });
   }
   if (preferences.experienceLevel !== "any") {
-    const matches =
-      preferences.experienceLevel === opportunity.experienceLevel;
+    const matches = preferences.experienceLevel === opportunity.experienceLevel;
     criteria.push({
       explanation: `Your saved experience level is ${experienceLevelLabels[preferences.experienceLevel]}; this listing is ${experienceLevelLabels[opportunity.experienceLevel]}.`,
       id: "experienceLevel",
@@ -146,7 +155,7 @@ export const getJobOpportunityMatchAnalysis = (
   }
 
   const { currency, maxAnnual, minAnnual } = preferences.salaryRange;
-  if (minAnnual !== null || maxAnnual !== null) {
+  if (opportunity.salaryRange && (minAnnual !== null || maxAnnual !== null)) {
     const matches =
       currency === opportunity.salaryRange.currency &&
       (maxAnnual === null || opportunity.salaryRange.minAnnual <= maxAnnual) &&
@@ -168,7 +177,10 @@ export const getJobOpportunityMatchAnalysis = (
     return { criteria, score: null };
   }
 
-  const totalWeight = criteria.reduce((total, criterion) => total + criterion.weight, 0);
+  const totalWeight = criteria.reduce(
+    (total, criterion) => total + criterion.weight,
+    0,
+  );
   const matchedWeight = criteria.reduce(
     (total, criterion) => total + (criterion.matches ? criterion.weight : 0),
     0,
@@ -228,7 +240,8 @@ export const filterAndSortJobOpportunities = (
   return filtered.sort((first, second) => {
     if (filters.sortBy === "match") {
       const firstScore = getJobOpportunityMatchScore(first, preferences) ?? -1;
-      const secondScore = getJobOpportunityMatchScore(second, preferences) ?? -1;
+      const secondScore =
+        getJobOpportunityMatchScore(second, preferences) ?? -1;
       if (firstScore !== secondScore) {
         return secondScore - firstScore;
       }

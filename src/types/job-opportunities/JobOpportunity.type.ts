@@ -6,6 +6,7 @@ import type {
 } from "../job-preferences/JobPreferences.type";
 
 export type JobOpportunity = {
+  titleFit?: number;
   company: string;
   contractType: ContractType;
   description: string;
@@ -16,7 +17,7 @@ export type JobOpportunity = {
   qualifications: string[];
   relatedTitles: string[];
   responsibilities: string[];
-  salaryRange: {
+  salaryRange: null | {
     currency: SalaryCurrency;
     maxAnnual: number;
     minAnnual: number;

@@ -1,9 +1,11 @@
+import { FitReview } from "pages/Flow";
 import { useEffect, useState, type ReactElement } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FeedbackState } from "components/shared/feedback-state/FeedbackState.component";
 import { getJobOpportunityMatchAnalysis } from "helpers";
 import { loadJobPreferences } from "helpers/job-preferences/jobPreferences.storage";
-import { sampleJobOpportunities } from "helpers/job-opportunities/jobOpportunityData";
+import { useOutletContext } from "react-router-dom";
+import type { JobOpportunity as RouteJob } from "types/job-opportunities/JobOpportunity.type";
 import type {
   ContractType,
   ExperienceLevel,
@@ -41,16 +43,19 @@ const formatSalary = (
   maxAnnual: number,
   currency: SalaryCurrency,
 ): string => {
-  const formatter = new Intl.NumberFormat(undefined, {
-    currency,
-    maximumFractionDigits: 0,
-    style: "currency",
-  });
+  const formatter = new Intl.NumberFormat(
+    document.documentElement.lang || undefined,
+    {
+      currency,
+      maximumFractionDigits: 0,
+      style: "currency",
+    },
+  );
   return `${formatter.format(minAnnual)} – ${formatter.format(maxAnnual)} / year`;
 };
 
 const formatPostedDate = (postedAt: string): string =>
-  new Intl.DateTimeFormat(undefined, {
+  new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -66,9 +71,11 @@ const getCompanyInitials = (company: string): string =>
 
 export const JobOpportunityDetails = (): ReactElement => {
   const { opportunityId } = useParams<{ opportunityId: string }>();
-  const opportunity = sampleJobOpportunities.find(
-    item => item.id === opportunityId,
-  );
+  const { job, preferences: saved } = useOutletContext<{
+    job?: RouteJob;
+    preferences: JobPreferences;
+  }>();
+  const opportunity = job?.id === opportunityId ? job : undefined;
   const [preferences, setPreferences] = useState<JobPreferences | null>(null);
   const [preferencesError, setPreferencesError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -77,7 +84,9 @@ export const JobOpportunityDetails = (): ReactElement => {
     let isMounted = true;
     const loadingFrame = window.requestAnimationFrame(() => {
       try {
-        const result = loadJobPreferences();
+        const result = saved
+          ? { preferences: saved, errorMessage: null }
+          : loadJobPreferences();
         if (!isMounted) {
           return;
         }
@@ -102,7 +111,7 @@ export const JobOpportunityDetails = (): ReactElement => {
       isMounted = false;
       window.cancelAnimationFrame(loadingFrame);
     };
-  }, []);
+  }, [saved]);
 
   if (!opportunity) {
     return (
@@ -158,7 +167,9 @@ export const JobOpportunityDetails = (): ReactElement => {
               {getCompanyInitials(opportunity.company)}
             </span>
             <div className={styles.heroText}>
-              <p className={styles.eyebrow}>Sample opportunity</p>
+              <p className={styles.eyebrow}>
+                {opportunity.sourceUrl ? "Greenhouse" : "Sample opportunity"}
+              </p>
               <h1>{opportunity.title}</h1>
               <p className={styles.company}>{opportunity.company}</p>
             </div>
@@ -166,11 +177,13 @@ export const JobOpportunityDetails = (): ReactElement => {
           <div className={styles.salaryBlock}>
             <span>Estimated annual salary</span>
             <strong>
-              {formatSalary(
-                opportunity.salaryRange.minAnnual,
-                opportunity.salaryRange.maxAnnual,
-                opportunity.salaryRange.currency,
-              )}
+              {opportunity.salaryRange
+                ? formatSalary(
+                    opportunity.salaryRange.minAnnual,
+                    opportunity.salaryRange.maxAnnual,
+                    opportunity.salaryRange.currency,
+                  )
+                : "Undisclosed"}
             </strong>
           </div>
         </div>
@@ -181,15 +194,16 @@ export const JobOpportunityDetails = (): ReactElement => {
           </span>
           <span>
             <i aria-hidden="true" className="pi pi-briefcase" />
-            {workModeLabels[opportunity.workMode]}
+            {workModeLabels[opportunity.workMode] ?? "Unspecified"}
           </span>
           <span>
             <i aria-hidden="true" className="pi pi-clock" />
-            {contractTypeLabels[opportunity.contractType]}
+            {contractTypeLabels[opportunity.contractType] ?? "Unspecified"}
           </span>
           <span>
             <i aria-hidden="true" className="pi pi-user" />
-            {experienceLevelLabels[opportunity.experienceLevel]}
+            {experienceLevelLabels[opportunity.experienceLevel] ??
+              "Unspecified"}
           </span>
           <span>
             <i aria-hidden="true" className="pi pi-calendar" />
@@ -204,12 +218,16 @@ export const JobOpportunityDetails = (): ReactElement => {
             Prepare application
             <i aria-hidden="true" className="pi pi-arrow-right" />
           </Link>
+          <Link to={"/app/resume-builder?job=" + opportunity.id}>
+            Tailor résumé
+          </Link>
           <Link className={styles.heroBackLink} to="/app/opportunities">
             Back to all opportunities
             <i aria-hidden="true" className="pi pi-arrow-right" />
           </Link>
         </div>
       </header>
+      <FitReview job={opportunity.id} />
 
       {preferencesError && (
         <FeedbackState
@@ -259,7 +277,9 @@ export const JobOpportunityDetails = (): ReactElement => {
 
           <section aria-labelledby="source-heading" className={styles.card}>
             <h2 id="source-heading">Listing source</h2>
-            <p className={styles.sourceName}>CareerMatch sample data</p>
+            <p className={styles.sourceName}>
+              {opportunity.sourceUrl ? "Greenhouse" : "CareerMatch sample data"}
+            </p>
             {opportunity.sourceUrl ? (
               <a
                 className={styles.actionLink}
@@ -278,7 +298,10 @@ export const JobOpportunityDetails = (): ReactElement => {
           </section>
         </div>
 
-        <aside aria-labelledby="analysis-heading" className={styles.analysisCard}>
+        <aside
+          aria-labelledby="analysis-heading"
+          className={styles.analysisCard}
+        >
           <div className={styles.analysisIntro}>
             <span aria-hidden="true" className={styles.analysisIcon}>
               <i className="pi pi-chart-bar" />
@@ -322,7 +345,9 @@ export const JobOpportunityDetails = (): ReactElement => {
                     <strong>Fit estimate</strong>
                     <span>
                       Based on {matchAnalysis.criteria.length} configured{" "}
-                      {matchAnalysis.criteria.length === 1 ? "criterion" : "criteria"}
+                      {matchAnalysis.criteria.length === 1
+                        ? "criterion"
+                        : "criteria"}
                     </span>
                   </div>
                 </div>

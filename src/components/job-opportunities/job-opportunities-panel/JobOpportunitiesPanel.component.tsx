@@ -1,19 +1,19 @@
+import { LoadingState } from "components/shared/loading-state/LoadingState";
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import type { SelectItemOptionsType } from "primereact/selectitem";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import { FeedbackState } from "components/shared/feedback-state/FeedbackState.component";
 import FormDropdown from "components/shared/Form/inputs/form-dropdown/FormDropdown.component";
 import FormInputText from "components/shared/Form/inputs/form-input-text/FormInputText.component";
 import SharedButton from "components/shared/button/SharedButton.component";
 import {
-  filterAndSortJobOpportunities,
   getJobOpportunityMatchScore,
   loadJobOpportunityBookmarks,
   saveJobOpportunityBookmarks,
 } from "helpers";
 import { loadJobPreferences } from "helpers/job-preferences/jobPreferences.storage";
-import { sampleJobOpportunities } from "helpers/job-opportunities/jobOpportunityData";
+import { api } from "helpers/api";
 import type { JobOpportunityFilters } from "types/form/job-opportunities/JobOpportunityFilters.type";
 import type { JobOpportunity } from "types/job-opportunities/JobOpportunity.type";
 import type {
@@ -84,42 +84,60 @@ const experienceLevelOptions: SelectItemOptionsType = [
 ];
 
 const sortOptions: SelectItemOptionsType = [
-  { label: "Best preference fit", value: "match" },
+  { label: "Best match", value: "match" },
   { label: "Newest first", value: "newest" },
   { label: "Company: A to Z", value: "company" },
 ];
 
 const formatSalary = (opportunity: JobOpportunity): string => {
+  if (!opportunity.salaryRange) return "Undisclosed";
   const { currency, maxAnnual, minAnnual } = opportunity.salaryRange;
-  const formatter = new Intl.NumberFormat(undefined, {
-    currency,
-    maximumFractionDigits: 0,
-    style: "currency",
-  });
+  const formatter = new Intl.NumberFormat(
+    document.documentElement.lang || undefined,
+    {
+      currency,
+      maximumFractionDigits: 0,
+      style: "currency",
+    },
+  );
   return `${formatter.format(minAnnual)} – ${formatter.format(maxAnnual)} / year`;
 };
 
 const formatPostedDate = (postedAt: string): string =>
-  new Intl.DateTimeFormat(undefined, {
+  new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
     day: "numeric",
     month: "short",
   }).format(new Date(postedAt));
 
 export const JobOpportunitiesPanel = (): ReactElement => {
+  const route = useOutletContext<{
+    preferences: JobPreferences;
+    bookmarks: string[];
+  }>();
   const [preferences, setPreferences] = useState<JobPreferences | null>(null);
   const [preferencesError, setPreferencesError] = useState<string | null>(null);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>([]);
   const [bookmarksReady, setBookmarksReady] = useState(false);
   const [bookmarkError, setBookmarkError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [showBookmarkedOnly, setShowBookmarkedOnly] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [previous] = useState(() => window.history.state?.careerSearch);
+  const [preferred, setPreferred] = useState<boolean>(
+    previous?.preferred ??
+      new URLSearchParams(window.location.search).get("preferred") === "true",
+  );
+  const [live, setLive] = useState<boolean>(previous?.live ?? false);
+  const [showBookmarkedOnly, setShowBookmarkedOnly] = useState<boolean>(
+    previous?.saved ?? false,
+  );
+  const [currentPage, setCurrentPage] = useState<number>(previous?.page ?? 1);
   const {
     control,
     formState: { errors },
     reset,
     setValue,
-  } = useForm<JobOpportunityFilters>({ defaultValues: defaultFilters });
+  } = useForm<JobOpportunityFilters>({
+    defaultValues: previous?.filters ?? defaultFilters,
+  });
   const watchedFilters = useWatch({ control });
   const filters = useMemo<JobOpportunityFilters>(
     () => ({
@@ -144,8 +162,12 @@ export const JobOpportunitiesPanel = (): ReactElement => {
     let isMounted = true;
     const loadingFrame = window.requestAnimationFrame(() => {
       try {
-        const preferenceResult = loadJobPreferences();
-        const bookmarkResult = loadJobOpportunityBookmarks();
+        const preferenceResult = route.preferences
+          ? { preferences: route.preferences, errorMessage: null }
+          : loadJobPreferences();
+        const bookmarkResult = route.bookmarks
+          ? { bookmarkedIds: route.bookmarks, errorMessage: null }
+          : loadJobOpportunityBookmarks();
         if (!isMounted) {
           return;
         }
@@ -170,43 +192,96 @@ export const JobOpportunitiesPanel = (): ReactElement => {
       isMounted = false;
       window.cancelAnimationFrame(loadingFrame);
     };
-  }, []);
+  }, [route]);
 
+  const [result, setResult] = useState<{
+    items: JobOpportunity[];
+    locations: string[];
+    total: number;
+  }>({ items: [], locations: [], total: 0 });
+  const [retry, refresh] = useState(0);
+  const key = JSON.stringify([
+    filters,
+    preferred,
+    live,
+    showBookmarkedOnly,
+    currentPage,
+    retry,
+  ]);
+  const [loaded, setLoaded] = useState("");
+  const searching = key !== loaded;
+  const [failure, setFailure] = useState("");
+  useEffect(() => {
+    let active = true;
+    window.history.replaceState(
+      {
+        ...window.history.state,
+        careerSearch: {
+          preferred,
+          filters,
+          page: currentPage,
+          live,
+          saved: showBookmarkedOnly,
+        },
+      },
+      "",
+    );
+    const timer = setTimeout(() => {
+      const query = new URLSearchParams({
+        ...filters,
+        page: String(currentPage),
+        limit: String(pageSize),
+        bookmarked: String(showBookmarkedOnly),
+        preferred: String(preferred),
+        live: String(live),
+      });
+      api<typeof result>("opportunities?" + query)
+        .then(data => {
+          if (active) {
+            setResult(data);
+            setLoaded(key);
+            setFailure("");
+            setCurrentPage(
+              Math.min(
+                currentPage,
+                Math.max(1, Math.ceil(data.total / pageSize)),
+              ),
+            );
+          }
+        })
+        .catch(e => {
+          if (active) {
+            setLoaded(key);
+            setFailure(String(e));
+          }
+        });
+    }, 200);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [
+    key,
+    preferred,
+    live,
+    filters,
+    showBookmarkedOnly,
+    currentPage,
+    bookmarkedIds,
+    retry,
+  ]);
   const locationOptions: SelectItemOptionsType = [
     { label: "Any location", value: "all" },
-    ...Array.from(
-      new Set(sampleJobOpportunities.map(opportunity => opportunity.location)),
-    )
-      .sort((first, second) => first.localeCompare(second))
-      .map(location => ({ label: location, value: location })),
+    ...result.locations.sort().map(value => ({ value, label: value })),
   ];
-
-  const filteredOpportunities = useMemo(
-    () =>
-      preferences
-        ? filterAndSortJobOpportunities(
-            sampleJobOpportunities,
-            filters,
-            bookmarkedIds,
-            preferences,
-            showBookmarkedOnly,
-          )
-        : [],
-    [bookmarkedIds, filters, preferences, showBookmarkedOnly],
-  );
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredOpportunities.length / pageSize),
-  );
-  const safePage = Math.min(currentPage, totalPages);
-  const startIndex = (safePage - 1) * pageSize;
-  const visibleOpportunities = filteredOpportunities.slice(
-    startIndex,
-    startIndex + pageSize,
-  );
-
+  const { total, items: visibleOpportunities } = result;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize)),
+    safePage = Math.min(currentPage, totalPages),
+    startIndex = (safePage - 1) * pageSize;
   const clearFilters = (): void => {
     reset(defaultFilters);
+    setPreferred(false);
+    setLive(false);
     setShowBookmarkedOnly(false);
     setCurrentPage(1);
   };
@@ -244,7 +319,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
   if (!preferences || !bookmarksReady) {
     return (
       <FeedbackState
-        message="Loading sample opportunities and saved preferences from your account."
+        message="Loading opportunities and saved preferences from your account."
         status="loading"
         title="Loading opportunities"
       />
@@ -257,21 +332,26 @@ export const JobOpportunitiesPanel = (): ReactElement => {
         <p className={styles.eyebrow}>Career opportunities</p>
         <h1>Matching job opportunities</h1>
         <p className={styles.description}>
-          Explore sample roles, refine the list, and save opportunities to your
+          Explore roles, refine the list, and save opportunities to your
           account. Preference-fit estimates compare only the criteria you saved;
           they are not AI assessments.
         </p>
       </header>
 
-      <aside aria-label="Sample data information" className={styles.disclosure}>
+      <aside aria-label="Listing information" className={styles.disclosure}>
         <i aria-hidden="true" className="pi pi-info-circle" />
         <p>
-          <strong>Demo listings only.</strong> These illustrative opportunities
-          are not live job postings and were not retrieved from external
-          sources. Bookmarks are stored only in your account.
+          Combine a title, skill and region in any order. Best match prioritizes
+          your search terms, then your saved preferences.
         </p>
       </aside>
 
+      {failure && !searching && (
+        <p role="alert">
+          {failure}
+          <button onClick={() => refresh(n => n + 1)}>Retry</button>
+        </p>
+      )}
       {preferencesError && (
         <FeedbackState
           message={preferencesError}
@@ -293,8 +373,7 @@ export const JobOpportunitiesPanel = (): ReactElement => {
         preferences.locations.length === 0 && (
           <aside className={styles.preferencePrompt}>
             <p>
-              Add preferences to see an illustrative fit estimate for each
-              sample role.
+              Add preferences to see an illustrative fit estimate for each role.
             </p>
             <Link to="/app/preferences">Set job preferences</Link>
           </aside>
@@ -314,8 +393,11 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             errors={errors}
             label="Search roles"
             name="query"
-            placeholder="Title, company, location, or skill"
-            setValue={setValue}
+            placeholder="Try remote Python engineer or Linux EMEA"
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             type="search"
             value={filters.query}
           />
@@ -325,7 +407,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             label="Location"
             name="location"
             options={locationOptions}
-            setValue={setValue}
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             value={filters.location}
           />
           <FormDropdown<JobOpportunityFilters>
@@ -334,7 +419,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             label="Work mode"
             name="workMode"
             options={workModeOptions}
-            setValue={setValue}
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             value={filters.workMode}
           />
           <FormDropdown<JobOpportunityFilters>
@@ -343,7 +431,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             label="Contract"
             name="contractType"
             options={contractTypeOptions}
-            setValue={setValue}
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             value={filters.contractType}
           />
           <FormDropdown<JobOpportunityFilters>
@@ -352,7 +443,10 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             label="Experience"
             name="experienceLevel"
             options={experienceLevelOptions}
-            setValue={setValue}
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             value={filters.experienceLevel}
           />
           <FormDropdown<JobOpportunityFilters>
@@ -361,11 +455,39 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             label="Sort by"
             name="sortBy"
             options={sortOptions}
-            setValue={setValue}
+            setValue={(...args) => {
+              setCurrentPage(1);
+              setValue(...args);
+            }}
             value={filters.sortBy}
           />
         </form>
         <div className={styles.filterActions}>
+          {preferences.jobTitles.length > 0 && (
+            <label>
+              <input
+                type="checkbox"
+                checked={preferred}
+                onChange={e => {
+                  setPreferred(e.target.checked);
+                  setCurrentPage(1);
+                }}
+              />{" "}
+              My saved titles · live
+            </label>
+          )}
+          <label>
+            <input
+              type="checkbox"
+              checked={live || preferred}
+              disabled={preferred}
+              onChange={e => {
+                setLive(e.target.checked);
+                setCurrentPage(1);
+              }}
+            />{" "}
+            Live jobs only
+          </label>
           <SharedButton
             appearance="secondary"
             icon={showBookmarkedOnly ? "pi pi-list" : "pi pi-bookmark"}
@@ -392,22 +514,34 @@ export const JobOpportunitiesPanel = (): ReactElement => {
       <section aria-labelledby="results-heading" className={styles.results}>
         <div className={styles.resultsHeader}>
           <div>
-            <h2 id="results-heading">Sample opportunities</h2>
+            <h2 id="results-heading">
+              {preferred
+                ? "Jobs for " + preferences.jobTitles.join(", ")
+                : "Job opportunities"}
+            </h2>
             <p>
-              {filteredOpportunities.length
-                ? `Showing ${startIndex + 1}–${Math.min(
-                    startIndex + pageSize,
-                    filteredOpportunities.length,
-                  )} of ${filteredOpportunities.length}`
-                : "No sample opportunities found"}
+              {searching
+                ? null
+                : failure
+                  ? "Search unavailable"
+                  : total
+                    ? `Showing ${startIndex + 1}–${Math.min(
+                        startIndex + pageSize,
+                        total,
+                      )} of ${total}`
+                    : "No opportunities found"}
             </p>
           </div>
-          <span className={styles.sampleCount}>
-            {filteredOpportunities.length} results
-          </span>
+          {!searching && !failure && (
+            <span role="status" className={styles.sampleCount}>
+              {total} results
+            </span>
+          )}
         </div>
 
-        {visibleOpportunities.length > 0 ? (
+        {searching ? (
+          <LoadingState size="section" label="Searching opportunities" />
+        ) : failure ? null : visibleOpportunities.length > 0 ? (
           <>
             <div className={styles.opportunityGrid}>
               {visibleOpportunities.map(opportunity => {
@@ -424,7 +558,15 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                   >
                     <div className={styles.cardHeader}>
                       <div className={styles.titleGroup}>
-                        <span className={styles.demoBadge}>Sample role</span>
+                        <span className={styles.demoBadge}>
+                          {opportunity.sourceUrl
+                            ? opportunity.titleFit === 1
+                              ? "Related title"
+                              : opportunity.titleFit === 2
+                                ? "Title match"
+                                : "Greenhouse"
+                            : "Sample role"}
+                        </span>
                         <h3>{opportunity.title}</h3>
                         <p>{opportunity.company}</p>
                       </div>
@@ -446,11 +588,12 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                       </span>
                       <span>
                         <i aria-hidden="true" className="pi pi-briefcase" />
-                        {workModeLabels[opportunity.workMode]}
+                        {workModeLabels[opportunity.workMode] ?? "Unspecified"}
                       </span>
                       <span>
                         <i aria-hidden="true" className="pi pi-clock" />
-                        {contractTypeLabels[opportunity.contractType]}
+                        {contractTypeLabels[opportunity.contractType] ??
+                          "Unspecified"}
                       </span>
                       <span>
                         <i aria-hidden="true" className="pi pi-calendar" />
@@ -477,7 +620,8 @@ export const JobOpportunitiesPanel = (): ReactElement => {
                           {formatSalary(opportunity)}
                         </p>
                         <p className={styles.experience}>
-                          {experienceLevelLabels[opportunity.experienceLevel]}
+                          {experienceLevelLabels[opportunity.experienceLevel] ??
+                            "Unspecified"}
                         </p>
                       </div>
                       <div className={styles.match}>
@@ -563,13 +707,13 @@ export const JobOpportunitiesPanel = (): ReactElement => {
             }
             message={
               showBookmarkedOnly
-                ? "Bookmark a sample role to find it here later."
+                ? "Try clearing filters or show all jobs."
                 : "Try a different search or remove one of the selected filters."
             }
             status="empty"
             title={
               showBookmarkedOnly
-                ? "No saved opportunities yet"
+                ? "No saved jobs match these filters"
                 : "No matching opportunities"
             }
           />
