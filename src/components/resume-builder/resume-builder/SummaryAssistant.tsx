@@ -218,8 +218,7 @@ export function SummaryAssistant({
             <i className="pi pi-sparkles" aria-hidden="true" /> AI suggestions
           </h2>
           <p>
-            Local Ollama receives recognized professional terms only. Review
-            every suggestion before applying it.
+            Local Ollama receives recognized professional terms only. If its summary cannot be verified, the editor can suggest a summary from your listed skills. Review every suggestion before applying it.
           </p>
         </div>
         <strong>{language === "fr" ? "Français" : "English"}</strong>
