@@ -175,8 +175,8 @@ export function FitReview({ job }: { job: string }) {
       <h3>Profile evidence</h3>
       <p>
         Check exact matches against your saved skills. A keyword alone cannot
-        verify experience or qualifications. Only this excerpt goes to local
-        Ollama if you choose to continue.
+        verify experience or qualifications. If you continue, local Ollama
+        receives only recognized professional terms.
       </p>
       {preview &&
         Object.entries(preview.input).map(([key, value]) => (
@@ -196,7 +196,7 @@ export function FitReview({ job }: { job: string }) {
         {busy
           ? "Working…"
           : preview
-            ? "Send excerpt to Ollama for a priority skill"
+            ? "Ask Ollama to prioritize a skill"
             : "Compare saved skills"}
       </button>
       <p role="status">{message}</p>

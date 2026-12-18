@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from "react";
-import { api } from "helpers/api";
+import { api, ApiError } from "helpers/api";
 import type { ResumeBuilderFormFields as Draft } from "types/form/resume-builder/ResumeBuilderFormFields.type";
 import styles from "./SummaryAssistant.module.css";
 const labels = {
@@ -174,13 +174,9 @@ export function SummaryAssistant({
           setCards(old => [...old, ...next]);
         } catch (e) {
           if (controller.signal.aborted) return;
+          if (!(e instanceof ApiError) || ![400, 502].includes(e.status)) throw e;
           failures++;
-          if (
-            !/Invalid AI suggestion|Shorten|shorter than or equal/i.test(
-              String(e),
-            )
-          )
-            throw e;
+          if (jobs.length === 1) throw e;
         }
         completed++;
       }
@@ -190,11 +186,20 @@ export function SummaryAssistant({
           (failures
             ? " · " +
               failures +
-              " sections skipped. Try reviewing them individually."
+              " sections skipped because there was too little evidence or the response could not be verified."
             : ""),
       );
     } catch (e) {
-      if (!controller.signal.aborted) say(String(e));
+      if (!controller.signal.aborted) {
+        const messages: Record<number, string> = {
+          403: "Confirm the AI request to continue. Your draft is still editable.",
+          429: "Daily AI limit reached. Try again after midnight UTC.",
+          502: "The AI response could not be verified. Your draft is unchanged.",
+          503: "Local AI is unavailable. Check that Ollama is running and the model is installed.",
+          504: "Ollama took too long. Try one CV section at a time.",
+        };
+        say(e instanceof ApiError ? messages[e.status] ?? e.message : String(e));
+      }
     } finally {
       if (pending.current === controller) {
         pending.current = null;
@@ -213,8 +218,8 @@ export function SummaryAssistant({
             <i className="pi pi-sparkles" aria-hidden="true" /> AI suggestions
           </h2>
           <p>
-            Local Ollama receives filtered draft text. Remove personal details from free text first. Review every claim before
-            applying a change.
+            Local Ollama receives recognized professional terms only. Review
+            every suggestion before applying it.
           </p>
         </div>
         <strong>{language === "fr" ? "Français" : "English"}</strong>
@@ -275,7 +280,9 @@ export function SummaryAssistant({
         </p>
       )}
       <details>
-        <summary>Review source fields before filtering</summary>
+        <summary>
+          Review the draft sections used to find professional terms
+        </summary>
         {jobs.map(job => (
           <div key={job.label}>
             <strong>{job.label}</strong>

@@ -3,6 +3,15 @@ import {
   clearSession,
 } from "app-state/authentication/authentication.storage";
 const base = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api/v1";
+export class ApiError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 export async function api<T = void>(
   path: string,
   method = "GET",
@@ -33,7 +42,8 @@ export async function api<T = void>(
       location.replace("/login");
     }
     const error = await response.json().catch(() => null);
-    throw new Error(
+    throw new ApiError(
+      response.status,
       String(error?.message ?? "Request failed (" + response.status + ")"),
     );
   }
